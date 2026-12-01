@@ -1,0 +1,1269 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mercado de los GaaS · The GaaS market</title>
+<meta name="description" content="Por qué las editoras siguen lanzando juegos como servicio aunque casi todos fracasan. Datos de Steam 2018-2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+
+:root{
+  --bg:#0b0b0c; --bg2:#151517; --fg:#efeee9; --fg2:#a8a69f; --fg3:#6c6a65; --dot:#2c2c2f;
+  --c1:#4d8dff; --c2:#ff8a3d; --c3:#f2c94c; --c4:#e8559b; --c5:#45d19a;
+  --tile:rgba(24,24,27,.62); --tile-b:rgba(255,255,255,.09); --shadow:0 24px 70px -28px rgba(0,0,0,.85);
+  --sans:"Inter Tight",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --serif:"Instrument Serif","Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Consolas,monospace;
+  --r:22px;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){
+  --bg:#f1f0eb; --bg2:#ffffff; --fg:#111112; --fg2:#57565a; --fg3:#9a9893; --dot:#d9d7d0;
+  --c1:#1d63e8; --c2:#e2621b; --c3:#d39e00; --c4:#c93682; --c5:#1f9e6e;
+  --tile:rgba(255,255,255,.7); --tile-b:rgba(17,17,18,.08); --shadow:0 24px 60px -30px rgba(40,40,60,.35); color-scheme:light}}
+:root[data-theme="light"]{
+  --bg:#f1f0eb; --bg2:#ffffff; --fg:#111112; --fg2:#57565a; --fg3:#9a9893; --dot:#d9d7d0;
+  --c1:#1d63e8; --c2:#e2621b; --c3:#d39e00; --c4:#c93682; --c5:#1f9e6e;
+  --tile:rgba(255,255,255,.7); --tile-b:rgba(17,17,18,.08); --shadow:0 24px 60px -30px rgba(40,40,60,.35); color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:16.5px;line-height:1.6;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums;overflow-x:hidden;transition:background-color .5s ease,color .5s ease}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+a{color:inherit}
+::selection{background:var(--c1);color:#fff}
+:focus-visible{outline:2px solid var(--c1);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:var(--sans);font-weight:500;margin:0;text-wrap:balance}
+h1{font-size:clamp(44px,6.4vw,100px);letter-spacing:-.055em;line-height:.92}
+h2{font-size:clamp(34px,4.4vw,62px);letter-spacing:-.045em;line-height:.98}
+h3{font-size:clamp(17px,1.45vw,20px);letter-spacing:-.02em;line-height:1.25;font-weight:550}
+p{margin:0}
+.lede{font-family:var(--serif);font-size:clamp(20px,1.7vw,24px);line-height:1.33}
+.muted{color:var(--fg2)}
+.small{font-size:14px;line-height:1.5}
+.mono{font-family:var(--mono)}
+.mono-art{font-family:var(--mono);font-size:11px;letter-spacing:.06em;fill:var(--fg2)}
+
+.wrap{position:relative;max-width:1240px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.scene{position:relative;padding-block:clamp(36px,4.5vw,68px);overflow:hidden}
+.scene>.wrap{display:grid;gap:clamp(16px,1.8vw,22px);z-index:1}
+.scene>.wrap>*{min-width:0}
+.bg-art{position:absolute;inset:0;pointer-events:none;z-index:0}
+.bg-art svg{position:absolute;width:100%;height:100%}
+
+html:not([data-lang="en"]) [data-l="en"]{display:none!important}
+html[data-lang="en"] [data-l="es"]{display:none!important}
+
+.tile{position:relative;background:var(--tile);border:1px solid var(--tile-b);border-radius:var(--r);box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.05);-webkit-backdrop-filter:blur(12px) saturate(1.2);backdrop-filter:blur(12px) saturate(1.2);padding:clamp(20px,2.4vw,32px);min-width:0;transition:background-color .5s,border-color .5s}
+.bg-art.paused *,.is-scrolling .bg-art *{animation-play-state:paused!important}
+.bg-art .arch-layer{will-change:transform;contain:strict}
+.tag{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;letter-spacing:.07em;text-transform:uppercase;border:1px solid currentColor;border-radius:6px;padding:4px 9px;white-space:nowrap;color:var(--fg2)}
+.tag b{font-weight:500;color:var(--fg)}
+.tag.dot::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c1)}
+
+.intro{display:grid;grid-template-columns:minmax(0,820px)}
+.intro .tile{display:grid;gap:18px;justify-items:start}
+.intro .tile .lede{max-width:46ch;color:var(--fg)}
+.intro.right{justify-content:end}
+
+.sq{position:relative;white-space:nowrap;display:inline-block}
+.nw{white-space:nowrap}
+.sq svg{position:absolute;left:-2%;width:104%;bottom:-.08em;height:.2em;overflow:visible;pointer-events:none}
+.sq path{fill:none;stroke:var(--sqc,var(--c1));stroke-width:3;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.sq.go path{stroke-dasharray:1;animation:draw 1.4s .3s cubic-bezier(.65,0,.35,1) both}
+
+.nav{position:fixed;z-index:40;top:calc(env(safe-area-inset-top,0px) + 10px);left:max(10px,env(safe-area-inset-left,0px));right:max(10px,env(safe-area-inset-right,0px));display:flex;justify-content:center;pointer-events:none}
+.nav-in{pointer-events:auto;position:relative;overflow:hidden;width:100%;max-width:1220px;display:flex;align-items:center;gap:6px;background:var(--tile);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);border:1px solid var(--tile-b);border-radius:16px;padding:6px 6px 6px 12px;box-shadow:var(--shadow)}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;margin-right:auto;white-space:nowrap}
+.nav-links{display:flex;gap:2px}
+.nav-links a{font-size:13.5px;text-decoration:none;padding:7px 11px;color:var(--fg2);border-radius:10px;transition:color .25s,background-color .25s}
+.nav-links a:hover{color:var(--fg)}
+.nav-links a.on{color:var(--fg);background:color-mix(in srgb,var(--fg) 9%,transparent)}
+.progress{position:absolute;left:0;bottom:0;height:2px;width:100%;background:linear-gradient(90deg,var(--c1),var(--c4),var(--c2),var(--c3));transform-origin:left;transform:scaleX(0)}
+@media (max-width:1020px){.nav-links{display:none}}
+.theme-btn{font-family:var(--mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;background:transparent;color:var(--fg2);border:1px solid var(--tile-b);border-radius:10px;padding:8px 10px;cursor:pointer;display:inline-flex;gap:6px;align-items:center;transition:color .25s}
+.theme-btn:hover{color:var(--fg)}
+
+.btn{display:inline-flex;align-items:center;gap:10px;padding:10px 15px;border:1px solid var(--fg);border-radius:12px;background:transparent;color:var(--fg);font:500 12px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background-color .3s,color .3s,border-color .3s}
+.btn i{font-style:normal;transition:transform .35s cubic-bezier(.3,.7,.2,1)}
+.btn:hover i{transform:translateX(3px)}
+.btn.dark{background:var(--fg);color:var(--bg)}
+.btn.dark:hover{background:var(--c1);border-color:var(--c1);color:#fff}
+.btn.ghost:hover{background:var(--fg);color:var(--bg)}
+.btn.small{padding:8px 11px;font-size:11px;border-radius:10px}
+
+.hero{padding-top:calc(env(safe-area-inset-top,0px) + 96px);margin-top:calc(-1 * env(safe-area-inset-top,0px))}
+.hero-meta{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;line-height:1.5}
+.hero-meta .r{text-align:right;color:var(--fg2)}
+.hero-title{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(20px,4vw,64px);align-items:end;margin-top:clamp(18px,3vw,40px)}
+.hero-title>*{min-width:0}
+.hero-left{display:grid;gap:clamp(20px,2.6vw,32px)}
+.arch-slot{min-height:clamp(260px,28vw,400px)}
+.hero-sub{display:grid;gap:20px;justify-items:start;padding-bottom:10px}
+.hero-sub .lede{color:var(--fg);max-width:44ch}
+.hero-sub .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+@media (max-width:900px){.hero-title{grid-template-columns:1fr}.arch-slot{order:-1;min-height:190px}}
+.sim-txt{display:grid;gap:8px;max-width:70ch}
+.sim-cap{color:var(--fg2);font-size:15px;line-height:1.5}
+.sim-foot{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;font-size:13px;color:var(--fg2)}
+.sim-foot span{display:inline-flex;align-items:center;gap:8px}
+.sim-foot i{display:inline-block}
+.sim-foot .dt{width:6px;height:6px;border-radius:50%;background:linear-gradient(90deg,var(--c1) 50%,var(--c2) 50%)}
+.sim-foot .ring{width:13px;height:13px;border-radius:50%;border:2px solid var(--c1);background:color-mix(in srgb,var(--c1) 15%,transparent)}
+.sim-foot .sqr{width:10px;height:10px;border-radius:2px;background:var(--fg)}
+.sim-foot .sqr.win{background:var(--c5)}
+.sim-foot .cnt{margin-left:auto;font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:.04em}
+.sim-foot .cnt b{font-weight:500;color:var(--fg)}
+@media (max-width:700px){.sim-foot .cnt{margin-left:0}}
+.sim{display:grid;gap:16px;margin-top:clamp(28px,4vw,56px)}
+.sim-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
+.stage{position:relative;overflow:hidden;height:clamp(320px,36vw,460px);border-radius:14px;background:radial-gradient(120% 100% at 50% 0%,color-mix(in srgb,var(--c1) 7%,transparent),transparent 60%)}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+
+.def{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start;max-width:900px}
+.def .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--c1) 18%,transparent);color:var(--c1)}
+.def p{color:var(--fg2)} .def b{color:var(--fg);font-weight:600}
+
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,18px)}
+@media (max-width:680px){.stats{grid-template-columns:1fr}}
+.stat{display:grid;gap:12px;align-content:start}
+.stat .big{font-family:var(--sans);font-weight:400;font-size:clamp(48px,5.2vw,78px);line-height:.9;letter-spacing:-.06em;white-space:nowrap;color:var(--sc,var(--fg))}
+.stat .big small{font-family:var(--mono);font-size:.2em;letter-spacing:.04em;margin-left:8px;color:var(--fg2);text-transform:uppercase}
+.stat p{font-size:14.5px;line-height:1.45;color:var(--fg2);max-width:32ch}
+.stat .bar{height:3px;border-radius:2px;background:var(--sc,var(--fg3));width:42px}
+.c1{--sc:var(--c1)} .c2{--sc:var(--c2)} .c3{--sc:var(--c3)} .c4{--sc:var(--c4)} .c5{--sc:var(--c5)}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.6vw,18px)}
+.grid2>*{min-width:0}
+@media (max-width:900px){.grid2{grid-template-columns:1fr}}
+.card{display:grid;gap:16px;align-content:start}
+.card .top{display:grid;gap:10px}
+.cap{font-size:14px;line-height:1.5;color:var(--fg2);max-width:80ch}
+.abs-label{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--fg2)}
+.abstract{font-family:var(--serif);font-size:clamp(18px,1.4vw,20px);line-height:1.45;max-width:68ch;color:var(--fg)}
+
+.race-flow{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:18px;align-items:stretch}
+@media (max-width:820px){.race-flow{grid-template-columns:1fr}}
+.race-stage{position:relative;height:clamp(260px,26vw,340px);border-radius:14px;overflow:hidden;background:radial-gradient(90% 90% at 70% 50%,color-mix(in srgb,var(--c1) 8%,transparent),transparent 70%)}
+.race-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.race-nums{display:grid;gap:10px;align-content:center}
+.race-nums div{border-radius:14px;padding:12px 14px;display:grid;gap:2px;background:color-mix(in srgb,var(--fg) 5%,transparent)}
+.race-nums b{font-family:var(--sans);font-weight:400;font-size:clamp(26px,2.6vw,34px);letter-spacing:-.04em;line-height:1}
+.race-nums span{font-size:12.5px;color:var(--fg2)}
+@media (max-width:820px){.race-nums{grid-template-columns:1fr 1fr}}
+
+.cg-row .chips{display:inline-flex;gap:6px;margin-left:4px}
+.cg-row .chip{font-family:var(--mono);font-size:10.5px;border-radius:99px;padding:1px 7px;white-space:nowrap}
+.cg-row .chip.g{color:var(--c1);background:color-mix(in srgb,var(--c1) 14%,transparent)}
+.cg-row .chip.o{color:var(--c4);background:color-mix(in srgb,var(--c4) 14%,transparent)}
+@media (max-width:620px){.cg-row .tr{flex-wrap:wrap}}
+@media (max-width:520px){.read{grid-template-columns:1fr}.read .tag{justify-self:start}}
+.chart{position:relative;min-width:0}
+.chart svg{display:block;overflow:visible}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--fg2)}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend b{width:10px;height:10px;border-radius:3px;display:inline-block}
+.note{font-size:13px;color:var(--fg3);line-height:1.5}
+svg text{font-family:var(--sans);fill:var(--fg)}
+.tick{font-family:var(--mono);font-size:10.5px;fill:var(--fg3)}
+.gridl{stroke:var(--fg3);stroke-opacity:.3;stroke-width:1;stroke-dasharray:2 4}
+.tip{position:absolute;left:0;top:0;pointer-events:none;width:210px;background:var(--tile);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--tile-b);box-shadow:var(--shadow);color:var(--fg);border-radius:14px;padding:12px 14px;display:grid;gap:8px;opacity:0;transform:translate3d(var(--tx,0),var(--ty,0),0) scale(.96);transition:opacity .25s ease,transform .35s cubic-bezier(.2,.8,.2,1)}
+.tip.on{opacity:1;transform:translate3d(var(--tx,0),var(--ty,0),0) scale(1)}
+.tip .m{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--fg2)}
+.tip .pc{font-family:var(--sans);font-size:30px;line-height:1;letter-spacing:-.04em;color:var(--c1)}
+.tip .pc small{font-size:12px;letter-spacing:0;color:var(--fg2);margin-left:6px}
+.tip .bar2{display:flex;height:8px;border-radius:4px;overflow:hidden;background:color-mix(in srgb,var(--c3) 45%,transparent)}
+.tip .bar2 i{display:block;background:var(--c1);transition:width .35s cubic-bezier(.2,.8,.2,1)}
+.tip .vals{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--fg2)}
+
+.db{display:grid;gap:22px}
+.db-row{display:grid;grid-template-columns:60px 1fr;align-items:center;gap:12px}
+.db-row>span{font-family:var(--mono);font-size:11.5px;color:var(--fg2);text-transform:uppercase}
+.db-track{position:relative;height:30px;border-radius:99px;background:color-mix(in srgb,var(--fg) 5%,transparent)}
+.db-seg{position:absolute;top:13px;height:4px;border-radius:2px;background:linear-gradient(90deg,var(--c3),var(--c1))}
+.db-dot{position:absolute;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%}
+.db-dot em{position:absolute;top:-21px;left:50%;transform:translateX(-50%);font-style:normal;font-family:var(--mono);font-size:11px;white-space:nowrap}
+.db-dot.ls{background:var(--c1);box-shadow:0 0 0 4px color-mix(in srgb,var(--c1) 25%,transparent)} .db-dot.ls em{color:var(--c1)}
+.db-dot.no{background:var(--c3)} .db-dot.no em{top:auto;bottom:-21px;color:var(--c3)}
+
+.yb{display:grid;grid-template-columns:repeat(8,1fr);gap:clamp(4px,1vw,12px);align-items:end;height:240px}
+.yb>div{display:grid;grid-template-rows:auto 1fr auto auto;height:100%;gap:6px;text-align:center;min-width:0}
+.yb .v{font-family:var(--mono);font-size:11.5px;color:var(--fg2)}
+.yb .bar{align-self:end;background:linear-gradient(180deg,var(--c1),color-mix(in srgb,var(--c1) 35%,transparent));border-radius:8px 8px 3px 3px;transform-origin:bottom}
+.yb .y{font-family:var(--mono);font-size:11px;color:var(--fg3)}
+.yb .r{justify-self:center;font-family:var(--mono);font-size:10.5px;color:#06140d;background:var(--c5);border-radius:99px;padding:2px 7px}
+@media (max-width:520px){.yb .r{font-size:9px;padding:1px 3px}.yb .v{font-size:9.5px}}
+
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.steps>div{border-radius:14px;padding:12px 14px;display:grid;gap:4px;background:color-mix(in srgb,var(--sc,var(--fg)) 9%,transparent)}
+.steps b{font-family:var(--sans);font-weight:400;font-size:clamp(30px,3.4vw,46px);line-height:1;letter-spacing:-.05em;color:var(--sc,var(--fg))}
+.steps span{font-size:13px;color:var(--fg2);line-height:1.35}
+.steps i{display:none}
+@media (max-width:700px){.steps{grid-template-columns:1fr 1fr}}
+
+.cg{display:grid;gap:9px}
+.cg-row{display:grid;grid-template-columns:minmax(0,230px) 1fr;gap:14px;align-items:center}
+.cg-row .nm{font-size:14px;text-align:right;line-height:1.2}
+.cg-row .tr{display:flex;align-items:center;gap:10px;min-width:0}
+.cg-row .bar{height:16px;border-radius:5px;transform-origin:left;flex:none}
+.cg-row .val{font-family:var(--mono);font-size:11px;color:var(--fg2);white-space:nowrap}
+.cg-row.hot .bar{background:linear-gradient(90deg,color-mix(in srgb,var(--c2) 40%,transparent),var(--c2))} .cg-row.cold .bar{background:linear-gradient(90deg,color-mix(in srgb,var(--c5) 40%,transparent),var(--c5))}
+.cg-sep{height:10px}
+@media (max-width:620px){.cg-row{grid-template-columns:1fr;gap:4px}.cg-row .nm{text-align:left}}
+
+.quiz{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.6vw,18px);align-items:stretch}
+.quiz>*{min-width:0}
+@media (max-width:860px){.quiz{grid-template-columns:1fr}}
+.guess,.answer{display:grid;gap:14px;align-content:start}
+.guess label{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.guess output,.answer .big{font-family:var(--sans);font-weight:300;font-size:clamp(68px,8.6vw,128px);line-height:.85;letter-spacing:-.06em}
+.answer .big{color:var(--c2)}
+.guess output small,.answer .big small{font-family:var(--mono);font-size:.13em!important;letter-spacing:.06em!important;margin-left:10px;color:var(--fg2)!important;text-transform:uppercase}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--c1),var(--c4),var(--c2))}
+input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--c1),var(--c4),var(--c2))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-8px;border-radius:50%;background:var(--fg);border:3px solid var(--bg);box-shadow:0 2px 10px rgba(0,0,0,.4);transition:transform .2s}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--fg);border:3px solid var(--bg)}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.2)}
+.scale{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10.5px;color:var(--fg3);text-transform:uppercase}
+.hundred{display:grid;grid-template-columns:repeat(20,1fr);gap:5px;max-width:460px}
+.hundred i{aspect-ratio:1;border-radius:50%;background:var(--dot);display:block}
+.hundred i.g{background:transparent;box-shadow:inset 0 0 0 1.5px var(--fg)}
+.hundred i.a{background:var(--c2)}
+.hundred i.a.part{background:linear-gradient(90deg,var(--c2) 70%,var(--dot) 70%)}
+.locked{display:grid;place-items:center;text-align:center;height:100%;min-height:220px;border:1px dashed var(--fg3);border-radius:16px;padding:20px;color:var(--fg2);font-family:var(--serif);font-size:21px}
+
+.people{display:grid;grid-template-columns:minmax(0,420px) 1fr;gap:clamp(18px,3vw,48px);align-items:center}
+@media (max-width:820px){.people{grid-template-columns:1fr}}
+.pl{display:grid;gap:10px}
+.pl div{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--fg) 4%,transparent)}
+.pl b{font-family:var(--sans);font-weight:400;font-size:clamp(40px,4.6vw,60px);line-height:.9;letter-spacing:-.05em;min-width:1.5em}
+.pl span{font-size:15px;line-height:1.35;color:var(--fg2)}
+
+.race{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(12px,1.6vw,18px)}
+@media (max-width:900px){.race{grid-template-columns:1fr}}
+.ctrl{display:grid;gap:8px}
+.ctrl label{font-size:14.5px;display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.ctrl label output{font-family:var(--mono);font-size:15px;color:var(--c1)}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mini>div{border-radius:14px;padding:12px 14px;display:grid;gap:4px;background:color-mix(in srgb,var(--fg) 5%,transparent)}
+.mini b{font-family:var(--sans);font-weight:400;font-size:clamp(26px,2.8vw,38px);letter-spacing:-.04em;line-height:1}
+.mini span{font-size:12.5px;line-height:1.3;color:var(--fg2)}
+#oG{color:var(--c5)}
+@media (max-width:520px){.mini{grid-template-columns:1fr}}
+.pot{display:grid;gap:12px}
+.pot-row{display:grid;gap:5px}
+.pot-row div{font-size:13.5px;display:flex;justify-content:space-between;gap:10px;color:var(--fg2)}
+.pot-row b{font-family:var(--mono);font-weight:500;color:var(--fg)}
+.pot-track{height:12px;border-radius:6px;background:var(--dot);overflow:hidden}
+.pot-fill{height:100%;border-radius:6px;transition:width .7s cubic-bezier(.22,.8,.2,1)}
+.verdict{font-family:var(--serif);font-size:clamp(21px,2vw,27px);line-height:1.2}
+.race-legend{display:flex;gap:14px;flex-wrap:wrap;font-family:var(--mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--fg2)}
+.race-legend span{display:inline-flex;gap:6px;align-items:center}
+.race-legend b{width:14px;height:3px;border-radius:2px;display:inline-block}
+
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.6vw,18px)}
+@media (max-width:900px){.cards3{grid-template-columns:1fr}}
+.take{display:grid;gap:12px;align-content:start}
+.take .ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--sc) 18%,transparent);color:var(--sc)}
+.take .ic svg *{stroke:currentColor}
+.take p{color:var(--fg2)}
+.limits{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 28px;margin:0;padding:0;list-style:none;counter-reset:lim}
+.limits li{display:grid;grid-template-columns:30px 1fr;gap:8px;font-size:15px;color:var(--fg2);counter-increment:lim}
+.limits li::before{content:counter(lim);font-family:var(--mono);font-size:11px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--fg3);color:var(--fg2)}
+@media (max-width:760px){.limits{grid-template-columns:1fr}}
+
+.finale{display:grid;gap:clamp(22px,3vw,36px);justify-items:start}
+.finale h2{font-size:clamp(40px,6.6vw,100px);line-height:.96;letter-spacing:-.05em;max-width:15ch}
+.finale .lede{max-width:46ch}
+.finale-space{height:clamp(120px,18vw,240px)}
+
+.docs{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.6vw,18px)}
+@media (max-width:820px){.docs{grid-template-columns:1fr}}
+.doc{display:grid;grid-template-columns:118px 1fr;gap:clamp(16px,2.4vw,28px);align-items:center}
+.doc>*{min-width:0}
+.doc .thumb{aspect-ratio:1/1.414;border-radius:8px;padding:12px 11px;display:grid;align-content:start;gap:6px;background:var(--bg2);border:1px solid var(--tile-b);box-shadow:0 14px 30px -14px rgba(0,0,0,.6);max-width:100%;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.doc:hover .thumb{transform:translateY(-6px) rotate(-2deg)}
+.doc .thumb i{display:block;height:3px;border-radius:2px;background:var(--fg3);opacity:.5}
+.doc .thumb i.t{height:6px;opacity:1;width:78%;background:var(--fg)}
+.doc .thumb i.s{width:58%}
+.doc .thumb i.f{height:28px;border-radius:4px;opacity:1;background:linear-gradient(135deg,var(--sc),color-mix(in srgb,var(--sc) 20%,transparent));margin-top:3px}
+.doc .body{display:grid;gap:10px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:6px;background:color-mix(in srgb,var(--fg) 7%,transparent);color:var(--fg2)}
+.doc .small{color:var(--fg2)}
+@media (max-width:460px){.doc{grid-template-columns:1fr}.doc .thumb{width:100px}}
+
+footer .wrap{display:grid;gap:14px;padding-block:20px 60px;font-size:13px;color:var(--fg2)}
+footer p{max-width:110ch}
+footer b{color:var(--fg);font-weight:600}
+
+.drift{animation:drift 26s ease-in-out infinite alternate}
+.drift.b{animation-duration:34s;animation-direction:alternate-reverse}
+@keyframes drift{from{transform:translate3d(-14px,6px,0)}to{transform:translate3d(14px,-6px,0)}}
+.spin{animation:spin 120s linear infinite}
+.spin.r{animation-direction:reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.dashmove{animation:dashmove 40s linear infinite}
+@keyframes dashmove{to{stroke-dashoffset:-400}}
+.pulse{animation:pulse 3.2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.3}}
+.breathe{animation:breathe 7s ease-in-out infinite alternate}
+@keyframes breathe{from{translate:-3px 1px}to{translate:3px -1px}}
+
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes growx{from{transform:scaleX(0)}}
+@keyframes growy{from{transform:scaleY(0)}}
+@keyframes pop{from{transform:scale(0);opacity:0}}
+@keyframes lit{from{fill:var(--dot)}}
+@keyframes rise{from{translate:0 26px;opacity:0}}
+.go .a-grow-x{transform-box:fill-box;transform-origin:left center;animation:growx 1.6s cubic-bezier(.22,.8,.2,1) both;animation-delay:var(--d,0s)}
+.go .a-grow-y{animation:growy 1.2s cubic-bezier(.22,.8,.2,1) both;animation-delay:var(--d,0s)}
+.go .a-pop{transform-box:fill-box;transform-origin:center;animation:pop .7s cubic-bezier(.22,1.2,.36,1) both;animation-delay:var(--d,0s)}
+.go.a-rise{animation:rise 1s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0s)}
+.go .a-lit{animation:lit .8s ease both;animation-delay:var(--d,0s)}
+.go .a-draw{stroke-dasharray:1;animation:draw 1.8s cubic-bezier(.65,0,.35,1) both;animation-delay:var(--d,0s)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+
+<script>
+
+(() => { let l; try { l = localStorage.getItem('lsp-lang'); } catch (e) { }
+  if (l !== 'es' && l !== 'en') { const n = (navigator.languages && navigator.languages[0]) || navigator.language || ''; l = /^es\b/i.test(n) ? 'es' : 'en'; }
+  document.documentElement.dataset.lang = l; document.documentElement.lang = l; document.title = l === 'en' ? 'The GaaS market' : 'Mercado de los GaaS'; })();
+</script>
+</head>
+<body>
+<nav class="nav" aria-label="Capítulos / Chapters">
+  <div class="nav-in">
+    <a class="back" href="../" title="Prometeo">←&nbsp;Prometeo</a>
+    <style>.nav .back{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:var(--fg2);padding:6px 10px 6px 0;margin-right:4px;border-right:1px solid var(--tile-b);white-space:nowrap}.nav .back:hover{color:var(--fg)}.nav-links a{white-space:nowrap}@media (max-width:1180px){.nav-links{display:none}}@media (max-width:560px){.nav .brand>span{display:none}.nav .btn.small{display:none}}</style>
+    <a class="brand" href="#inicio">
+      <svg width="24" height="16" viewBox="0 0 24 16" aria-hidden="true"><path d="M2 15 A10 10 0 0 1 22 15" fill="none" stroke="var(--c2)" stroke-width="5"/><path d="M2 15 A10 10 0 0 1 22 15" fill="none" stroke="currentColor" stroke-width="2.6"/></svg>
+      <span data-l="es">Mercado de los GaaS</span><span data-l="en">The GaaS market</span>
+    </a>
+    <div class="nav-links" data-l="es">
+      <a href="#mercado">Mercado</a><a href="#reyes">Líderes</a><a href="#embudo">Aspirantes</a>
+      <a href="#sustitucion">Sustitución</a><a href="#nichos">Nichos</a><a href="#porque">Por qué entran</a>
+    </div>
+    <div class="nav-links" data-l="en">
+      <a href="#mercado">Market</a><a href="#reyes">Leaders</a><a href="#embudo">Challengers</a>
+      <a href="#sustitucion">Substitution</a><a href="#nichos">Niches</a><a href="#porque">Why they enter</a>
+    </div>
+    <button class="theme-btn" id="langBtn" type="button" aria-label="Idioma / Language"><span aria-hidden="true">⇄</span><span id="langLbl">EN</span></button>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Tema / Theme"><span aria-hidden="true">◐</span><span id="themeLbl">Claro</span></button>
+    <a class="btn dark small" href="#documentos"><span data-l="es">Documentos</span><span data-l="en">Documents</span> <i aria-hidden="true">↓</i></a>
+    <div class="progress" aria-hidden="true"></div>
+  </div>
+</nav>
+
+<main>
+<section class="scene hero" id="inicio">
+  <div class="bg-art" data-art="hero" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="hero-title">
+      <div class="hero-left">
+        <h1 data-l="es">Todos quieren el <span class="nw"><span class="sq" style="--sqc:var(--c2)">trono</span>.</span> Casi nadie lo consigue.</h1>
+        <h1 data-l="en">Everyone wants the <span class="nw"><span class="sq" style="--sqc:var(--c2)">throne</span>.</span> Almost no one gets it.</h1>
+        <div class="hero-sub">
+          <p class="lede" data-l="es">Un análisis de los juegos como servicio (GaaS) en Steam. Cada año salen unos 721 y unos cuatro llegan al top 10, y aun así las editoras lanzan cada vez más. Los datos de 12.236 juegos explican por qué.</p>
+          <p class="lede" data-l="en">An analysis of games as a service (GaaS) on Steam. About 721 come out every year and about four reach the top 10, and yet publishers keep launching more. Data on 12,236 games explain why.</p>
+          <div class="row"><a class="btn dark" href="#mercado"><span data-l="es">Empezar</span><span data-l="en">Start</span> <i aria-hidden="true">→</i></a><span class="tag">Src · SteamCharts</span></div>
+        </div>
+      </div>
+      <div class="arch-slot" aria-hidden="true"></div>
+    </div>
+    <div class="tile sim float" data-f="0.6">
+      <div class="sim-head">
+        <div class="sim-txt">
+          <h3 data-l="es">Cómo se reparte la atención de los jugadores</h3>
+          <h3 data-l="en">How players' attention is shared out</h3>
+          <p class="sim-cap" data-l="es">Cada punto es un grupo de jugadores que va de un juego a otro. Los círculos grandes son los juegos como servicio más jugados. Cada tanto sale un juego nuevo, se lleva algunos jugadores y casi siempre se apaga, y todos esos jugadores terminan volviendo a sus juegos de origen.</p>
+          <p class="sim-cap" data-l="en">Each dot is a group of players moving from one game to another. The large circles are the most played games as a service. Every so often a new game comes out, takes some players and almost always fades, and all those players end up going back to the games they came from.</p>
+        </div>
+        <span class="tag dot"><span data-l="es">Simulación ilustrativa</span><span data-l="en">Illustrative simulation</span></span>
+      </div>
+      <div class="stage"><canvas id="crowd" aria-label="Simulación de jugadores que se mueven entre juegos / Simulation of players moving between games"></canvas></div>
+      <div class="sim-foot">
+        <span><i class="dt"></i><span data-l="es">Jugadores</span><span data-l="en">Players</span></span><span><i class="ring"></i><span data-l="es">GaaS más jugados</span><span data-l="en">Most played GaaS</span></span><span><i class="sqr"></i><span data-l="es">Juego nuevo</span><span data-l="en">New game</span></span><span><i class="sqr win"></i><span data-l="es">Juego nuevo que crece</span><span data-l="en">New game that grows</span></span>
+        <span class="cnt"><span data-l="es">Juegos nuevos</span><span data-l="en">New games</span> <b id="cLaunch">0</b> · <span data-l="es">siguen vivos</span><span data-l="en">still alive</span> <b id="cAlive" style="color:var(--c5)">0</b></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="scene" id="mercado">
+  <div class="bg-art" data-art="ridges" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="intro"><div class="tile float play a-rise" data-f="1">
+      <span class="tag"><b>01</b> <span data-l="es">El mercado</span><span data-l="en">The market</span></span>
+      <h2 data-l="es">Más jugadores, repartidos entre <span class="sq">más juegos</span></h2>
+      <h2 data-l="en">More players, spread across <span class="sq">more games</span></h2>
+      <div class="def">
+        <div class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 3"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg></div>
+        <p data-l="es"><b>GaaS (game as a service).</b> Es un juego online que no se termina con la compra. Recibe temporadas, eventos y personajes nuevos durante años y se financia con compras dentro del juego, como pases de batalla o cosméticos. Counter-Strike 2, Dota 2, Apex Legends y Marvel Rivals son ejemplos. Para las grandes editoras, son el centro del negocio. Electronic Arts obtuvo US$ 5.461 millones de sus US$ 7.463 millones de ingresos de servicios en vivo en su año fiscal 2025, casi tres de cada cuatro dólares.</p>
+        <p data-l="en"><b>GaaS (game as a service).</b> An online game that does not end with the purchase. It receives new seasons, events and characters for years and is funded by in-game purchases, such as battle passes or cosmetics. Counter-Strike 2, Dota 2, Apex Legends and Marvel Rivals are examples. For the large publishers, they are the core of the business. Electronic Arts made US$ 5,461 million of its US$ 7,463 million of revenue from live services in fiscal year 2025, almost three out of every four dollars.</p>
+      </div>
+      <p class="lede" data-l="es">En octubre de 2026 había en promedio 3,8 millones de personas jugando al mismo tiempo a juegos como servicio en Steam, más que toda la población de Uruguay y el doble que en 2018. Pero en el mismo período el resto de Steam creció más rápido, y la porción de estos juegos en el total pasó del 67% al 49%.</p>
+      <p class="lede" data-l="en">In October 2026 an average of 3.8 million people were playing games as a service on Steam at the same time, more than the whole population of Uruguay and twice as many as in 2018. But over the same period the rest of Steam grew faster, and the share of these games in the total went from 67% to 49%.</p>
+    </div></div>
+    <div class="stats">
+      <div class="tile stat float play a-rise c1" data-f="1.4"><div class="bar"></div><div class="big"><span class="count" data-l="es">3,8</span><span class="count" data-l="en">3.8</span><small>M</small></div><p data-l="es">jugadores conectados en promedio a juegos como servicio en octubre de 2026. En 2018 eran 1,8 M.</p><p data-l="en">average concurrent players in games as a service in October 2026. In 2018 there were 1.8 M.</p></div>
+      <div class="tile stat float play a-rise c3" data-f="1.9" style="--d:.15s"><div class="bar"></div><div class="big"><span class="count" data-l="es">49%</span><span class="count" data-l="en">49%</span></div><p data-l="es">de todos los jugadores de Steam están en juegos como servicio. En 2018 eran el 67%.</p><p data-l="en">of all Steam players are in games as a service. In 2018 it was 67%.</p></div>
+      <div class="tile stat float play a-rise c4" data-f="2.4" style="--d:.3s"><div class="bar"></div><div class="big"><span class="count" data-l="es">66%</span><span class="count" data-l="en">66%</span></div><p data-l="es">de los jugadores de juegos como servicio, por cierto, está en juegos lanzados antes de 2018, como Counter-Strike 2 o Dota 2.</p><p data-l="en">of the players of games as a service, by the way, are in games released before 2018, such as Counter-Strike 2 or Dota 2.</p></div>
+    </div>
+    <div class="tile card play float a-rise" data-f="0.7">
+      <div class="top">
+        <h3 data-l="es">Jugadores conectados en promedio en Steam, en millones</h3>
+        <h3 data-l="en">Average concurrent players on Steam, in millions</h3>
+        <p class="cap" data-l="es">La franja azul son los jugadores de GaaS y la amarilla, el resto de Steam. Pasá el cursor por el gráfico para ver qué parte del total eran GaaS cada mes.</p>
+        <p class="cap" data-l="en">The blue band is GaaS players and the yellow one, the rest of Steam. Hover over the chart to see what share of the total was GaaS each month.</p>
+        <div class="legend"><span><b style="background:var(--c1)"></b>GaaS</span><span><b style="background:var(--c3)"></b><span data-l="es">Resto de Steam</span><span data-l="en">Rest of Steam</span></span></div>
+      </div>
+      <div class="chart" id="chArea"></div>
+      <p class="note" data-l="es">Fuente: SteamCharts, enero 2018 a octubre 2026.</p>
+      <p class="note" data-l="en">Source: SteamCharts, January 2018 to October 2026.</p>
+    </div>
+  </div>
+</section>
+
+<section class="scene" id="reyes">
+  <div class="bg-art" data-art="graph" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="intro right"><div class="tile float play a-rise" data-f="1">
+      <span class="tag"><b>02</b> <span data-l="es">Los líderes</span><span data-l="en">The leaders</span></span>
+      <h2 data-l="es">Los líderes <span class="sq" style="--sqc:var(--c2)">conservan su lugar</span></h2>
+      <h2 data-l="en">Leaders <span class="sq" style="--sqc:var(--c2)">keep their place</span></h2>
+      <p class="lede" data-l="es">Para estudiar cómo compiten los juegos como servicio usamos teoría de juegos, con un concurso de Tullock modificado que llamamos Take-Down the King. Los aspirantes invierten para desplazar al líder, y el líder parte con la ventaja de su comunidad. En los datos esa ventaja es grande, porque en estos juegos nadie juega solo y cambiar de juego cuesta años de progreso, rango y amigos.</p>
+      <p class="lede" data-l="en">To study how games as a service compete we use game theory, with a modified Tullock contest that we call Take-Down the King. Challengers invest to displace the leader, and the leader starts with the advantage of its community. In the data that advantage is large, because nobody plays these games alone and switching games costs years of progress, rank and friends.</p>
+    </div></div>
+    <div class="stats">
+      <div class="tile stat float play a-rise c1" data-f="1.4"><div class="bar"></div><div class="big"><span class="count" data-l="es">77%</span><span class="count" data-l="en">77%</span></div><p data-l="es">de las veces, el juego como servicio más jugado sigue primero un año después.</p><p data-l="en">of the time, the most played game as a service is still first a year later.</p></div>
+      <div class="tile stat float play a-rise c3" data-f="1.9" style="--d:.15s"><div class="bar"></div><div class="big"><span class="count" data-l="es">15%</span><span class="count" data-l="en">15%</span></div><p data-l="es">es esa misma probabilidad entre los demás juegos. Un líder entre los juegos como servicio tiene unas cinco veces más chances de conservar el puesto.</p><p data-l="en">is that same probability among other games. A leader among games as a service is about five times more likely to keep its spot.</p></div>
+      <div class="tile stat float play a-rise c2" data-f="2.4" style="--d:.3s"><div class="bar"></div><div class="big"><span class="count" data-l="es">10</span><span class="count" data-l="en">10</span></div><p data-l="es">juegos como servicio lanzados desde 2018 llegaron al top 10, entre ellos Apex Legends, Marvel Rivals y ARC Raiders.</p><p data-l="en">games as a service released since 2018 reached the top 10, among them Apex Legends, Marvel Rivals and ARC Raiders.</p></div>
+    </div>
+    <div class="grid2">
+      <div class="tile card play float a-rise" data-f="0.8">
+        <div class="top">
+          <h3 data-l="es">El top 10 de GaaS, ocho años después</h3>
+          <h3 data-l="en">The GaaS top 10, eight years later</h3>
+          <p class="cap" data-l="es">A la izquierda está el top 10 de 2018 y a la derecha el de 2026. Cada línea de color une a un juego que siguió en el top, y en naranja aparecen los que no estaban.</p>
+          <p class="cap" data-l="en">On the left is the 2018 top 10 and on the right the 2026 one. Each coloured line joins a game that stayed in the top, and the ones that were not there appear in orange.</p>
+        </div>
+        <div class="chart" id="chSlope"></div>
+        <p class="note" data-l="es">Ordenados por jugadores promedio del año. Counter-Strike 2 era CS:GO en 2018.</p>
+        <p class="note" data-l="en">Ranked by average players of the year. Counter-Strike 2 was CS:GO in 2018.</p>
+      </div>
+      <div class="tile card play float a-rise" data-f="1.2" style="--d:.15s">
+        <div class="top">
+          <h3 data-l="es">Probabilidad de seguir en el mismo tramo del ranking un año después</h3>
+          <h3 data-l="en">Probability of staying in the same part of the ranking a year later</h3>
+          <p class="cap" data-l="es">Cada fila es un tramo del ranking. El punto azul corresponde a los GaaS y el amarillo, a los demás juegos.</p>
+          <p class="cap" data-l="en">Each row is a part of the ranking. The blue dot is for GaaS and the yellow one for other games.</p>
+          <div class="legend"><span><b style="background:var(--c1);border-radius:50%"></b>GaaS</span><span><b style="background:var(--c3);border-radius:50%"></b><span data-l="es">No GaaS</span><span data-l="en">Non-GaaS</span></span></div>
+        </div>
+        <div class="chart db" id="chPers"></div>
+        <p class="note" data-l="es">Promedio 2013–2026.</p>
+        <p class="note" data-l="en">Average 2013–2026.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="scene" id="embudo">
+  <div class="bg-art" data-art="traj" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="intro"><div class="tile float play a-rise" data-f="1">
+      <span class="tag"><b>03</b> <span data-l="es">Los aspirantes</span><span data-l="en">The challengers</span></span>
+      <h2 data-l="es">Muchos lo intentan, <span class="sq" style="--sqc:var(--c5)">pocos se establecen</span></h2>
+      <h2 data-l="en">Many try, <span class="sq" style="--sqc:var(--c5)">few become established</span></h2>
+      <p class="lede" data-l="es">Entre 2018 y 2025 salieron en promedio unos 721 juegos como servicio por año, y el ritmo casi se duplicó en el período. La probabilidad de establecerse, en cambio, no se movió. De cada 100 lanzamientos, unos 4 llegan a 1.000 jugadores conectados al mismo tiempo, la base mínima de jugadores que necesita un juego como servicio para sostenerse, y menos de 3 siguen ahí un año después.</p>
+      <p class="lede" data-l="en">Between 2018 and 2025 an average of about 721 games as a service came out per year, and the pace almost doubled over the period. The probability of becoming established, however, did not move. Of every 100 launches, about 4 reach 1,000 players connected at the same time, the minimum base of players a game as a service needs to sustain itself, and fewer than 3 are still there a year later.</p>
+    </div></div>
+    <div class="tile card play float a-rise" id="funnelCard" data-f="0.8">
+      <div class="top">
+        <h3 data-l="es">Un año típico de lanzamientos, punto por punto</h3>
+        <h3 data-l="en">A typical year of launches, dot by dot</h3>
+        <p class="cap" data-l="es">Cada punto es un lanzamiento. Los grises no llegan a nada, y los de color son los pocos que superan cada etapa.</p>
+        <p class="cap" data-l="en">Each dot is a launch. The grey ones go nowhere, and the coloured ones are the few that pass each stage.</p>
+      </div>
+      <div class="steps">
+        <div><b>721</b><span data-l="es">se lanzan</span><span data-l="en">are launched</span></div>
+        <div class="c5"><b>30</b><span data-l="es">llegan a 1.000 jugadores</span><span data-l="en">reach 1,000 players</span></div>
+        <div class="c1"><b>9</b><span data-l="es">superan los 15.000</span><span data-l="en">exceed 15,000</span></div>
+        <div class="c2"><b>4</b><span data-l="es">entran al top 10</span><span data-l="en">enter the top 10</span></div>
+      </div>
+      <div class="chart" id="chDots"></div>
+      <p class="note" data-l="es">Promedio anual de lanzamientos 2018–2025, estimado con una muestra ponderada de 17.543 juegos que incluye juegos chicos y retirados de la tienda.</p>
+      <p class="note" data-l="en">Annual average of launches 2018–2025, estimated with a weighted sample of 17,543 games that includes small games and games removed from the store.</p>
+    </div>
+    <div class="tile card play float a-rise" data-f="1.2">
+      <div class="top">
+        <h3 data-l="es">Más lanzamientos, la misma probabilidad de establecerse</h3>
+        <h3 data-l="en">More launches, the same probability of becoming established</h3>
+        <p class="cap" data-l="es">Las barras son los lanzamientos estimados de cada año y la etiqueta verde, el porcentaje que llega a 1.000 jugadores.</p>
+        <p class="cap" data-l="en">The bars are the estimated launches of each year and the green label, the share that reaches 1,000 players.</p>
+      </div>
+      <div class="chart" id="chYears"></div>
+    </div>
+  </div>
+</section>
+
+<section class="scene" id="sustitucion">
+  <div class="bg-art" data-art="flows" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="intro right"><div class="tile float play a-rise" data-f="1">
+      <span class="tag"><b>04</b> <span data-l="es">El efecto</span><span data-l="en">The effect</span></span>
+      <h2 data-l="es">Lo que gana uno, lo <span class="sq" style="--sqc:var(--c4)">pierde otro</span></h2>
+      <h2 data-l="en">What one gains, <span class="sq" style="--sqc:var(--c4)">another loses</span></h2>
+      <p class="lede" data-l="es">Cuando sale un juego como servicio grande, casi no llega gente nueva a Steam. Comparando qué pasa con el resto de la plataforma en los meses siguientes, la mayor parte de lo que gana el juego nuevo sale de otros juegos.</p>
+      <p class="lede" data-l="en">When a large game as a service comes out, almost no new people arrive on Steam. Comparing what happens to the rest of the platform in the following months, most of what the new game gains comes from other games.</p>
+    </div></div>
+    <div class="tile card play float a-rise" data-f="0.8">
+      <div class="top">
+        <h3 data-l="es">De dónde vienen 100 jugadores de un lanzamiento grande, en sus primeros tres meses</h3>
+        <h3 data-l="en">Where 100 players of a large launch come from, in its first three months</h3>
+        <p class="cap" data-l="es">Cada figura es uno de los 100 jugadores que gana el juego nuevo. Al aparecer, cada una viaja desde el lugar de donde vino.</p>
+        <p class="cap" data-l="en">Each figure is one of the 100 players the new game gains. As they appear, each one travels from where it came from.</p>
+      </div>
+      <div class="people">
+        <div class="chart" id="chPeople"></div>
+        <div class="pl" id="plLegend"></div>
+      </div>
+      <p class="note" data-l="es">Estimación central de 172 lanzamientos grandes. El margen es amplio (de 35 a más de 100 de cada 100), pero en todos los casos la mayor parte sale de otros juegos. Los rivales directos no recuperan lo perdido en todo el año.</p>
+      <p class="note" data-l="en">Central estimate from 172 large launches. The margin is wide (from 35 to more than 100 out of 100), but in every case most of it comes from other games. Direct rivals do not recover what they lost during the whole year.</p>
+    </div>
+  </div>
+</section>
+
+<section class="scene" id="nichos">
+  <div class="bg-art" data-art="scatter" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="intro"><div class="tile float play a-rise" data-f="1">
+      <span class="tag"><b>05</b> <span data-l="es">Los nichos</span><span data-l="en">The niches</span></span>
+      <h2 data-l="es">Dónde hay espacio y <span class="sq" style="--sqc:var(--c5)">dónde no</span></h2>
+      <h2 data-l="en">Where there is room and <span class="sq" style="--sqc:var(--c5)">where there is not</span></h2>
+      <p class="lede" data-l="es">Fuera de los grandes juegos como servicio, la competencia se da género por género. En los géneros de juegos chicos y baratos de producir salen decenas de juegos por año por cada 1.000 jugadores y casi ninguno sobrevive. En los géneros donde viven los juegos como servicio, como los disparos o la supervivencia, salen pocos juegos por jugador, pero la mayor parte del público ya está en juegos de antes de 2018. Entrar ahí es competir contra los líderes de la sección 02.</p>
+      <p class="lede" data-l="en">Outside the large games as a service, competition happens genre by genre. In genres of small games that are cheap to produce, dozens of games come out each year for every 1,000 players and almost none survive. In the genres where games as a service live, such as shooters or survival, few games come out per player, but most of the audience is already in games from before 2018. Entering there means competing against the leaders of section 02.</p>
+    </div></div>
+    <div class="tile card play float a-rise" data-f="0.8">
+      <div class="top">
+        <h3 data-l="es">Lanzamientos por año por cada 1.000 jugadores del género</h3>
+        <h3 data-l="en">Launches per year for every 1,000 players of the genre</h3>
+        <p class="cap" data-l="es">Cuanto más larga la barra, más juegos compiten por cada 1.000 jugadores. Al lado de cada género figura qué parte de sus lanzamientos son GaaS y qué parte de su público está en juegos de antes de 2018.</p>
+        <p class="cap" data-l="en">The longer the bar, the more games compete for every 1,000 players. Next to each genre is the share of its launches that are GaaS and the share of its audience in games from before 2018.</p>
+        <div class="legend"><span><b style="background:var(--c2)"></b><span data-l="es">Saturados</span><span data-l="en">Saturated</span></span><span><b style="background:var(--c5)"></b><span data-l="es">Con más público por juego</span><span data-l="en">More audience per game</span></span><span><b style="background:var(--c1);border-radius:50%"></b><span data-l="es">% de lanzamientos GaaS</span><span data-l="en">% of GaaS launches</span></span><span><b style="background:var(--c4);border-radius:50%"></b><span data-l="es">% del público en juegos previos a 2018</span><span data-l="en">% of audience in pre-2018 games</span></span></div>
+      </div>
+      <div class="chart cg" id="chCong"></div>
+      <p class="note" data-l="es">Escala logarítmica. Entre paréntesis, el porcentaje de lanzamientos del género que sigue con 1.000 jugadores un año después.</p>
+      <p class="note" data-l="en">Logarithmic scale. In brackets, the share of the genre's launches that still have 1,000 players a year later.</p>
+    </div>
+  </div>
+</section>
+
+<section class="scene" id="porque">
+  <div class="bg-art" data-art="orbits" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="intro"><div class="tile float play a-rise" data-f="1">
+      <span class="tag"><b>06</b> <span data-l="es">La paradoja</span><span data-l="en">The paradox</span></span>
+      <h2 data-l="es">Por qué <span class="sq" style="--sqc:var(--c3)">siguen entrando</span></h2>
+      <h2 data-l="en">Why they <span class="sq" style="--sqc:var(--c3)">keep entering</span></h2>
+      <p class="lede" data-l="es">Porque cuando sale bien, sale muy bien. Un juego como servicio que entra al top 10 suele quedarse ahí unos 4,0 años y factura durante todo ese tiempo. Y entre los lanzamientos que arrancan fuerte, el 43% llega al top 10 en sus dos primeros años.</p>
+      <p class="lede" data-l="en">Because when it goes well, it goes very well. A game as a service that enters the top 10 usually stays there for about 4.0 years and makes money all that time. And among the launches that start strong, 43% reach the top 10 in their first two years.</p>
+    </div></div>
+    <div class="stats">
+      <div class="tile stat float play a-rise c3" data-f="1.4"><div class="bar"></div><div class="big"><span class="count" data-l="es">3,1</span><span class="count" data-l="en">3.1</span><small data-l="es">años</small><small data-l="en">years</small></div><p data-l="es">de ingresos es lo que vale, en promedio, llegar al top 10. El juego se queda unos 4,0 años, y como un dólar que llega más adelante vale un poco menos que uno de ahora, esos años equivalen a cobrar 3,1 años de ingresos actuales.</p><p data-l="en">of revenue is what reaching the top 10 is worth, on average. The game stays for about 4.0 years, and since a dollar that arrives later is worth a little less than one now, those years are equivalent to collecting 3.1 years of current revenue.</p></div>
+      <div class="tile stat float play a-rise c5" data-f="1.9" style="--d:.15s"><div class="bar"></div><div class="big">US$ <span data-l="es">166</span><span data-l="en">166</span><small>M</small></div><p data-l="es">de ganancia alcanzan para que valga la pena arriesgar US$ 200 M, lo que perdió Warner cuando fracasó Suicide Squad, en un juego que ya arrancó fuerte. Ese juego sigue con más de 10.000 jugadores un año después en el 55% de los casos, así que gana más veces de las que pierde y le alcanza con ganar menos de lo que arriesga.</p><p data-l="en">of profit is enough to make it worth risking US$ 200 M, what Warner lost when Suicide Squad failed, on a game that has already started strong. That game still has more than 10,000 players a year later in 55% of cases, so it wins more often than it loses and it is enough for it to win less than it risks.</p></div>
+      <div class="tile stat float play a-rise c2" data-f="2.4" style="--d:.3s"><div class="bar"></div><div class="big">US$ <span data-l="es">7,3</span><span data-l="en">7.3</span><small data-l="es">mil M</small><small data-l="en">bn</small></div><p data-l="es">de ganancia tendría que generar un lanzamiento cualquiera para que la misma apuesta valga la pena, porque se establece solo en el 2,7% de los casos. Es más que todo lo que Electronic Arts factura en un año por servicios en vivo.</p><p data-l="en">of profit is what any launch would have to generate for the same bet to be worth it, because it becomes established in only 2.7% of cases. That is more than everything Electronic Arts makes from live services in a year.</p></div>
+    </div>
+    <div class="intro"><div class="tile float play a-rise" data-f="0.9"><p class="lede" data-l="es">Para que valga la pena arriesgar tanto, entonces, las editoras parecen esperar que su juego esté entre los pocos que arrancan fuerte. Cada una hace bien la cuenta para sí misma. El problema aparece cuando se suman todas.</p><p class="lede" data-l="en">For risking so much to be worth it, then, publishers seem to expect their game to be among the few that start strong. Each one does its own sums correctly. The problem appears when they are all added up.</p></div></div>
+    <div class="tile card float play a-rise" data-f="1">
+      <div class="top">
+        <h3 data-l="es">Take-Down the King, en dólares</h3>
+        <h3 data-l="en">Take-Down the King, in dollars</h3>
+        <p class="cap" data-l="es">Un año típico del concurso ajustado con Steam, en una cuenta ilustrativa. Supongamos que los jugadores gastan US$ 1.000 millones por año en estos juegos. Nueve estudios grandes invierten para quedarse con una parte, mientras los líderes retienen la mayoría. Los puntos naranjas son la inversión de cada estudio y los verdes, las ventas que espera conseguir.</p>
+        <p class="cap" data-l="en">A typical year of the contest fitted to Steam, as an illustrative calculation. Suppose players spend US$ 1,000 million a year on these games. Nine large studios invest to win a share, while the leaders keep most of it. The orange dots are each studio's investment and the green ones, the sales it expects to make.</p>
+      </div>
+      <div class="race-flow">
+        <div class="race-stage"><canvas id="raceCv" aria-label="Nueve estudios invierten para disputar lo que gastan los jugadores / Nine studios invest to compete for players' spending"></canvas></div>
+        <div class="race-nums">
+          <div><b id="rSpend"></b><span data-l="es">invierte cada estudio</span><span data-l="en">invested by each studio</span></div>
+          <div><b id="rBack" style="color:var(--c5)"></b><span data-l="es">espera vender, en promedio</span><span data-l="en">expected sales, on average</span></div>
+          <div><b id="rNet" style="color:var(--c5)"></b><span data-l="es">le queda de ganancia</span><span data-l="en">left as profit</span></div>
+          <div><b id="rAll" style="color:var(--c2)"></b><span data-l="es">invierten entre los nueve</span><span data-l="en">invested by the nine together</span></div>
+        </div>
+      </div>
+      <p class="verdict" data-l="es">Cada estudio invierte casi lo mismo que espera vender, y entre los nueve gastan un tercio de lo que hay en juego para que, la mayoría de las veces, el líder siga donde estaba.</p>
+      <p class="verdict" data-l="en">Each studio invests almost as much as it expects to sell, and together the nine spend a third of what is at stake so that, most of the time, the leader stays where it was.</p>
+      <p class="note" data-l="es">Montos en dólares ilustrativos. Las proporciones salen de un concurso de Tullock en el que el líder parte con ventaja (Tullock, 1980), ajustado con unos 9 lanzamientos grandes por año.</p>
+      <p class="note" data-l="en">Illustrative dollar amounts. The proportions come from a Tullock contest in which the leader starts with an advantage (Tullock, 1980), fitted with about 9 large launches per year.</p>
+    </div>
+  </div>
+</section>
+
+<section class="scene" id="significa">
+  <div class="bg-art" data-art="pixels" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="intro"><div class="tile float play a-rise" data-f="1">
+      <span class="tag"><span data-l="es">Qué significa</span><span data-l="en">What it means</span></span>
+      <h2 data-l="es">Tres lecturas para <span class="sq">llevarse</span></h2>
+      <h2 data-l="en">Three <span class="sq">takeaways</span></h2>
+      <p class="lede" data-l="es">Cada editora decide bien con la información que tiene, pero la suma de esas decisiones llena el mercado. Para cada actor eso tiene una consecuencia distinta.</p>
+      <p class="lede" data-l="en">Each publisher decides well with the information it has, but the sum of those decisions fills the market. That has a different consequence for each player in the industry.</p>
+    </div></div>
+    <div class="cards3">
+      <div class="tile take float play a-rise c1" data-f="1.3">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 34 34" aria-hidden="true"><path d="M6 25V11l6 6 5-9 5 9 6-6v14z" fill="none" stroke-width="2.4" stroke-linejoin="round"/></svg></div>
+        <h3 data-l="es">Grandes editoras</h3><h3 data-l="en">Large publishers</h3>
+        <p data-l="es">Con una pérdida posible de US$ 200 M por proyecto, la apuesta cierra solo si el lanzamiento arranca fuerte. Los primeros dos meses ya anticipan casi todo, así que conviene medir temprano y cortar rápido lo que no despega.</p>
+        <p data-l="en">With a possible loss of US$ 200 M per project, the bet only pays if the launch starts strong. The first two months already anticipate almost everything, so it pays to measure early and quickly cut what does not take off.</p>
+      </div>
+      <div class="tile take float play a-rise c4" data-f="1.8" style="--d:.15s">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 26 26" aria-hidden="true"><circle cx="8" cy="9" r="3.5" fill="none" stroke-width="2"/><circle cx="18" cy="9" r="3.5" fill="none" stroke-width="2"/><circle cx="13" cy="18" r="3.5" fill="none" stroke-width="2"/></svg></div>
+        <h3 data-l="es">Estudios medianos</h3><h3 data-l="en">Mid-sized studios</h3>
+        <p data-l="es">El riesgo mayor está en el amontonamiento. En plataformas 2D o novelas visuales salen más de 15 juegos por año por cada 1.000 jugadores y casi ninguno sigue activo al año, mientras que en estrategia por turnos o en juegos bélicos sale menos de uno.</p>
+        <p data-l="en">The greatest risk is crowding. In 2D platformers or visual novels more than 15 games come out each year for every 1,000 players and almost none are still active after a year, while in turn-based strategy or war games fewer than one comes out.</p>
+      </div>
+      <div class="tile take float play a-rise c5" data-f="2.3" style="--d:.3s">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 26 26" aria-hidden="true"><path d="M4 20l6-7 4 4 8-10" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3 data-l="es">Quien analiza el sector</h3><h3 data-l="en">Industry analysts</h3>
+        <p data-l="es">De cada 100 jugadores que suma un lanzamiento grande, unos 75 salen de otros juegos. Proyectar el tamaño del mercado a partir de los éxitos lo sobreestima, porque cuenta como crecimiento lo que en realidad es una mudanza.</p>
+        <p data-l="en">Of every 100 players a large launch gains, about 75 come from other games. Projecting the size of the market from the successes overstates it, because it counts as growth what is really a move.</p>
+      </div>
+    </div>
+    <div class="tile card float play a-rise" data-f="0.9">
+      <h3 data-l="es">Lo que estos datos no dicen</h3><h3 data-l="en">What these data do not say</h3>
+      <ul class="limits" data-l="es">
+        <li>Miden solo Steam (PC). Fortnite, League of Legends o Valorant quedan afuera.</li>
+        <li>Miden jugadores conectados al mismo tiempo, no ventas ni ganancias.</li>
+        <li>Siguen juegos y no personas. Vemos que un juego pierde jugadores, pero no a dónde va cada uno.</li>
+        <li>Faltan algunos juegos ya retirados, como Concord, así que las tasas de éxito reales son, si acaso, más bajas.</li>
+      </ul>
+      <ul class="limits" data-l="en">
+        <li>They only measure Steam (PC). Fortnite, League of Legends or Valorant are left out.</li>
+        <li>They measure players connected at the same time, not sales or profits.</li>
+        <li>They follow games, not people. We see a game lose players, but not where each one goes.</li>
+        <li>Some games already removed, such as Concord, are missing, so real success rates are, if anything, lower.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="scene">
+  <div class="bg-art" data-art="arch2" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="finale-space" aria-hidden="true"></div>
+    <div class="finale">
+      <span class="tag"><span data-l="es">En una frase</span><span data-l="en">In one sentence</span></span>
+      <h2 data-l="es">Muchos aspirantes, un solo trono, y casi siempre <span class="nw"><span class="sq" style="--sqc:var(--c2)">gana el rey</span>.</span></h2>
+      <h2 data-l="en">Many challengers, one throne, and the <span class="nw"><span class="sq" style="--sqc:var(--c2)">king almost always wins</span>.</span></h2>
+      <div class="tile float play a-rise" data-f="1.2" style="max-width:660px"><p class="lede" data-l="es">Es lo que predice un torneo de Tullock en el que el líder parte con ventaja. A cada editora le conviene intentarlo, porque el premio es grande y dura años, pero entre todas gastan casi todo lo que hay en juego. Los economistas lo llaman exceso de entrada.</p><p class="lede" data-l="en">That is what a Tullock contest predicts when the leader starts with an advantage. Every publisher has an incentive to try, because the reward is large and lasts for years, but together they spend almost everything that is at stake. Economists call it excess entry.</p></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn dark" href="#documentos"><span data-l="es">Leer el estudio completo</span><span data-l="en">Read the full study</span> <i aria-hidden="true">↓</i></a></div>
+    </div>
+  </div>
+</section>
+
+<section class="scene" id="documentos">
+  <div class="bg-art" data-art="ridges" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="intro"><div class="tile float play a-rise" data-f="1">
+      <span class="tag"><span data-l="es">Documentos</span><span data-l="en">Documents</span></span>
+      <h2 data-l="es">El estudio <span class="sq">completo</span></h2>
+      <h2 data-l="en">The <span class="sq">full study</span></h2>
+      <p class="abs-label mono"><span data-l="es">Resumen</span><span data-l="en">Abstract</span></p>
+      <p class="abstract" data-l="es">Los juegos como servicio (GaaS) son el centro del negocio de las grandes editoras, pero la mayoría de los que se lanzan fracasa, y aun así la entrada no deja de crecer. Con datos públicos de Steam de 2012 a 2026, este trabajo muestra que la atención dedicada a los GaaS se duplicó, pero quedó en manos de los mismos títulos de hace casi una década. Buena parte de lo que gana un lanzamiento exitoso lo pierden otros juegos, y la cantidad de lanzamientos se duplicó sin que mejorara la probabilidad de establecerse. Un concurso de Tullock en el que los aspirantes compiten contra líderes que parten con ventaja reproduce ese patrón. Llegar a los primeros puestos vale varios años de ingresos y a cada editora le conviene intentarlo, pero entre todas gastan casi todo el valor en disputa. La paradoja se entiende como un caso de exceso de entrada.</p>
+      <p class="abstract" data-l="en">Games as a service (GaaS) are the core of the business of the large publishers, but most of those launched fail, and yet entry keeps growing. Using public Steam data from 2012 to 2026, this work shows that the attention devoted to GaaS doubled but stayed with the same titles as almost a decade ago. A large part of what a successful launch gains is lost by other games, and the number of launches doubled without any improvement in the probability of becoming established. A Tullock contest in which challengers compete against leaders that start with an advantage reproduces that pattern. Reaching the top spots is worth several years of revenue and every publisher has an incentive to try, but together they spend almost all the value at stake. The paradox is a case of excess entry.</p>
+    </div></div>
+    <div class="docs">
+      <article class="tile doc float play a-rise c5" data-f="1.3">
+        <div class="thumb" aria-hidden="true"><i class="t"></i><i class="s"></i><i class="f"></i><i></i><i></i><i class="s"></i><i class="f"></i><i></i></div>
+        <div class="body">
+          <div class="tags"><span data-l="es">6 páginas</span><span data-l="en">6 pages</span><span>PDF</span></div>
+          <h3 data-l="es">Versión corta</h3><h3 data-l="en">Short version</h3>
+          <p class="small" data-l="es">Informe</p><p class="small" data-l="en">Report</p>
+          <div data-l="es"><a class="btn dark" href="informe.pdf" target="_blank" rel="noopener">Abrir el informe <i aria-hidden="true">↗</i></a></div>
+          <div data-l="en"><a class="btn dark" href="informe_en.pdf" target="_blank" rel="noopener">Open the report <i aria-hidden="true">↗</i></a></div>
+        </div>
+      </article>
+      <article class="tile doc float play a-rise c1" data-f="1.8" style="--d:.15s">
+        <div class="thumb" aria-hidden="true"><i class="t"></i><i class="s"></i><i></i><i></i><i class="f"></i><i></i><i></i><i class="s"></i><i></i><i></i></div>
+        <div class="body">
+          <div class="tags"><span data-l="es">19 páginas</span><span data-l="en">19 pages</span><span>PDF</span></div>
+          <h3 data-l="es">Versión larga</h3><h3 data-l="en">Long version</h3>
+          <p class="small" data-l="es">Paper técnico</p><p class="small" data-l="en">Technical paper</p>
+          <div data-l="es"><a class="btn" href="paper.pdf" target="_blank" rel="noopener">Abrir el paper <i aria-hidden="true">↗</i></a></div>
+          <div data-l="en"><a class="btn" href="paper_en.pdf" target="_blank" rel="noopener">Open the paper <i aria-hidden="true">↗</i></a></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p data-l="es"><b>Cómo se hizo.</b> Historial mensual de jugadores conectados de 12.236 juegos de Steam (2012–2026) y una muestra aleatoria ponderada de 17.543 lanzamientos 2018–2025, con juegos chicos y retirados. Los GaaS se identificaron a mano entre los más jugados y, como control, con una regla automática que da los mismos resultados.</p>
+    <p data-l="en"><b>How it was done.</b> Monthly history of concurrent players of 12,236 Steam games (2012–2026) and a weighted random sample of 17,543 launches 2018–2025, including small and removed games. GaaS were identified by hand among the most played and, as a check, with an automatic rule that gives the same results.</p>
+    <p data-l="es"><b>Fuentes.</b> SteamCharts (datos hasta octubre de 2026); tienda de Steam; volcado público FronkonGames (Hugging Face). Cifras financieras de Electronic Arts (10-K, año fiscal 2025), Take-Two (año fiscal 2025) y Warner Bros. Discovery (primer trimestre de 2024). Ideas económicas de Rosen (1981), Tullock (1980) y Mankiw y Whinston (1986). Los montos en dólares son ilustrativos.</p>
+    <p data-l="en"><b>Sources.</b> SteamCharts (data up to October 2026); Steam store; public FronkonGames dump (Hugging Face). Financial figures from Electronic Arts (10-K, fiscal year 2025), Take-Two (fiscal year 2025) and Warner Bros. Discovery (first quarter 2024). Economic ideas from Rosen (1981), Tullock (1980) and Mankiw and Whinston (1986). Dollar amounts are illustrative.</p>
+    <p class="mono" style="font-size:11px;letter-spacing:.06em;text-transform:uppercase"><span data-l="es">Prometeo · PRO-001 · Mercado de los juegos como servicio · noviembre de 2026</span><span data-l="en">Prometeo · PRO-001 · The market for games as a service · November 2026</span></p>
+    <p class="mono" style="font-size:11px;letter-spacing:.06em;text-transform:uppercase"><span data-l="es">Autor · Casco, Tobías Andrés · </span><span data-l="en">Author · Casco, Tobías Andrés · </span><a href="mailto:tobiascasco@gmail.com">tobiascasco@gmail.com</a></p>
+  </div>
+</footer>
+
+<script>
+const D = {"monthly": [["2018-01", 3.168, 0.972], ["2018-02", 2.851, 0.926], ["2018-03", 2.777, 0.854], ["2018-04", 2.441, 0.848], ["2018-05", 2.206, 0.851], ["2018-06", 2.238, 0.912], ["2018-07", 2.131, 0.933], ["2018-08", 2.038, 1.016], ["2018-09", 1.965, 0.938], ["2018-10", 1.821, 0.904], ["2018-11", 1.808, 0.937], ["2018-12", 2.053, 1.043], ["2019-01", 2.104, 1.124], ["2019-02", 2.008, 1.028], ["2019-03", 2.058, 1.021], ["2019-04", 1.886, 0.962], ["2019-05", 1.926, 1.086], ["2019-06", 2.031, 1.059], ["2019-07", 2.022, 1.099], ["2019-08", 1.988, 1.002], ["2019-09", 1.818, 0.913], ["2019-10", 1.877, 0.893], ["2019-11", 1.92, 0.998], ["2019-12", 2.042, 1.265], ["2020-01", 2.086, 1.409], ["2020-02", 2.158, 1.394], ["2020-03", 2.456, 1.641], ["2020-04", 2.819, 1.877], ["2020-05", 2.601, 1.699], ["2020-06", 2.417, 1.476], ["2020-07", 2.337, 1.547], ["2020-08", 2.428, 1.428], ["2020-09", 2.392, 1.379], ["2020-10", 2.392, 1.455], ["2020-11", 2.558, 1.528], ["2020-12", 2.607, 1.951], ["2021-01", 2.778, 1.926], ["2021-02", 2.742, 2.061], ["2021-03", 2.632, 1.828], ["2021-04", 2.657, 1.774], ["2021-05", 2.604, 1.741], ["2021-06", 2.492, 1.65], ["2021-07", 2.489, 1.781], ["2021-08", 2.656, 1.745], ["2021-09", 2.473, 1.718], ["2021-10", 2.87, 1.671], ["2021-11", 2.874, 1.811], ["2021-12", 2.822, 1.953], ["2022-01", 3.114, 2.305], ["2022-02", 3.681, 2.135], ["2022-03", 3.191, 2.304], ["2022-04", 3.109, 2.043], ["2022-05", 3.286, 1.916], ["2022-06", 3.308, 1.903], ["2022-07", 3.03, 2.121], ["2022-08", 3.085, 2.005], ["2022-09", 3.045, 1.903], ["2022-10", 3.049, 2.098], ["2022-11", 3.31, 2.092], ["2022-12", 3.511, 2.342], ["2023-01", 3.517, 2.515], ["2023-02", 3.515, 2.46], ["2023-03", 3.495, 2.292], ["2023-04", 3.493, 2.239], ["2023-05", 3.574, 2.064], ["2023-06", 3.483, 1.982], ["2023-07", 3.36, 2.426], ["2023-08", 3.372, 2.723], ["2023-09", 3.369, 2.533], ["2023-10", 3.304, 2.434], ["2023-11", 3.172, 2.46], ["2023-12", 3.563, 2.767], ["2024-01", 3.465, 4.099], ["2024-02", 3.687, 3.142], ["2024-03", 3.848, 2.935], ["2024-04", 3.814, 2.72], ["2024-05", 3.776, 2.701], ["2024-06", 3.744, 3.262], ["2024-07", 3.857, 3.414], ["2024-08", 3.651, 4.129], ["2024-09", 3.45, 3.407], ["2024-10", 3.542, 3.248], ["2024-11", 3.62, 3.326], ["2024-12", 4.271, 3.329], ["2025-01", 4.108, 3.425], ["2025-02", 3.997, 3.354], ["2025-03", 3.881, 3.774], ["2025-04", 3.812, 3.442], ["2025-05", 3.808, 3.354], ["2025-06", 3.924, 3.527], ["2025-07", 3.82, 3.537], ["2025-08", 3.8, 3.314], ["2025-09", 3.848, 3.522], ["2025-10", 4.049, 3.551], ["2025-11", 4.414, 3.43], ["2025-12", 4.352, 3.619], ["2026-01", 4.411, 3.847], ["2026-02", 4.308, 3.622], ["2026-03", 4.14, 4.017], ["2026-04", 3.908, 3.762], ["2026-05", 3.832, 3.816], ["2026-06", 3.987, 4.089], ["2026-07", 3.958, 4.42], ["2026-08", 3.904, 4.155], ["2026-09", 3.673, 3.998], ["2026-10", 3.775, 3.875]], "top18": ["PUBG", "Dota 2", "Counter-Strike 2", "Rainbow Six Siege", "Warframe", "GTA V", "Team Fortress 2", "ATLAS", "ARK: Survival Evolved", "Rocket League"], "top26": ["Counter-Strike 2", "Dota 2", "PUBG", "Apex Legends", "Rust", "ARC Raiders", "Marvel Rivals", "Delta Force", "GTA V", "Warframe"], "kings": [["Counter-Strike 2", 933], ["Dota 2", 534], ["PUBG", 315]], "years": [[2018, 525, 3.4], [2019, 391, 3.1], [2020, 468, 5.3], [2021, 700, 4.1], [2022, 715, 3.6], [2023, 753, 4.5], [2024, 1229, 4.4], [2025, 988, 4.0]], "pers": [["Top 1", 77, 15], ["Top 3", 88, 39], ["Top 5", 73, 48], ["Top 10", 75, 56]], "funnel": [721, 30, 9, 4], "sub": [28, 47, 25], "cong": [["Plataformas 2D", 47.8, 0.0, 3, 60, "2D Platformer"], ["Aventura gráfica", 46.96, 0.1, 0, 11, "Point & Click"], ["Plataformas 3D", 38.66, 0.0, 6, 8, "3D Platformer"], ["Finales múltiples", 17.78, 0.1, 0, 16, "Multiple Endings"], ["Acción y aventura", 17.45, 0.2, 4, 3, "Action-Adventure"], ["Novela visual", 15.61, 0.1, 0, 6, "Visual Novel"], ["Por turnos", 0.36, 1.2, 2, 50, "Turn-Based"], ["Guerra", 0.31, 3.2, 14, 20, "War"], ["Disparos en primera persona", 0.26, 1.3, 10, 65, "FPS"], ["Disparos en tercera persona", 0.26, 1.1, 17, 42, "Third-Person Shooter"], ["Militar", 0.2, 2.6, 25, 17, "Military"], ["Supervivencia en mundo abierto", 0.11, 5.1, 24, 60, "Open World Survival Craft"]], "contest": {"n": 8.967851099831016, "I": 0.6373764271371977}};
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const NS = 'http://www.w3.org/2000/svg';
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+function S(tag, attrs, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) { const v = attrs[k]; if (typeof v === 'string' && v.includes('var(') && k !== 'style') e.style.setProperty(k, v); else e.setAttribute(k, v); }
+  if (parent) parent.appendChild(e); return e;
+}
+function H(tag, cls, parent, html) { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; if (parent) parent.appendChild(e); return e; }
+const LG = () => (document.documentElement.dataset.lang === 'en' ? 'en' : 'es');
+const fmt = (x, d = 0) => x.toLocaleString(LG() === 'en' ? 'en-US' : 'es-AR', { minimumFractionDigits: d, maximumFractionDigits: d });
+const MESES = { es: ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'], en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'] };
+const STR = {
+  es: { newGame: 'JUEGO NUEVO', grows: 'CRECE', kPlayers: 'MIL JUG.', ofTotal: 'del total son GaaS', rest: 'Resto', studios: '9 ESTUDIOS', atStake: 'En juego', pot: 'US$ 1.000 M',
+        leaders: 'Líderes', keep: v => `SE QUEDAN US$ ${v} M`, src: ['Rivales directos', 'Otros juegos', 'Nuevos'],
+        srcLong: ['de sus rivales directos, que no los recuperan en el año', 'de otros juegos de Steam, de cualquier género', 'son jugadores nuevos o que vuelven'],
+        pre: 'previos', light: 'Claro', dark: 'Oscuro', other: 'EN', title: 'Mercado de los GaaS' },
+  en: { newGame: 'NEW GAME', grows: 'GROWING', kPlayers: 'K PLAYERS', ofTotal: 'of the total are GaaS', rest: 'Rest', studios: '9 STUDIOS', atStake: 'At stake', pot: 'US$ 1,000 M',
+        leaders: 'Leaders', keep: v => `KEEP US$ ${v} M`, src: ['Direct rivals', 'Other games', 'New'],
+        srcLong: ['from direct rivals, which do not win them back within the year', 'from other Steam games, of any genre', 'are new or returning players'],
+        pre: 'pre-2018', light: 'Light', dark: 'Dark', other: 'ES', title: 'The GaaS market' },
+};
+const T = k => STR[LG()][k];
+const CSS = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const debounce = (f, ms = 160) => { let t; return () => { clearTimeout(t); t = setTimeout(f, ms); }; };
+const seeded = s => () => (s = (s * 16807) % 2147483647) / 2147483647;
+const PAL = () => [CSS('--c1'), CSS('--c2'), CSS('--c3'), CSS('--c4'), CSS('--c5')];
+
+function countUp(el) {
+  const t = el.textContent, m = t.match(/[\d.,]+/); if (!m) return;
+  const raw = m[0], en = LG() === 'en', d = (raw.split(en ? '.' : ',')[1] || '').length, v = parseFloat(en ? raw.replace(/,/g, '') : raw.replace(/\./g, '').replace(',', '.'));
+  const pre = t.slice(0, m.index), post = t.slice(m.index + raw.length), t0 = performance.now(), dur = 1500;
+  const tick = now => { const p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 4); el.textContent = pre + fmt(v * e, d) + post; if (p < 1) requestAnimationFrame(tick); else el.textContent = t; };
+  requestAnimationFrame(tick);
+}
+function play(el) {
+  if (RM) return;
+  el.classList.add('go');
+  $$('.count', el).forEach(countUp);
+  if (el._onplay) el._onplay();
+  setTimeout(() => el.classList.remove('go'), 5600);
+}
+(() => { let t; addEventListener('scroll', () => { document.documentElement.classList.add('is-scrolling'); clearTimeout(t); t = setTimeout(() => document.documentElement.classList.remove('is-scrolling'), 180); }, { passive: true }); })();
+const io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { io.unobserve(e.target); play(e.target); } }, { threshold: 0 });
+
+$$('.sq').forEach(s => {
+  const svg = S('svg', { viewBox: '0 0 100 10', preserveAspectRatio: 'none', 'aria-hidden': 'true' }, s);
+  S('path', { d: 'M1 6 C 25 3.5, 55 8.5, 99 4.5', pathLength: 1 }, svg);
+});
+
+(() => {
+  if (RM) return;
+  const els = $$('.float'); const st = new Map(); const vis = new Set();
+  els.forEach((e, i) => st.set(e, { y: 0, v: 0, ph: i * 1.7, f: +(e.dataset.f || 1) }));
+  const ob = new IntersectionObserver(es => es.forEach(x => x.isIntersecting ? vis.add(x.target) : vis.delete(x.target)), { rootMargin: '120px' });
+  els.forEach(e => ob.observe(e));
+  let lastY = scrollY, vel = 0, lastT = 0, raf = 0;
+  const loop = now => {
+    raf = 0;
+    const dt = lastT ? Math.min(.05, (now - lastT) / 1000) : .016; lastT = now;
+    const y = scrollY, inst = (y - lastY) / dt; lastY = y;
+    vel += (inst - vel) * Math.min(1, dt * 2.6);
+    const eff = Math.sign(vel) * Math.max(0, Math.abs(vel) - 700);
+    let busy = Math.abs(vel) > 5;
+    for (const e of vis) {
+      const s = st.get(e);
+      const target = Math.max(-14, Math.min(14, -eff * .0065 * s.f));
+      s.v += (target - s.y) * 18 * dt; s.v *= Math.pow(.01, dt); s.y += s.v * dt;
+      if (Math.abs(s.y) < .05 && Math.abs(s.v) < .05 && target === 0) { if (s.on) { s.y = 0; s.v = 0; s.on = false; e.style.transform = ''; e.style.willChange = ''; } continue; }
+      busy = true;
+      if (!s.on) { s.on = true; e.style.willChange = 'transform'; }
+      e.style.transform = `translate3d(0,${s.y.toFixed(2)}px,0)`;
+    }
+    if (busy) raf = requestAnimationFrame(loop); else lastT = 0;
+  };
+  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(loop); }, { passive: true });
+})();
+
+function orbitsBase(svg, list) { list.forEach(([cx, cy, R], i) => { S('circle', { cx, cy, r: R, fill: 'none', stroke: 'var(--fg3)', 'stroke-dasharray': '4 8', 'stroke-width': 1, opacity: .6, class: 'dashmove' }, svg).style.animationDuration = (50 + i * 25) + 's'; }); }
+function pixels(svg, x, y, n) {
+  const r = seeded(Math.round(x + y) + 1), P = PAL();
+  for (let i = 0; i < n; i++) { const s = 9 + r() * 7; S('rect', { x: x + (r() - .3) * 70, y: y + (r() - .3) * 50, width: s, height: s, fill: P[Math.floor(r() * 5)], opacity: .9, class: 'pulse' }, svg).style.animationDelay = (r() * 3).toFixed(2) + 's'; }
+}
+function spinGroup(svg, cx, cy, dur, rev) { const g = S('g', { class: 'spin' + (rev ? ' r' : '') }, svg); g.style.transformOrigin = `${cx}px ${cy}px`; g.style.transformBox = 'view-box'; g.style.animationDuration = dur + 's'; return g; }
+function travellers(svg, cx, cy, R) {
+  const g = spinGroup(svg, cx, cy, 120, true);
+  for (let i = 0; i < 7; i++) { const a = Math.PI * 1.12 + i * .05, x = cx + Math.cos(a) * R, y = cy + Math.sin(a) * R; i % 2 ? S('rect', { x: x - 5, y: y - 5, width: 10, height: 10, fill: i < 3 ? 'var(--c1)' : 'var(--fg)' }, g) : S('circle', { cx: x, cy: y, r: 5, fill: 'none', stroke: 'var(--fg)', 'stroke-width': 1.5 }, g); }
+}
+function arch(svg, cx, by, R, labels) {
+  const r = R * .62;
+  const d = `M${cx - R},${by} A${R},${R} 0 0 1 ${cx + R},${by} L${cx + r},${by} C${cx + r * .7},${by - r * .55} ${cx + r * .3},${by - r * .62} ${cx},${by - r * .6} C${cx - r * .3},${by - r * .62} ${cx - r * .7},${by - r * .55} ${cx - r},${by} Z`;
+  const layer = S('svg', { viewBox: svg.getAttribute('viewBox'), preserveAspectRatio: 'none', class: 'arch-layer' });
+  svg.parentNode.insertBefore(layer, svg);
+  const id = 'bl' + Math.random().toString(36).slice(2, 6);
+  const f = S('filter', { id, x: '-20%', y: '-20%', width: '140%', height: '140%' }, S('defs', {}, layer)); S('feGaussianBlur', { stdDeviation: Math.max(4, R * .025) }, f);
+  const g = S('g', { class: 'drift' }, layer);
+  [['--c3', 1.045, -10, .95], ['--c2', 1.022, -4, 1], ['--c4', 1, 6, .85], ['--c1', .995, 8, .95]].forEach(([c, sc, dy, o], i) => {
+    const p = S('path', { d, fill: `var(${c})`, opacity: o, filter: `url(#${id})`, transform: `translate(${cx * (1 - sc)},${by * (1 - sc) + dy}) scale(${sc})`, class: 'breathe' }, g);
+    p.style.animationDelay = (-i * 1.7) + 's';
+  });
+  S('path', { d, fill: 'var(--fg)' }, g);
+  (labels || []).forEach((t, i) => { if (t) S('text', { x: cx - r * .66, y: by - r * .36 + i * 17, class: 'mono-art' }, svg).textContent = t.toUpperCase(); });
+}
+const ART = {
+  hero(svg, W, H, el) {
+    const slot = el.parentElement.querySelector('.arch-slot'), base = el.getBoundingClientRect();
+    const s = slot ? slot.getBoundingClientRect() : { left: W * .55, top: 160, width: W * .4, height: 320 };
+    const cx = s.left - base.left + s.width / 2, by = s.top - base.top + s.height - 6;
+    const R = Math.max(70, Math.min(s.width / 2 - 20, s.height - 24, 300));
+    orbitsBase(svg, [[W * .12, H * 1.02, W * .55], [W * .92, H * .98, W * .5], [W * .5, H * 1.5, W * .85]]);
+    arch(svg, cx, by, R, []);
+    pixels(svg, cx - R - 26, by - R * 1.02, 8);
+    travellers(svg, W * .98, H * 1.02, W * .5);
+  },
+  arch2(svg, W, H) {
+    const R = Math.min(W * .22, 260);
+    orbitsBase(svg, [[W * .2, H * 1.2, W * .5], [W * .95, H * .2, W * .35]]);
+    arch(svg, W * .72, R + 60, R, []);
+    pixels(svg, W * .4, 60, 6);
+  },
+  pixels(svg, W, H) { pixels(svg, W * .84, H * .16, 9); pixels(svg, W * .06, H * .82, 6); orbitsBase(svg, [[W * .92, H * 1.1, W * .48], [W * .05, -H * .2, W * .4]]); },
+  ridges(svg, W, H) {
+    const r = seeded(3), n = 16, P = PAL();
+    for (let i = 0; i < n; i++) {
+      const y0 = H * .2 + i * (H * .72 / n); let d = '';
+      const hi = i % 5 === 2;
+      for (let x = -40; x <= W + 40; x += 16) { const t = x / W; const bump = Math.exp(-Math.pow((t - (.62 + .15 * Math.sin(i))) * 5, 2)) * (30 + r() * 40) + Math.sin(t * 9 + i) * 5; d += (d ? 'L' : 'M') + x + ',' + (y0 - bump).toFixed(1); }
+      S('path', { d, fill: 'none', stroke: hi ? P[i % 5] : 'var(--fg3)', 'stroke-width': hi ? 1.8 : 1, opacity: hi ? .75 : .35, class: 'drift' + (i % 2 ? ' b' : '') }, svg);
+    }
+  },
+  graph(svg, W, H) {
+    const r = seeded(21), P = PAL(), N = Math.max(10, Math.round(W / 70)), nodes = [];
+    for (let i = 0; i < N; i++) nodes.push([W * (.02 + r() * .96), H * (.06 + r() * .88), 4 + r() * 7]);
+    const g = S('g', { class: 'drift' }, svg);
+    nodes.forEach((a, i) => { nodes.map((b, j) => [j, Math.hypot(a[0] - b[0], a[1] - b[1])]).filter(([j]) => j > i).sort((p, q) => p[1] - q[1]).slice(0, 2).forEach(([j]) => { const b = nodes[j]; S('path', { d: `M${a[0]},${a[1]} Q${(a[0] + b[0]) / 2 + (r() - .5) * 30},${(a[1] + b[1]) / 2 + (r() - .5) * 30} ${b[0]},${b[1]}`, fill: 'none', stroke: 'var(--fg3)', 'stroke-width': 2.4, opacity: .5, 'stroke-linecap': 'round' }, g); }); });
+    nodes.forEach((n, i) => { const big = i % 6 === 3; const c = S('circle', { cx: n[0], cy: n[1], r: big ? 16 + r() * 10 : n[2], fill: big ? P[[0, 1, 2][i % 3]] : 'var(--fg3)', opacity: big ? .8 : .6, class: big ? 'pulse' : '' }, g); c.style.animationDelay = (i * .4) + 's'; });
+  },
+  traj(svg, W, H) {
+    const r = seeded(9), P = PAL(), y0 = H * .94;
+    for (let i = 0; i < 70; i++) {
+      const hi = i % 23 === 5, peak = H * (hi ? .5 + r() * .15 : .1 + r() * .5), start = W * r() * .7, tau = hi ? 1e9 : 40 + r() * 160, pl = hi ? .6 : 0;
+      let d = '';
+      for (let x = start; x <= W + 20; x += 10) { const t = x - start, rise = 1 - Math.exp(-t / 22), dec = pl + (1 - pl) * Math.exp(-t / tau); d += (d ? 'L' : 'M') + x.toFixed(0) + ',' + (y0 - peak * rise * dec).toFixed(1); }
+      S('path', { d, fill: 'none', stroke: hi ? P[[4, 0, 1][i % 3]] : 'var(--fg3)', 'stroke-width': hi ? 2.4 : 1, opacity: hi ? .85 : .3, class: 'drift' + (i % 2 ? ' b' : '') }, svg);
+    }
+  },
+  flows(svg, W, H) {
+    const P = PAL(), tx = W * .86, ty = H * .6;
+    [[W * .03, H * .18, 26, P[0]], [-W * .02, H * .55, 42, P[2]], [W * .05, H * .92, 22, P[4]], [W * .3, -H * .02, 10, P[3]]].forEach(([x, y, w, c], i) => {
+      const d = `M${x},${y} C${W * .45},${y} ${W * .55},${ty + (i - 1.5) * 18} ${tx},${ty + (i - 1.5) * 18}`;
+      S('path', { d, fill: 'none', stroke: c, 'stroke-width': w, opacity: .2, 'stroke-linecap': 'round' }, svg);
+      S('path', { d, fill: 'none', stroke: c, 'stroke-width': 2, opacity: .85, 'stroke-dasharray': '2 14', class: 'dashmove' }, svg);
+    });
+    S('circle', { cx: tx, cy: ty, r: 40, fill: 'var(--fg)', opacity: .9 }, svg);
+    S('circle', { cx: tx, cy: ty, r: 66, fill: 'none', stroke: 'var(--fg3)', 'stroke-dasharray': '3 6', class: 'dashmove' }, svg);
+  },
+  orbits(svg, W, H) {
+    const P = PAL(), cx = W * .8, cy = H * .32;
+    [80, 140, 210, 290, 380].forEach((R, i) => {
+      S('ellipse', { cx, cy, rx: R * 1.35, ry: R * .55, fill: 'none', stroke: 'var(--fg3)', 'stroke-dasharray': '3 7', opacity: .55 }, svg);
+      const g = spinGroup(svg, cx, cy, 60 + i * 30, i % 2), n = 2 + i;
+      for (let j = 0; j < n; j++) { const a = j / n * 6.283 + i; S('circle', { cx: cx + Math.cos(a) * R * 1.35, cy: cy + Math.sin(a) * R * .55, r: i === 0 ? 6 : 3.5, fill: P[(i + j) % 5] }, g); }
+    });
+    S('circle', { cx, cy, r: 22, fill: 'var(--fg)' }, svg);
+  },
+  scatter(svg, W, H) {
+    const r = seeded(4), P = PAL();
+    for (let i = 0; i < 150; i++) { const x = W * r(), y = H * (.06 + .88 * Math.pow(r(), 1.3)), hot = r() < .25; S('circle', { cx: x, cy: y, r: 1.5 + r() * 5, fill: hot ? P[1] : (r() < .3 ? P[4] : 'var(--fg3)'), opacity: hot ? .6 : .4, class: 'drift' + (i % 2 ? ' b' : '') }, svg); }
+  },
+};
+function drawArt() {
+  $$('[data-art]').forEach(el => {
+    el.innerHTML = '';
+    const W = el.clientWidth, Hh = el.clientHeight; if (!W || !Hh) return;
+    const svg = S('svg', { viewBox: `0 0 ${W} ${Hh}`, preserveAspectRatio: 'none' }, el);
+    try { ART[el.dataset.art](svg, W, Hh, el); } catch (e) { console.error(el.dataset.art, e); }
+  });
+}
+const artIO = new IntersectionObserver(es => es.forEach(x => x.target.classList.toggle('paused', !x.isIntersecting)));
+$$('.bg-art').forEach(a => { a.classList.add('paused'); artIO.observe(a); });
+
+const hero = (() => {
+  const cv = $('#crowd'); const ctx = cv.getContext('2d'); const R = Math.random;
+  let C = {};
+  const colors = () => { C = { fg: CSS('--fg'), fg2: CSS('--fg2'), fg3: CSS('--fg3'), k: [CSS('--c1'), CSS('--c2'), CSS('--c3')], win: CSS('--c5') }; };
+  const kings = D.kings.map((k, i) => ({ name: k[0], w: k[1], king: true, i, x: 0, y: 0, r: 0 }));
+  let W = 0, Hh = 0, narrow = false, ents = [], parts = [], acc = 0, raf = 0, visible = true, last = 0, launches = 0, alive = 0, sinceHit = 0;
+  const cL = $('#cLaunch'), cA = $('#cAlive');
+  const pickKing = () => { let u = R() * kings.reduce((a, k) => a + k.w, 0); for (const k of kings) { u -= k.w; if (u <= 0) return k; } return kings[0]; };
+  const newPart = b => { const a = R() * 6.283; return { b, a, d: R(), sp: (R() * .5 + .25) * (R() < .5 ? -1 : 1), x: b.x, y: b.y, tr: [] }; };
+  function place() {
+    const r = cv.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
+    const nw = Math.min(2400, Math.round(r.width)), nh = Math.min(900, Math.round(r.height));
+    if (nw === W && nh === Hh) return;
+    W = nw; Hh = nh; cv.width = Math.round(W * dpr); cv.height = Math.round(Hh * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    narrow = W < 560;
+    const pos = narrow ? [[.5, .36], [.78, .72], [.24, .72]] : [[.62, .48], [.86, .7], [.84, .22]];
+    const base = Math.min(W, Hh) * (narrow ? .17 : .16);
+    kings.forEach((k, i) => { k.x = W * pos[i][0]; k.y = Hh * pos[i][1]; k.r = base * Math.sqrt(k.w / kings[0].w); });
+    if (!W || !Hh) return;
+    const want = Math.max(80, Math.min(200, Math.round(W * Hh / 2800)));
+    while (parts.length < want) parts.push(newPart(pickKing()));
+    if (parts.length > want) parts.length = want;
+    for (const p of parts) if (!p.placed) { const b = p.b, rad = b.r + 7 + p.d * 24; p.x = b.x + Math.cos(p.a) * rad; p.y = b.y + Math.sin(p.a) * rad; p.tr = []; p.placed = true; }
+  }
+  function blocked(x, y, pad) {
+    for (const k of kings) if (Math.hypot(x - k.x, y - k.y) < k.r + pad + 60) return true;
+    for (const e of ents) if (Math.hypot(x - e.x, y - e.y) < e.R + pad + 70) return true;
+    return false;
+  }
+  function spawn() {
+    sinceHit++;
+    const hit = sinceHit >= 5 && R() < .45, Rr = hit ? 12 : 8;
+    let x, y, n = 0; do { x = W * (narrow ? .1 + R() * .8 : .08 + R() * .34); y = Hh * (.18 + R() * .66); n++; } while (blocked(x, y, Rr) && n < 50);
+    if (n >= 50) return;
+    if (hit) sinceHit = 0;
+    const e = { x, y, r: 0, R: Rr, t: 0, life: hit ? 16 : 6 + R() * 2.5, hit, king: false, a: 0, src: [] };
+    ents.push(e); launches++; if (hit) alive++;
+    let want = hit ? 18 : 6 + Math.floor(R() * 4);
+    for (let i = 0; i < parts.length * 3 && want > 0; i++) { const p = parts[Math.floor(R() * parts.length)]; if (p.b.king) { if (!e.src.includes(p.b)) e.src.push(p.b); p.b = e; p.d = R(); want--; } }
+  }
+  function step(dt) {
+    acc += dt;
+    const every = narrow ? 3.6 : 2.8;
+    while (acc > every) { acc -= every; if (ents.length < (narrow ? 2 : 3)) spawn(); }
+    for (const e of ents) { e.t += dt; const g = Math.min(1, e.t / 1.4), s = Math.max(0, Math.min(1, (e.life + 1.4 - e.t) / 1.4)), ease = 1 - Math.pow(1 - g, 3); e.r = e.R * ease * (e.hit ? 1 + Math.min(1, e.t / 6) * .5 : 1) * s; e.a = ease * s; }
+    ents = ents.filter(e => { if (e.t > e.life + 1.4) { for (const p of parts) if (p.b === e) p.b = pickKing(); if (e.hit) alive = Math.max(0, alive - 1); return false; } return true; });
+    const k = 1 - Math.pow(.35, dt);
+    for (const p of parts) {
+      const b = p.b; p.a += p.sp * dt * (b.king ? .16 : .55);
+      const rad = b.r + 7 + p.d * (b.king ? 24 : 14);
+      p.x += (b.x + Math.cos(p.a) * rad - p.x) * k; p.y += (b.y + Math.sin(p.a) * rad - p.y) * k;
+      p.tr.push(p.x, p.y); if (p.tr.length > 20) p.tr.splice(0, 2);
+    }
+    cL.textContent = launches; cA.textContent = alive;
+  }
+  function label(txt, x, y, col, a) { ctx.globalAlpha = a; ctx.font = '500 10px "JetBrains Mono", monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom'; ctx.fillStyle = col; ctx.fillText(txt, x, y); ctx.globalAlpha = 1; }
+  function draw() {
+    ctx.clearRect(0, 0, W, Hh);
+    for (const e of ents) for (const s of e.src) { ctx.globalAlpha = e.a * .4; ctx.setLineDash([3, 6]); ctx.beginPath(); ctx.moveTo(s.x, s.y); ctx.lineTo(e.x, e.y); ctx.strokeStyle = C.k[s.i]; ctx.lineWidth = 1.2; ctx.stroke(); }
+    ctx.setLineDash([]); ctx.globalAlpha = 1;
+    for (const k of kings) { ctx.beginPath(); ctx.arc(k.x, k.y, k.r, 0, 6.283); ctx.fillStyle = C.k[k.i]; ctx.globalAlpha = .14; ctx.fill(); ctx.globalAlpha = 1; ctx.lineWidth = 2; ctx.strokeStyle = C.k[k.i]; ctx.stroke(); }
+    for (const p of parts) {
+      const c = p.b.king ? C.k[p.b.i] : (p.b.hit ? C.win : C.fg);
+      const t = p.tr; if (t.length >= 4) { ctx.globalAlpha = .28; ctx.strokeStyle = c; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(t[0], t[1]); for (let i = 2; i < t.length; i += 2) ctx.lineTo(t[i], t[i + 1]); ctx.stroke(); }
+      ctx.globalAlpha = 1; ctx.fillStyle = c; ctx.beginPath(); ctx.arc(p.x, p.y, 2, 0, 6.283); ctx.fill();
+    }
+    for (const e of ents) {
+      if (e.r < .4) continue;
+      ctx.globalAlpha = Math.max(.15, e.a); ctx.fillStyle = e.hit && e.t > 3 ? C.win : C.fg;
+      ctx.fillRect(e.x - e.r, e.y - e.r, e.r * 2, e.r * 2); ctx.globalAlpha = 1;
+      label(e.hit && e.t > 3 ? T('grows') : T('newGame'), e.x, e.y - e.r - 8, e.hit && e.t > 3 ? C.win : C.fg2, e.a);
+    }
+    for (const k of kings) {
+      ctx.font = `600 ${narrow ? 12 : 14}px "Inter Tight", system-ui, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = C.fg;
+      ctx.fillText(k.name, k.x, k.y - 7);
+      ctx.font = `500 ${narrow ? 9.5 : 10.5}px "JetBrains Mono", monospace`; ctx.fillStyle = C.fg2;
+      ctx.fillText(`${fmt(k.w)} ${T('kPlayers')}`, k.x, k.y + 11);
+    }
+  }
+  function frame(ts) { raf = 0; if (!visible || document.hidden) return; const dt = Math.min(.05, last ? (ts - last) / 1000 : 0); last = ts; step(dt); draw(); raf = requestAnimationFrame(frame); }
+  function start() { if (!RM && !raf && visible && !document.hidden) { last = 0; raf = requestAnimationFrame(frame); } }
+  colors(); place(); acc = 2.6; for (let i = 0; i < 150; i++) step(1 / 60); draw();
+  new IntersectionObserver(es => { visible = es[0].isIntersecting; start(); }).observe(cv);
+  document.addEventListener('visibilitychange', start);
+  new ResizeObserver(debounce(() => { place(); draw(); }, 120)).observe(cv);
+  if (document.fonts) document.fonts.ready.then(draw);
+  return { recolor() { colors(); draw(); } };
+})();
+
+function drawArea() {
+  const box = $('#chArea'); box.innerHTML = '';
+  const W = box.clientWidth, narrow = W < 640, Ht = narrow ? 250 : 340;
+  const m = { l: narrow ? 26 : 34, r: narrow ? 6 : 14, t: 12, b: 26 };
+  const data = D.monthly, n = data.length, ymax = Math.ceil(Math.max(...data.map(d => d[1] + d[2])) / 2) * 2;
+  const x = i => m.l + i * (W - m.l - m.r) / (n - 1), y = v => m.t + (1 - v / ymax) * (Ht - m.t - m.b);
+  const svg = S('svg', { width: W, height: Ht, viewBox: `0 0 ${W} ${Ht}`, role: 'img', 'aria-label': 'Área apilada: jugadores de GaaS y del resto de Steam, 2018 a 2026.' }, box);
+  const defs = S('defs', {}, svg), gid = 'ga' + Math.random().toString(36).slice(2, 6), gid2 = gid + 'b';
+  const lg = S('linearGradient', { id: gid, x1: 0, y1: 0, x2: 0, y2: 1 }, defs); S('stop', { offset: 0, 'stop-color': CSS('--c1'), 'stop-opacity': .95 }, lg); S('stop', { offset: 1, 'stop-color': CSS('--c1'), 'stop-opacity': .35 }, lg);
+  const lg2 = S('linearGradient', { id: gid2, x1: 0, y1: 0, x2: 0, y2: 1 }, defs); S('stop', { offset: 0, 'stop-color': CSS('--c3'), 'stop-opacity': .55 }, lg2); S('stop', { offset: 1, 'stop-color': CSS('--c3'), 'stop-opacity': .12 }, lg2);
+  for (let v = 0; v <= ymax; v += 2) { S('line', { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), class: 'gridl' }, svg); S('text', { x: m.l - 7, y: y(v) + 4, 'text-anchor': 'end', class: 'tick' }, svg).textContent = v; }
+  data.forEach((d, i) => { const [yy, mm] = d[0].split('-'); if (mm === '01' && (!narrow || +yy % 2 === 0)) S('text', { x: x(i), y: Ht - 6, 'text-anchor': 'middle', class: 'tick' }, svg).textContent = narrow ? "'" + yy.slice(2) : yy; });
+  const id = 'clipA' + Math.random().toString(36).slice(2, 7);
+  S('rect', { x: m.l, y: 0, width: W - m.l - m.r, height: Ht, class: 'a-grow-x' }, S('clipPath', { id }, defs));
+  const g = S('g', { 'clip-path': `url(#${id})` }, svg);
+  let ls = `M${x(0)},${y(0)}`, top = '', mid = '';
+  data.forEach((d, i) => { ls += `L${x(i)},${y(d[1])}`; top += `${i ? 'L' : 'M'}${x(i)},${y(d[1] + d[2])}`; });
+  for (let i = n - 1; i >= 0; i--) mid += `L${x(i)},${y(data[i][1])}`;
+  S('path', { d: top + mid + 'Z', fill: `url(#${gid2})` }, g);
+  S('path', { d: ls + `L${x(n - 1)},${y(0)}Z`, fill: `url(#${gid})` }, g);
+  S('path', { d: top, fill: 'none', stroke: CSS('--c3'), 'stroke-width': 1.6 }, g);
+  S('path', { d: ls.replace(/^M[^L]+/, 'M' + x(0) + ',' + y(data[0][1])), fill: 'none', stroke: CSS('--c1'), 'stroke-width': 2 }, g);
+  const vl = S('line', { y1: m.t, y2: Ht - m.b, stroke: CSS('--fg'), 'stroke-width': 1, 'stroke-dasharray': '3 3', opacity: 0 }, svg);
+  const dot = S('circle', { r: 5, fill: CSS('--c1'), stroke: CSS('--bg'), 'stroke-width': 2, opacity: 0 }, svg);
+  const tip = H('div', 'tip', box, '<span class="m"></span><span class="pc"></span><span class="bar2"><i></i></span><span class="vals"><span></span><span></span></span>');
+  const tm = tip.querySelector('.m'), tpc = tip.querySelector('.pc'), tbar = tip.querySelector('.bar2 i'), [tv1, tv2] = tip.querySelectorAll('.vals span');
+  const hit = S('rect', { x: m.l, y: 0, width: W - m.l - m.r, height: Ht, fill: 'transparent' }, svg);
+  const show = i => {
+    const d = data[i], [yy, mm] = d[0].split('-'), share = 100 * d[1] / (d[1] + d[2]);
+    vl.setAttribute('x1', x(i)); vl.setAttribute('x2', x(i)); vl.setAttribute('opacity', .6);
+    dot.setAttribute('cx', x(i)); dot.setAttribute('cy', y(d[1])); dot.setAttribute('opacity', 1);
+    tm.textContent = `${MESES[LG()][+mm - 1]} ${yy}`;
+    tpc.innerHTML = `${fmt(share)}%<small>${T('ofTotal')}</small>`;
+    tbar.style.width = share + '%';
+    tv1.textContent = `GaaS ${fmt(d[1], 1)} M`; tv2.textContent = `${T('rest')} ${fmt(d[2], 1)} M`;
+    const tx = Math.max(0, Math.min(W - 214, x(i) + (x(i) > W * .6 ? -226 : 14))), ty = Math.max(0, Math.min(Ht - 120, y(d[1] + d[2]) - 40));
+    tip.style.setProperty('--tx', tx + 'px'); tip.style.setProperty('--ty', ty + 'px'); tip.classList.add('on');
+  };
+  const move = ev => { const r = svg.getBoundingClientRect(); show(Math.max(0, Math.min(n - 1, Math.round((ev.clientX - r.left - m.l) / (W - m.l - m.r) * (n - 1))))); };
+  hit.addEventListener('pointermove', move); hit.addEventListener('pointerdown', move);
+  hit.addEventListener('pointerleave', () => { tip.classList.remove('on'); vl.setAttribute('opacity', 0); dot.setAttribute('opacity', 0); });
+}
+
+function drawSlope() {
+  const box = $('#chSlope'); box.innerHTML = '';
+  const W = box.clientWidth, narrow = W < 460, row = narrow ? 27 : 31, Ht = row * 10 + 34, fs = narrow ? 12 : 13.5;
+  const cl = narrow ? W * .43 : W * .4, cr = W - cl;
+  const svg = S('svg', { width: W, height: Ht, viewBox: `0 0 ${W} ${Ht}`, role: 'img', 'aria-label': 'Top 10 de juegos como servicio en 2018 y en 2026, con líneas entre los que siguen.' }, box);
+  const y = i => 30 + i * row + row / 2, P = PAL(), lineCols = [P[0], P[3], P[4], P[2], P[0]];
+  S('text', { x: cl, y: 14, 'text-anchor': 'end', class: 'tick', 'font-size': 12 }, svg).textContent = '2018';
+  S('text', { x: cr, y: 14, class: 'tick', 'font-size': 12 }, svg).textContent = '2026';
+  const a = D.top18, b = D.top26; let ci = 0; const colOf = {};
+  a.forEach(nm => { if (b.includes(nm)) colOf[nm] = lineCols[ci++ % lineCols.length]; });
+  a.forEach((nm, i) => { const j = b.indexOf(nm); if (j >= 0) S('path', { d: `M${cl + 8},${y(i)} C${(cl + cr) / 2},${y(i)} ${(cl + cr) / 2},${y(j)} ${cr - 8},${y(j)}`, fill: 'none', stroke: colOf[nm], 'stroke-width': 3, 'stroke-linecap': 'round', pathLength: 1, class: 'a-draw', style: `--d:${.2 + i * .1}s` }, svg); });
+  a.forEach((nm, i) => {
+    const keep = b.includes(nm);
+    S('text', { x: cl, y: y(i) + 4.5, 'text-anchor': 'end', 'font-size': fs, 'font-weight': keep ? 550 : 400, fill: keep ? CSS('--fg') : CSS('--fg3') }, svg).textContent = `${i + 1}. ${nm}`;
+    if (keep) S('circle', { cx: cl + 8, cy: y(i), r: 4.5, fill: colOf[nm] }, svg);
+  });
+  b.forEach((nm, j) => {
+    const keep = a.includes(nm);
+    const t = S('text', { x: cr, y: y(j) + 4.5, 'font-size': fs, 'font-weight': 550, fill: keep ? CSS('--fg') : CSS('--c2'), class: keep ? '' : 'a-pop', style: `--d:${.7 + j * .07}s` }, svg);
+    t.textContent = `${j + 1}. ${nm}`;
+    if (keep) S('circle', { cx: cr - 8, cy: y(j), r: 4.5, fill: colOf[nm] }, svg);
+  });
+}
+
+function drawPers() {
+  const box = $('#chPers'); box.innerHTML = '';
+  D.pers.forEach((p, i) => {
+    const r = H('div', 'db-row', box); H('span', '', r, p[0]);
+    const tr = H('div', 'db-track', r);
+    const lo = Math.min(p[1], p[2]), hi = Math.max(p[1], p[2]);
+    const seg = H('div', 'db-seg a-grow-x', tr); seg.style.left = lo + '%'; seg.style.width = (hi - lo) + '%'; seg.style.setProperty('--d', (.1 + i * .12) + 's');
+    const a = H('div', 'db-dot ls a-pop', tr, `<em>${p[1]}%</em>`); a.style.left = p[1] + '%'; a.style.setProperty('--d', (.4 + i * .12) + 's');
+    const b = H('div', 'db-dot no a-pop', tr, `<em>${p[2]}%</em>`); b.style.left = p[2] + '%'; b.style.setProperty('--d', (.2 + i * .12) + 's');
+  });
+}
+
+function drawDots() {
+  const box = $('#chDots'); box.innerHTML = '';
+  const [N, r1, r2, r3] = D.funnel, W = box.clientWidth, s = W < 520 ? 10 : W < 900 ? 12 : 14;
+  const cols = Math.floor(W / s), rows = Math.ceil(N / cols), Ht = rows * s + 4;
+  const svg = S('svg', { width: W, height: Ht, viewBox: `0 0 ${W} ${Ht}`, role: 'img', 'aria-label': `${N} puntos; ${r1} verdes, ${r2} azules y ${r3} naranjas.` }, box);
+  const rnd = seeded(7);
+  const idx = [...Array(N).keys()]; for (let i = N - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [idx[i], idx[j]] = [idx[j], idx[i]]; }
+  const lvl = new Array(N).fill(0); idx.slice(0, r1).forEach(k => lvl[k] = 1); idx.slice(0, r2).forEach(k => lvl[k] = 2); idx.slice(0, r3).forEach(k => lvl[k] = 3);
+  const col = [CSS('--dot'), CSS('--c5'), CSS('--c1'), CSS('--c2')], delay = [0, 1.0, 2.2, 3.2];
+  const off = (W - cols * s) / 2 + s / 2;
+  for (let k = 0; k < N; k++) {
+    const cx = off + (k % cols) * s, cy = Math.floor(k / cols) * s + s / 2 + 2, L = lvl[k];
+    const a = { cx, cy, r: L === 3 ? s * .46 : L ? s * .38 : s * .3, fill: col[L] };
+    if (L) { a.class = 'a-lit'; a.style = `--d:${delay[L] + rnd() * .6}s`; }
+    S('circle', a, svg);
+    if (L === 3) S('circle', { cx, cy, r: s * .8, fill: 'none', stroke: CSS('--c2'), 'stroke-width': 1.2, class: 'a-pop', style: `--d:${delay[3] + .6}s` }, svg);
+  }
+}
+
+function drawYears() {
+  const box = $('#chYears'); box.innerHTML = '';
+  const yb = H('div', 'yb', box), mx = Math.max(...D.years.map(d => d[1]));
+  D.years.forEach((d, i) => {
+    const c = H('div', '', yb);
+    H('span', 'v', c, fmt(d[1]));
+    const wrap = H('div', '', c); wrap.style.display = 'flex'; wrap.style.alignItems = 'flex-end'; wrap.style.justifyContent = 'center';
+    const bar = H('div', 'bar a-grow-y', wrap); bar.style.height = (100 * d[1] / mx) + '%'; bar.style.width = '100%'; bar.style.setProperty('--d', (i * .08) + 's');
+    H('span', 'y', c, d[0]);
+    H('span', 'r', c, fmt(d[2], 1) + '%');
+  });
+}
+
+function drawPeople() {
+  const box = $('#chPeople'); box.innerHTML = '';
+  const W = Math.min(box.clientWidth, 420), s = W / 10, top = 54, Ht = s * 10 + top;
+  const svg = S('svg', { width: W, height: Ht, viewBox: `0 0 ${W} ${Ht}`, role: 'img', 'aria-label': `100 figuras: ${D.sub[0]} de rivales directos, ${D.sub[1]} de otros juegos, ${D.sub[2]} nuevos.` }, box);
+  const cols = [CSS('--c1'), CSS('--c3'), CSS('--c5')], names = T('src'), srcX = [W * .17, W * .5, W * .83];
+  names.forEach((t, g) => {
+    S('text', { x: srcX[g], y: 12, 'text-anchor': 'middle', class: 'tick', style: `fill:${cols[g]}` }, svg).textContent = t.toUpperCase();
+    S('circle', { cx: srcX[g], cy: 30, r: 7, fill: 'none', stroke: cols[g], 'stroke-width': 1.5, 'stroke-dasharray': '2 3' }, svg);
+  });
+  const figs = []; let k = 0;
+  D.sub.forEach((n, g) => { for (let i = 0; i < n; i++, k++) {
+    const cx = (k % 10) * s + s / 2, cy = top + Math.floor(k / 10) * s + s / 2;
+    const outer = S('g', { transform: `translate(${cx},${cy})` }, svg), inner = S('g', {}, outer);
+    S('circle', { cx: 0, cy: -s * .2, r: s * .13, fill: cols[g] }, inner);
+    S('path', { d: `M${-s * .24},${s * .34} v-${s * .08} a${s * .24},${s * .2} 0 0 1 ${s * .48},0 v${s * .08} z`, fill: cols[g] }, inner);
+    figs.push({ el: inner, dx: srcX[g] - cx, dy: 30 - cy });
+  } });
+  const card = box.closest('.card');
+  if (card) card._onplay = () => {
+    if (RM) return;
+    figs.forEach((f, i) => f.el.animate(
+      [{ transform: `translate(${f.dx}px,${f.dy}px) scale(.35)`, opacity: 0 }, { transform: `translate(${f.dx}px,${f.dy}px) scale(.6)`, opacity: 1, offset: .15 }, { transform: 'translate(0px,0px) scale(1)', opacity: 1 }],
+      { duration: 1300, delay: 250 + i * 22, easing: 'cubic-bezier(.45,.05,.2,1)', fill: 'backwards' }));
+  };
+  const lg = $('#plLegend'); lg.innerHTML = '';
+  T('srcLong').map((t, g) => [t, g]).forEach(([t, g]) => {
+    const d = H('div', '', lg); const b = H('b', 'count', d, String(D.sub[g])); b.style.color = cols[g];
+    H('span', '', d, t);
+  });
+}
+
+function drawCong() {
+  const box = $('#chCong'); box.innerHTML = '';
+  const lo = Math.log10(.05), hi = Math.log10(60);
+  D.cong.forEach((c, i) => {
+    if (i === 6) H('div', 'cg-sep', box);
+    const r = H('div', 'cg-row ' + (c[1] > 5 ? 'hot' : 'cold'), box);
+    H('div', 'nm', r, LG() === 'en' ? c[5] : c[0]);
+    const tr = H('div', 'tr', r);
+    const b = H('div', 'bar a-grow-x', tr); b.style.width = `calc((100% - 260px) * ${((Math.log10(c[1]) - lo) / (hi - lo)).toFixed(3)})`; b.style.minWidth = '6px'; b.style.setProperty('--d', (i * .06) + 's');
+    H('span', 'val', tr, `${fmt(c[1], 1)} (${fmt(c[2], 1)}%)`);
+    H('span', 'chips', tr, `<span class="chip g">GaaS ${fmt(c[3])}%</span><span class="chip o">${T('pre')} ${fmt(c[4])}%</span>`);
+  });
+}
+
+function solve(k, inc) {
+  const S_ = ((k - 1) + Math.sqrt((k - 1) * (k - 1) + 4 * k * inc)) / (2 * k);
+  let x = (S_ - inc) / k, tot = S_; if (x <= 0) { x = 0; tot = inc; }
+  const p = tot > 0 ? x / tot : 0; return { x, p, prof: p - x, keep: tot > 0 ? inc / tot : 1 };
+}
+const raceFlow = (() => {
+  const cv = $('#raceCv'); if (!cv) return { recolor() {} };
+  const ctx = cv.getContext('2d'), nReal = D.contest.n, n = Math.round(nReal), q = solve(nReal, D.contest.I);
+  const nums = () => {
+    $('#rSpend').textContent = 'US$ ' + fmt(1000 * q.x, 0) + ' M'; $('#rBack').textContent = 'US$ ' + fmt(1000 * q.p, 0) + ' M';
+    $('#rNet').textContent = 'US$ ' + fmt(1000 * q.prof, 1) + ' M'; $('#rAll').textContent = 'US$ ' + fmt(1000 * nReal * q.x, 0) + ' M';
+  };
+  nums();
+  let W = 0, Hh = 0, C = {}, parts = [], acc = [0, 0, 0], raf = 0, last = 0, visible = false, studios = [], pot = {}, king = {};
+  const colors = () => { C = { fg: CSS('--fg'), fg2: CSS('--fg2'), fg3: CSS('--fg3'), spend: CSS('--c2'), back: CSS('--c5'), keep: CSS('--c1') }; };
+  function place() {
+    const r = cv.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
+    const nw = Math.min(2000, Math.round(r.width)), nh = Math.min(700, Math.round(r.height));
+    if (!nw || !nh || (nw === W && nh === Hh)) return;
+    W = nw; Hh = nh; cv.width = W * dpr; cv.height = Hh * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    studios = Array.from({ length: n }, (_, i) => ({ x: W * .1, y: Hh * (.12 + .76 * i / (n - 1)) }));
+    pot = { x: W * .48, y: Hh * .5, r: Math.min(Hh * .16, 52) };
+    king = { x: W * .84, y: Hh * .5, r: Math.min(Hh * .27, 92) };
+  }
+  const RATE = 46;
+  function emit(kind) {
+    const i = Math.floor(Math.random() * n), s = studios[i], j = (Math.random() - .5) * 10;
+    if (kind === 0) parts.push({ a: { x: s.x + 12, y: s.y }, b: { x: pot.x - pot.r, y: pot.y + j }, c: C.spend, t: 0, d: 1.9 + Math.random() * .4 });
+    if (kind === 1) parts.push({ a: { x: pot.x - pot.r, y: pot.y + j }, b: { x: s.x + 12, y: s.y + 5 }, c: C.back, t: 0, d: 2.1 + Math.random() * .4, bend: 1 });
+    if (kind === 2) parts.push({ a: { x: pot.x + pot.r, y: pot.y + j }, b: { x: king.x - king.r, y: king.y + j * 3 }, c: C.keep, t: 0, d: 1.6 + Math.random() * .4 });
+  }
+  function step(dt) {
+    const rates = [RATE * nReal * q.x, RATE * nReal * q.p, RATE * q.keep];
+    for (let k = 0; k < 3; k++) { acc[k] += dt * rates[k]; while (acc[k] > 1) { acc[k]--; emit(k); } }
+    for (const p of parts) p.t += dt / p.d;
+    parts = parts.filter(p => p.t < 1);
+  }
+  const ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+  function draw() {
+    ctx.clearRect(0, 0, W, Hh);
+    ctx.font = '500 10px "JetBrains Mono", monospace'; ctx.textBaseline = 'middle';
+    ctx.strokeStyle = C.fg3; ctx.globalAlpha = .35; ctx.lineWidth = 1; ctx.setLineDash([2, 5]);
+    for (const s of studios) { ctx.beginPath(); ctx.moveTo(s.x + 12, s.y); ctx.quadraticCurveTo((s.x + pot.x) / 2, (s.y + pot.y) / 2 - 10, pot.x - pot.r, pot.y); ctx.stroke(); }
+    ctx.beginPath(); ctx.moveTo(pot.x + pot.r, pot.y); ctx.lineTo(king.x - king.r, king.y); ctx.stroke();
+    ctx.setLineDash([]); ctx.globalAlpha = 1;
+    for (const p of parts) {
+      const e = ease(p.t), mx = (p.a.x + p.b.x) / 2, my = (p.a.y + p.b.y) / 2 + (p.bend ? 26 : -10);
+      const x = (1 - e) * (1 - e) * p.a.x + 2 * (1 - e) * e * mx + e * e * p.b.x, y = (1 - e) * (1 - e) * p.a.y + 2 * (1 - e) * e * my + e * e * p.b.y;
+      ctx.globalAlpha = Math.min(1, p.t * 6, (1 - p.t) * 6); ctx.fillStyle = p.c; ctx.beginPath(); ctx.arc(x, y, 2.4, 0, 6.283); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    for (const s of studios) { ctx.fillStyle = C.fg; ctx.fillRect(s.x - 7, s.y - 7, 14, 14); }
+    ctx.fillStyle = C.fg2; ctx.textAlign = 'center'; ctx.fillText(T('studios'), W * .1, Hh * .04 + 2);
+    ctx.beginPath(); ctx.arc(pot.x, pot.y, pot.r, 0, 6.283); ctx.fillStyle = C.fg; ctx.globalAlpha = .08; ctx.fill(); ctx.globalAlpha = 1; ctx.strokeStyle = C.fg; ctx.lineWidth = 1.5; ctx.stroke();
+    ctx.fillStyle = C.fg; ctx.font = '600 13px "Inter Tight", system-ui, sans-serif'; ctx.fillText(T('atStake'), pot.x, pot.y - 7);
+    ctx.font = '500 10px "JetBrains Mono", monospace'; ctx.fillStyle = C.fg2; ctx.fillText(T('pot'), pot.x, pot.y + 10);
+    ctx.beginPath(); ctx.arc(king.x, king.y, king.r, 0, 6.283); ctx.fillStyle = C.keep; ctx.globalAlpha = .16; ctx.fill(); ctx.globalAlpha = 1; ctx.strokeStyle = C.keep; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = C.fg; ctx.font = '600 14px "Inter Tight", system-ui, sans-serif'; ctx.fillText(T('leaders'), king.x, king.y - 8);
+    ctx.font = '500 10px "JetBrains Mono", monospace'; ctx.fillStyle = C.fg2; ctx.fillText(T('keep')(fmt(1000 * q.keep)), king.x, king.y + 10);
+  }
+  function frame(ts) { raf = 0; if (!visible || document.hidden) return; const dt = Math.min(.05, last ? (ts - last) / 1000 : 0); last = ts; step(dt); draw(); raf = requestAnimationFrame(frame); }
+  function start() { if (!RM && !raf && visible && !document.hidden) { last = 0; raf = requestAnimationFrame(frame); } }
+  colors(); place(); for (let i = 0; i < 180; i++) step(1 / 60); draw();
+  new IntersectionObserver(es => { visible = es[0].isIntersecting; start(); }).observe(cv);
+  document.addEventListener('visibilitychange', start);
+  new ResizeObserver(debounce(() => { place(); draw(); }, 120)).observe(cv);
+  return { recolor() { colors(); nums(); draw(); } };
+})();
+
+function nav() {
+  const bar = $('.progress'), links = $$('.nav-links a'), secs = links.map(a => $(a.getAttribute('href')));
+  const on = () => {
+    const h = document.documentElement, p = h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight);
+    bar.style.transform = `scaleX(${p})`;
+    let cur = null; secs.forEach(s => { if (s && s.getBoundingClientRect().top < innerHeight * .4) cur = s; });
+    links.forEach((a, i) => a.classList.toggle('on', secs[i] === cur));
+  };
+  addEventListener('scroll', on, { passive: true }); on();
+}
+
+const CHARTS = [drawArea, drawSlope, drawPers, drawDots, drawYears, drawPeople, drawCong, drawArt];
+function renderAll() { CHARTS.forEach(f => { try { f(); } catch (e) { console.error(f.name, e); } }); }
+
+function theme() {
+  const root = document.documentElement, btn = $('#themeBtn'), lbl = $('#themeLbl'), mq = matchMedia('(prefers-color-scheme: light)');
+  const cur = () => root.dataset.theme || (mq.matches ? 'light' : 'dark');
+  try { const s = localStorage.getItem('lsp-theme'); if (s === 'light' || s === 'dark') root.dataset.theme = s; } catch (e) { }
+  const sync = () => { lbl.textContent = cur() === 'dark' ? T('light') : T('dark'); };
+  const refresh = () => { sync(); renderAll(); hero.recolor(); raceFlow.recolor(); };
+  btn.addEventListener('click', () => {
+    root.dataset.theme = cur() === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('lsp-theme', root.dataset.theme); } catch (e) { }
+  });
+  syncTheme = sync;
+  mq.addEventListener('change', refresh);
+  new MutationObserver(refresh).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+  sync();
+}
+
+let syncTheme = () => {};
+function language() {
+  const root = document.documentElement, btn = $('#langBtn'), lbl = $('#langLbl');
+  const apply = l => {
+    root.dataset.lang = l; root.lang = l; document.title = T('title'); lbl.textContent = T('other');
+    syncTheme(); renderAll(); hero.recolor(); raceFlow.recolor();
+  };
+  btn.addEventListener('click', () => { const l = LG() === 'en' ? 'es' : 'en'; try { localStorage.setItem('lsp-lang', l); } catch (e) { } apply(l); });
+  lbl.textContent = T('other');
+}
+
+theme(); language(); hero.recolor(); raceFlow.recolor(); nav(); renderAll();
+$$('.play, .sq').forEach(el => io.observe(el));
+let lastW = innerWidth; addEventListener('resize', debounce(() => { if (innerWidth !== lastW) { lastW = innerWidth; renderAll(); } }));
+if (document.fonts) document.fonts.ready.then(drawArt);
+const artSize = new WeakMap();
+const artRedraw = debounce(drawArt, 250);
+const artRO = new ResizeObserver(es => {
+  let changed = false;
+  for (const e of es) { const w = Math.round(e.contentRect.width), h = Math.round(e.contentRect.height / 40), prev = artSize.get(e.target); if (!prev || prev[0] !== w || prev[1] !== h) { artSize.set(e.target, [w, h]); changed = true; } }
+  if (changed) artRedraw();
+});
+$$('.scene').forEach(s => artRO.observe(s));
+</script>
+
+</body>
+</html>

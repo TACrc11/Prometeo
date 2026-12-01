@@ -1,0 +1,9 @@
+pandas==2.3.3
+numpy==2.4.6
+pyarrow==26.0.0
+requests==2.34.2
+matplotlib==3.11.0
+statsmodels==0.14.6
+lifelines==0.30.3
+scikit-learn==1.9.0
+scipy==1.17.1

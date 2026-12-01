@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+
+pro-001-gaas/data/raw/*
+!pro-001-gaas/data/raw/steam_tags/
+pro-001-gaas/logs/
+pro-001-gaas/reports/latex/*.aux
+pro-001-gaas/reports/latex/*.log
+pro-001-gaas/reports/latex/*.out
+pro-001-gaas/reports/latex/*.tex
+pro-001-gaas/reports/latex/*.pdf
+pro-001-gaas/reports/latex/figs/
+pro-001-gaas/reports/latex/figs_en/
+pro-001-gaas/reports/*.pdf
+pro-001-gaas/reports/site/

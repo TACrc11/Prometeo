@@ -1,0 +1,6 @@
+frame: 130,790 rows, 9 cols
+catalog: 2,343 rows, 20 cols
+game_activity_monthly: 774,533 rows, 4 cols
+  apps: 12,236  months: 2012-07 .. 2026-10
+  null avg: 0  negative avg: 0
+store_meta: 4 rows, 13 cols

@@ -1,0 +1,133 @@
+{
+  "n_cohort_all": 8259,
+  "n_cohort_1k": 1290,
+  "LS (A+B)_n": 94,
+  "LS (A+B)_median_surv_months": 6.0,
+  "LS (A+B)_S6": 0.49999999999999994,
+  "LS (A+B)_S12": 0.44680851063829796,
+  "LS (A+B)_S24": 0.3317559513058556,
+  "LS (A+B)_ret12_median": 0.25389225247231456,
+  "LS rule-proxy (F2P/MMO online)_n": 196,
+  "LS rule-proxy (F2P/MMO online)_median_surv_months": 11.0,
+  "LS rule-proxy (F2P/MMO online)_S6": 0.5816326530612248,
+  "LS rule-proxy (F2P/MMO online)_S12": 0.4744897959183677,
+  "LS rule-proxy (F2P/MMO online)_S24": 0.33924853661500903,
+  "LS rule-proxy (F2P/MMO online)_ret12_median": 0.24327968471010014,
+  "Non-LS online_n": 425,
+  "Non-LS online_median_surv_months": 3.0,
+  "Non-LS online_S6": 0.27999999999999997,
+  "Non-LS online_S12": 0.20235294117647043,
+  "Non-LS online_S24": 0.14907777371413589,
+  "Non-LS online_ret12_median": 0.13118042380071732,
+  "Non-LS_n": 1070,
+  "Non-LS_median_surv_months": 3.0,
+  "Non-LS_S6": 0.22616822429906555,
+  "Non-LS_S12": 0.16355140186915898,
+  "Non-LS_S24": 0.11993423220144038,
+  "Non-LS_ret12_median": 0.11407952834281922,
+  "logrank_p_vs_Non-LS": 8.140984738712398e-09,
+  "logrank_p_vs_Non-LS online": 5.1150330910274515e-06,
+  "ls_by_launch_year": {
+    "2018": {
+      "n": 6,
+      "ret12_median": 0.5212773431048444
+    },
+    "2019": {
+      "n": 5,
+      "ret12_median": 0.1115724882328298
+    },
+    "2020": {
+      "n": 13,
+      "ret12_median": 0.40401665359405137
+    },
+    "2021": {
+      "n": 13,
+      "ret12_median": 0.4161809632414017
+    },
+    "2022": {
+      "n": 9,
+      "ret12_median": 0.30548124207310656
+    },
+    "2023": {
+      "n": 15,
+      "ret12_median": 0.27192413798132103
+    },
+    "2024": {
+      "n": 17,
+      "ret12_median": 0.191144324762908
+    },
+    "2025": {
+      "n": 16,
+      "ret12_median": 0.1108530267137918
+    }
+  },
+  "headline": {
+    "2018-10-01": {
+      "total_players": 2725049.15,
+      "ls_strict": 1655878.9100000004,
+      "ls_curated": 1742011.79,
+      "ls_broad": 1820652.9500000002,
+      "ls_broad_share": 0.6681174723032061,
+      "ls_strict_share": 0.6076510253035254,
+      "top5_share_all": 0.49113623143274315,
+      "hhi_all": 723.3685226581186,
+      "n_ls_ge1k": 58.0,
+      "ls_broad_ex_top3": 594429.4800000002
+    },
+    "2020-10-01": {
+      "total_players": 3847023.9,
+      "ls_strict": 1916497.26,
+      "ls_curated": 2266547.0199999996,
+      "ls_broad": 2391973.6399999997,
+      "ls_broad_share": 0.6217724927573233,
+      "ls_strict_share": 0.498176593080173,
+      "top5_share_all": 0.3724077929435271,
+      "hhi_all": 441.67947964372246,
+      "n_ls_ge1k": 89.0,
+      "ls_broad_ex_top3": 1195491.6799999997
+    },
+    "2022-10-01": {
+      "total_players": 5146849.85,
+      "ls_strict": 2576394.7900000005,
+      "ls_curated": 2869095.78,
+      "ls_broad": 3048624.3200000003,
+      "ls_broad_share": 0.5923282024634934,
+      "ls_strict_share": 0.5005770257704333,
+      "top5_share_all": 0.3088828693924305,
+      "hhi_all": 288.31066003191,
+      "n_ls_ge1k": 131.0,
+      "ls_broad_ex_top3": 1787413.2600000002
+    },
+    "2024-10-01": {
+      "total_players": 6789031.9399999995,
+      "ls_strict": 2941822.84,
+      "ls_curated": 3317545.3699999996,
+      "ls_broad": 3541520.5200000005,
+      "ls_broad_share": 0.5216532417727882,
+      "ls_strict_share": 0.4333199292622565,
+      "top5_share_all": 0.3060803172477047,
+      "hhi_all": 271.70792032122546,
+      "n_ls_ge1k": 153.0,
+      "ls_broad_ex_top3": 2008050.2700000005
+    },
+    "2026-10-01": {
+      "total_players": 7649587.860000001,
+      "ls_strict": 3213996.42,
+      "ls_curated": 3544418.8200000003,
+      "ls_broad": 3774716.6899999995,
+      "ls_broad_share": 0.49345360287161916,
+      "ls_strict_share": 0.4201528865111956,
+      "top5_share_all": 0.26803671747094615,
+      "hhi_all": 229.48535225358884,
+      "n_ls_ge1k": 157.0,
+      "ls_broad_ex_top3": 2011392.0599999994
+    }
+  },
+  "classification_counts": {
+    "non-LS": 11038,
+    "proxy": 1055,
+    "A": 97,
+    "B": 46
+  },
+  "apps_with_data": 12236
+}

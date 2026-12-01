@@ -1,0 +1,198 @@
+{
+  "persistence": {
+    "1": {
+      "annual_persistence": 0.7727272727272727,
+      "expected_tenure_years": 4.3999999999999995,
+      "M_prize_multiplier": 3.2835820895522385
+    },
+    "3": {
+      "annual_persistence": 0.8831168831168831,
+      "expected_tenure_years": 8.555555555555554,
+      "M_prize_multiplier": 4.873417721518986
+    },
+    "5": {
+      "annual_persistence": 0.7337662337662337,
+      "expected_tenure_years": 3.756097560975609,
+      "M_prize_multiplier": 2.9445506692160612
+    },
+    "10": {
+      "annual_persistence": 0.7487012987012988,
+      "expected_tenure_years": 3.9793281653746777,
+      "M_prize_multiplier": 3.0658968743778625
+    }
+  },
+  "persistence_nonLS": {
+    "1": 0.14935064935064934,
+    "3": 0.3874458874458874,
+    "5": 0.4792207792207792,
+    "10": 0.5642857142857143
+  },
+  "new_share_top5_by_year": {
+    "2013": 0.0,
+    "2014": 0.0,
+    "2015": 0.0,
+    "2016": 0.0,
+    "2017": 0.0,
+    "2018": 0.0,
+    "2019": 0.067,
+    "2020": 0.1,
+    "2021": 0.233,
+    "2022": 0.4,
+    "2023": 0.283,
+    "2024": 0.35,
+    "2025": 0.3,
+    "2026": 0.24
+  },
+  "new_share_top10_by_year": {
+    "2013": 0.0,
+    "2014": 0.0,
+    "2015": 0.0,
+    "2016": 0.0,
+    "2017": 0.0,
+    "2018": 0.0,
+    "2019": 0.05,
+    "2020": 0.167,
+    "2021": 0.242,
+    "2022": 0.367,
+    "2023": 0.35,
+    "2024": 0.408,
+    "2025": 0.433,
+    "2026": 0.42
+  },
+  "dethroners": {
+    "5": [
+      {
+        "name": "Destiny 2",
+        "first_month": "2019-10",
+        "months": 8
+      },
+      {
+        "name": "Apex Legends\u2122",
+        "first_month": "2021-02",
+        "months": 51
+      },
+      {
+        "name": "Lost Ark",
+        "first_month": "2022-02",
+        "months": 13
+      }
+    ],
+    "10": [
+      {
+        "name": "Destiny 2",
+        "first_month": "2019-10",
+        "months": 40
+      },
+      {
+        "name": "Apex Legends\u2122",
+        "first_month": "2020-11",
+        "months": 71
+      },
+      {
+        "name": "NARAKA: BLADEPOINT",
+        "first_month": "2021-08",
+        "months": 26
+      },
+      {
+        "name": "Lost Ark",
+        "first_month": "2022-02",
+        "months": 15
+      },
+      {
+        "name": "Call of Duty\u00ae",
+        "first_month": "2022-10",
+        "months": 27
+      },
+      {
+        "name": "HELLDIVERS\u2122 2",
+        "first_month": "2024-02",
+        "months": 6
+      },
+      {
+        "name": "Path of Exile 2",
+        "first_month": "2024-12",
+        "months": 7
+      },
+      {
+        "name": "Marvel Rivals",
+        "first_month": "2024-12",
+        "months": 19
+      },
+      {
+        "name": "Delta Force",
+        "first_month": "2025-01",
+        "months": 17
+      },
+      {
+        "name": "ARC Raiders",
+        "first_month": "2025-11",
+        "months": 8
+      }
+    ]
+  },
+  "p_big_ls_reaches_top5": 0.2641509433962264,
+  "p_big_ls_reaches_top10": 0.4339622641509434,
+  "n_big_ls": 53,
+  "dynamic": {
+    "M_top10": 3.0658968743778625,
+    "s_top10": 0.7487012987012988,
+    "delta": 0.9,
+    "static": {
+      "M": 1.0,
+      "entrant_total_spend_xV": 0.32531291495256,
+      "spend_share_of_prize": 0.32531291495256,
+      "profit_each_xV": 0.0014203163793729684,
+      "profit_each_defended_xV": 0.0014202744042925153,
+      "defense_spend_xV": 5.175712410271902e-06,
+      "entrant_total_spend_defended_xV": 0.3253082961337186
+    },
+    "dynamic_at_M": {
+      "M": 3.0658968743778625,
+      "entrant_total_spend_xV": 2.164810362360857,
+      "spend_share_of_prize": 0.7060936655934145,
+      "profit_each_xV": 0.022747564150689237,
+      "profit_each_defended_xV": 0.009526040734861269,
+      "defense_spend_xV": 0.8105002139843553,
+      "entrant_total_spend_defended_xV": 1.4474994441663043
+    }
+  },
+  "gibrat": {
+    "lq": {
+      "coef": 0.01658802599837569,
+      "se": 0.00445391839662904,
+      "p": 0.0001958060280488441
+    },
+    "ls": {
+      "coef": -0.06709799564832673,
+      "se": 0.05867206670090851,
+      "p": 0.2527851761089862
+    },
+    "lq:ls": {
+      "coef": 0.0006189973323705749,
+      "se": 0.008209721167352725,
+      "p": 0.9398979752670701
+    },
+    "n_obs": 9236,
+    "slope_noLS": {
+      "coef": 0.01651173723287258,
+      "se": 0.004453467164177413
+    },
+    "slope_LS": {
+      "coef": 0.01676171970154744,
+      "se": 0.006757331817869464
+    }
+  },
+  "tag_concentration": {
+    "n_tags": 275,
+    "log_hhi_online": {
+      "coef": -0.16700417890289718,
+      "se": 0.14511624802968176,
+      "p": 0.24980204641763015
+    },
+    "top1_online": {
+      "coef": -0.05568247010445174,
+      "se": 0.04302471545566406,
+      "p": 0.19559728295776224
+    }
+  }
+}
