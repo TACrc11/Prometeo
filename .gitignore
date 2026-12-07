@@ -15,8 +15,3 @@ pro-001-gaas/reports/latex/figs/
 pro-001-gaas/reports/latex/figs_en/
 pro-001-gaas/reports/*.pdf
 pro-001-gaas/reports/site/
-
-pro-002-pobreza/data/raw/
-pro-002-pobreza/data/processed/*.pkl
-pro-002-pobreza/logs/
-pro-002-pobreza/docs/
