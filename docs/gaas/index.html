@@ -327,6 +327,64 @@ footer b{color:var(--fg);font-weight:600}
 .go .a-draw{stroke-dasharray:1;animation:draw 1.8s cubic-bezier(.65,0,.35,1) both;animation-delay:var(--d,0s)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
+<style>
+
+:root{--glass-a:rgba(255,255,255,.085);--glass-b:rgba(255,255,255,.02);--tint:rgba(10,10,14,.34);--rim-hi:rgba(255,255,255,.42);--rim-lo:rgba(255,255,255,.05);
+  --spec:rgba(255,255,255,.30);--sheen:rgba(255,255,255,.10);--gblur:30px;--gsat:1.9;--wall:#08080a;--blob-o:.34;--lens:rgba(255,255,255,.13)}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){--glass-a:rgba(255,255,255,.55);--glass-b:rgba(255,255,255,.22);--rim-hi:rgba(255,255,255,.95);--rim-lo:rgba(20,20,40,.06);--spec:rgba(255,255,255,.9);--sheen:rgba(255,255,255,.45);--wall:#eceef3;--blob-o:.55;--lens:rgba(255,255,255,.7);--tint:rgba(255,255,255,.3)}}
+:root[data-theme="light"]{--glass-a:rgba(255,255,255,.55);--glass-b:rgba(255,255,255,.22);--rim-hi:rgba(255,255,255,.95);--rim-lo:rgba(20,20,40,.06);--spec:rgba(255,255,255,.9);--sheen:rgba(255,255,255,.45);--wall:#eceef3;--blob-o:.55;--lens:rgba(255,255,255,.7);--tint:rgba(255,255,255,.3)}
+body{background:var(--wall)}
+.wallpaper{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:var(--wall);transition:background-color .5s}
+.wallpaper i{position:absolute;border-radius:50%;filter:blur(90px);opacity:var(--blob-o);will-change:transform;animation:blob var(--t,40s) ease-in-out infinite alternate}
+.wallpaper i:nth-child(1){width:62vmax;height:52vmax;left:-14vmax;top:-18vmax;background:var(--c1);--t:46s}
+.wallpaper i:nth-child(2){width:54vmax;height:54vmax;right:-18vmax;top:8vh;background:var(--c5);--t:52s;animation-delay:-12s}
+.wallpaper i:nth-child(3){width:40vmax;height:36vmax;left:24vw;bottom:-16vmax;background:var(--c4);--t:44s;animation-delay:-20s;opacity:calc(var(--blob-o) * .75)}
+.wallpaper i:nth-child(4){width:34vmax;height:30vmax;left:-8vmax;bottom:6vh;background:var(--c2);--t:58s;animation-delay:-6s;opacity:calc(var(--blob-o) * .6)}
+.wallpaper i:nth-child(5){width:46vmax;height:40vmax;right:6vw;top:-10vmax;background:radial-gradient(closest-side,rgba(255,255,255,.9),transparent);--t:36s;opacity:calc(var(--blob-o) * .5)}
+@keyframes blob{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(6vw,4vh,0) scale(1.08)}100%{transform:translate3d(-4vw,8vh,0) scale(.94)}}
+.is-scrolling .wallpaper i{animation-play-state:paused}
+@media (prefers-reduced-motion: reduce){.wallpaper i{animation:none}}
+
+.tile,.nav-in,.seg,.btn:not(.dark),.theme-btn,.verdict2,.tag{
+  background:linear-gradient(155deg,var(--glass-a),var(--glass-b)),var(--tint);
+  -webkit-backdrop-filter:blur(var(--gblur)) saturate(var(--gsat)) brightness(1.04);backdrop-filter:blur(var(--gblur)) saturate(var(--gsat)) brightness(1.04);
+  border:1px solid transparent;
+  box-shadow:inset 0 1px 0 var(--spec),inset 0 -1px 0 rgba(255,255,255,.05),0 28px 70px -32px rgba(0,0,0,.6),0 2px 8px -4px rgba(0,0,0,.25)}
+.tile,.nav-in,.seg,.btn:not(.dark),.theme-btn,.verdict2{position:relative;isolation:isolate}
+.tile::before,.nav-in::before,.seg::before,.btn:not(.dark)::before,.theme-btn::before,.verdict2::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;z-index:2;
+  background:linear-gradient(150deg,var(--rim-hi),var(--rim-lo) 30%,transparent 50%,var(--rim-lo) 72%,var(--rim-hi));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.tile::after,.nav-in::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;opacity:0;transition:opacity .5s;
+  background:radial-gradient(520px circle at var(--mx,50%) var(--my,0%),var(--sheen),transparent 45%)}
+.tile.lit::after,.nav-in.lit::after{opacity:1}
+.tile{--gblur:34px}
+.nav-in{--gblur:26px;border-radius:20px;--tint:color-mix(in srgb,var(--wall) 55%,transparent)}
+.btn,.theme-btn{border-radius:14px}
+.btn.small,.theme-btn{border-radius:12px}
+.btn:not(.dark){color:var(--fg)}
+.btn.dark{box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 14px 30px -14px rgba(0,0,0,.6);border-color:transparent}
+.btn:not(.dark):hover{background:linear-gradient(155deg,color-mix(in srgb,var(--glass-a) 100%,rgba(255,255,255,.08)),var(--glass-a))}
+.rule{border-top:0}
+.rule .scene-r{background:color-mix(in srgb,var(--sc) 9%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.rule::after{opacity:1;background:radial-gradient(420px circle at var(--mx,50%) var(--my,-20%),color-mix(in srgb,var(--sc) 22%,transparent),transparent 55%)}
+.tag{border-color:transparent}
+.kpis div,.mult>div{background:transparent}
+
+.seg{padding:5px;border-radius:16px;gap:2px}
+.seg button{position:relative;z-index:1;background:transparent!important;box-shadow:none!important;border-radius:11px}
+.seg .lens{position:absolute;left:0;top:5px;height:calc(100% - 10px);border-radius:11px;z-index:0;pointer-events:none;
+  background:linear-gradient(160deg,var(--lens),color-mix(in srgb,var(--lens) 35%,transparent));
+  box-shadow:inset 0 1px 0 var(--spec),inset 0 -1px 0 rgba(255,255,255,.08),0 8px 22px -10px rgba(0,0,0,.55);
+  -webkit-backdrop-filter:blur(6px) saturate(2);backdrop-filter:blur(6px) saturate(2);
+  transition:transform .55s cubic-bezier(.3,1.35,.45,1),width .55s cubic-bezier(.3,1.35,.45,1),scale .3s cubic-bezier(.3,1.6,.5,1)}
+.seg.held .lens{scale:1.14 1.22;transition-duration:.12s,.12s,.3s}
+.seg .lens::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;
+  background:linear-gradient(150deg,var(--rim-hi),transparent 45%,var(--rim-hi));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+
+input[type=range]{height:30px}
+input[type=range]::-webkit-slider-thumb{width:30px!important;height:22px!important;border-radius:12px!important;background:linear-gradient(160deg,rgba(255,255,255,.95),rgba(255,255,255,.55))!important;box-shadow:inset 0 1px 0 #fff,0 6px 16px -6px rgba(0,0,0,.6)!important;border:0!important}
+input[type=range]::-moz-range-thumb{width:30px;height:22px;border-radius:12px;background:linear-gradient(160deg,rgba(255,255,255,.95),rgba(255,255,255,.55));box-shadow:inset 0 1px 0 #fff,0 6px 16px -6px rgba(0,0,0,.6);border:0}
+</style>
 
 <script>
 
@@ -1263,6 +1321,105 @@ const artRO = new ResizeObserver(es => {
   if (changed) artRedraw();
 });
 $$('.scene').forEach(s => artRO.observe(s));
+</script>
+
+<script>
+
+(() => {
+  const RMg = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const all = (s, r = document) => [...r.querySelectorAll(s)];
+  const wait = (f, ms) => { let t; return () => { clearTimeout(t); t = setTimeout(f, ms); }; };
+  const SVGNS = 'http://www.w3.org/2000/svg';
+  const mk = (tag, attrs, parent) => { const e = document.createElementNS(SVGNS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; };
+
+  if (!document.querySelector('.wallpaper')) {
+    const w = document.createElement('div'); w.className = 'wallpaper'; w.setAttribute('aria-hidden', 'true');
+    w.innerHTML = '<i></i><i></i><i></i><i></i><i></i>'; document.body.prepend(w);
+  }
+  let defs = document.getElementById('lgDefs');
+  if (!defs) {
+    defs = document.createElementNS(SVGNS, 'svg'); defs.id = 'lgDefs';
+    for (const [k, v] of Object.entries({ width: 0, height: 0, style: 'position:absolute', 'aria-hidden': 'true' })) defs.setAttribute(k, v);
+    document.body.prepend(defs);
+  }
+
+  let st; addEventListener('scroll', () => { document.documentElement.classList.add('is-scrolling'); clearTimeout(st); st = setTimeout(() => document.documentElement.classList.remove('is-scrolling'), 180); }, { passive: true });
+
+  let cur = null;
+  addEventListener('pointermove', e => {
+    const t = e.target.closest && e.target.closest('.tile, .nav-in');
+    if (t !== cur) { if (cur) cur.classList.remove('lit'); cur = t; if (cur) cur.classList.add('lit'); }
+    if (!cur) return;
+    const r = cur.getBoundingClientRect();
+    cur.style.setProperty('--mx', (e.clientX - r.left) + 'px'); cur.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  }, { passive: true });
+
+  function glassSeg(seg) {
+    const lens = document.createElement('span'); lens.className = 'lens'; seg.prepend(lens);
+    const btns = () => all('button', seg);
+    const place = (b, x) => {
+      const r = seg.getBoundingClientRect(), br = b.getBoundingClientRect();
+      const left = x == null ? br.left - r.left : Math.max(5, Math.min(r.width - br.width - 5, x - r.left - br.width / 2));
+      lens.style.width = br.width + 'px'; lens.style.transform = `translateX(${left}px)`;
+    };
+    const sync = () => { const b = btns().find(x => x.classList.contains('on')) || btns()[0]; if (b) place(b); };
+    new MutationObserver(sync).observe(seg, { subtree: true, attributes: true, attributeFilter: ['class'] });
+    new ResizeObserver(sync).observe(seg);
+    let down = false;
+    seg.addEventListener('pointerdown', e => { down = true; seg.classList.add('held'); const b = e.target.closest('button'); if (b) place(b, e.clientX); });
+    seg.addEventListener('pointermove', e => { if (!down) return; const b = e.target.closest('button'); if (b) place(b, e.clientX); });
+    const up = e => {
+      if (!down) return; down = false; seg.classList.remove('held');
+      const b = document.elementFromPoint(e.clientX, e.clientY)?.closest('button');
+      if (b && seg.contains(b) && !b.classList.contains('on')) b.click(); else sync();
+    };
+    addEventListener('pointerup', up); addEventListener('pointercancel', () => { down = false; seg.classList.remove('held'); sync(); });
+    sync();
+  }
+  all('.seg').forEach(glassSeg);
+
+  if (!window.chrome || RMg) return;
+  const sel = '.nav-in, .seg, .seg .lens, .btn:not(.dark), .theme-btn, .verdict2, .stats .tile';
+  const cache = new Map(); let n = 0;
+  function map(w, h, rad, bez) {
+    const k = .5, W = Math.max(2, Math.round(w * k)), H = Math.max(2, Math.round(h * k)), R = rad * k, B = Math.max(2, bez * k);
+    const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    const ctx = cv.getContext('2d'), img = ctx.createImageData(W, H), d = img.data;
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      const qx = Math.abs(x + .5 - W / 2) - (W / 2 - R), qy = Math.abs(y + .5 - H / 2) - (H / 2 - R);
+      const ox = Math.max(qx, 0), oy = Math.max(qy, 0), len = Math.hypot(ox, oy);
+      const dist = R - (len + Math.min(Math.max(qx, qy), 0));
+      let nx = 0, ny = 0;
+      if (len > 0) { nx = ox / len; ny = oy / len; } else if (qx > qy) nx = 1; else ny = 1;
+      nx *= Math.sign(x + .5 - W / 2) || 1; ny *= Math.sign(y + .5 - H / 2) || 1;
+      const t = Math.max(0, 1 - dist / B), m = t * t * (3 - 2 * t);
+      const i = (y * W + x) * 4;
+      d[i] = 128 - nx * m * 127; d[i + 1] = 128 - ny * m * 127; d[i + 2] = 128; d[i + 3] = 255;
+    }
+    ctx.putImageData(img, 0, 0); return cv.toDataURL();
+  }
+  function apply(el) {
+    const r = el.getBoundingClientRect(); if (r.width < 8 || r.height < 8) return;
+    const rad = Math.min(parseFloat(getComputedStyle(el).borderTopLeftRadius) || 12, r.height / 2, r.width / 2);
+    const key = `${Math.round(r.width)}x${Math.round(r.height)}x${Math.round(rad)}`;
+    if (el.dataset.lg === key) return;
+    let id = cache.get(key);
+    if (!id) {
+      id = 'lg' + (n++);
+      const bez = Math.min(22, r.height * .45, r.width * .3), scale = Math.min(40, bez * 1.6);
+      const f = mk('filter', { id, x: 0, y: 0, width: r.width, height: r.height, filterUnits: 'userSpaceOnUse', primitiveUnits: 'userSpaceOnUse', 'color-interpolation-filters': 'sRGB' }, defs);
+      mk('feImage', { href: map(r.width, r.height, rad, bez), x: 0, y: 0, width: r.width, height: r.height, preserveAspectRatio: 'none', result: 'm' }, f);
+      mk('feDisplacementMap', { in: 'SourceGraphic', in2: 'm', scale, xChannelSelector: 'R', yChannelSelector: 'G' }, f);
+      cache.set(key, id);
+    }
+    el.dataset.lg = key;
+    const base = el.classList.contains('lens') ? 'blur(3px) saturate(2)' : `blur(${el.matches('.stats .tile') ? 26 : 16}px) saturate(1.9) brightness(1.04)`;
+    el.style.backdropFilter = `url(#${id}) ${base}`;
+  }
+  const update = () => all(sel).forEach(apply);
+  const ro = new ResizeObserver(wait(update, 120)); all(sel).forEach(el => ro.observe(el));
+  update();
+})();
 </script>
 
 </body>

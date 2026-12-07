@@ -1,0 +1,1373 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Argentina, Brasil y la pobreza · Prometeo</title>
+<meta name="description" content="PRO-002 · Argentina y Brasil medidos con tres reglas de pobreza: INDEC, IBGE y Eurostat. Argentina and Brazil measured with three poverty rules.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+
+:root{
+  --bg:#0b0b0c; --bg2:#151517; --fg:#efeee9; --fg2:#a8a69f; --fg3:#6c6a65; --dot:#2c2c2f;
+  --c1:#4d8dff; --c2:#ff8a3d; --c3:#f2c94c; --c4:#e8559b; --c5:#45d19a;
+  --tile:rgba(24,24,27,.62); --tile-b:rgba(255,255,255,.09); --shadow:0 24px 70px -28px rgba(0,0,0,.85);
+  --sans:"Inter Tight",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --serif:"Instrument Serif","Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Consolas,monospace;
+  --r:22px;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){
+  --bg:#f1f0eb; --bg2:#ffffff; --fg:#111112; --fg2:#57565a; --fg3:#9a9893; --dot:#d9d7d0;
+  --c1:#1d63e8; --c2:#e2621b; --c3:#d39e00; --c4:#c93682; --c5:#1f9e6e;
+  --tile:rgba(255,255,255,.7); --tile-b:rgba(17,17,18,.08); --shadow:0 24px 60px -30px rgba(40,40,60,.35); color-scheme:light}}
+:root[data-theme="light"]{
+  --bg:#f1f0eb; --bg2:#ffffff; --fg:#111112; --fg2:#57565a; --fg3:#9a9893; --dot:#d9d7d0;
+  --c1:#1d63e8; --c2:#e2621b; --c3:#d39e00; --c4:#c93682; --c5:#1f9e6e;
+  --tile:rgba(255,255,255,.7); --tile-b:rgba(17,17,18,.08); --shadow:0 24px 60px -30px rgba(40,40,60,.35); color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:16.5px;line-height:1.6;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums;overflow-x:hidden;transition:background-color .5s ease,color .5s ease}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+a{color:inherit}
+::selection{background:var(--c1);color:#fff}
+:focus-visible{outline:2px solid var(--c1);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:var(--sans);font-weight:500;margin:0;text-wrap:balance}
+h1{font-size:clamp(44px,6.4vw,100px);letter-spacing:-.055em;line-height:.92}
+h2{font-size:clamp(34px,4.4vw,62px);letter-spacing:-.045em;line-height:.98}
+h3{font-size:clamp(17px,1.45vw,20px);letter-spacing:-.02em;line-height:1.25;font-weight:550}
+p{margin:0}
+.lede{font-family:var(--serif);font-size:clamp(20px,1.7vw,24px);line-height:1.33}
+.muted{color:var(--fg2)}
+.small{font-size:14px;line-height:1.5}
+.mono{font-family:var(--mono)}
+.mono-art{font-family:var(--mono);font-size:11px;letter-spacing:.06em;fill:var(--fg2)}
+
+.wrap{position:relative;max-width:1240px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.scene{position:relative;padding-block:clamp(36px,4.5vw,68px);overflow:hidden}
+.scene>.wrap{display:grid;gap:clamp(16px,1.8vw,22px);z-index:1}
+.scene>.wrap>*{min-width:0}
+.bg-art{position:absolute;inset:0;pointer-events:none;z-index:0}
+.bg-art svg{position:absolute;width:100%;height:100%}
+
+html:not([data-lang="en"]) [data-l="en"]{display:none!important}
+html[data-lang="en"] [data-l="es"]{display:none!important}
+
+.tile{position:relative;background:var(--tile);border:1px solid var(--tile-b);border-radius:var(--r);box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.05);-webkit-backdrop-filter:blur(12px) saturate(1.2);backdrop-filter:blur(12px) saturate(1.2);padding:clamp(20px,2.4vw,32px);min-width:0;transition:background-color .5s,border-color .5s}
+.bg-art.paused *,.is-scrolling .bg-art *{animation-play-state:paused!important}
+.bg-art .arch-layer{will-change:transform;contain:strict}
+.tag{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;letter-spacing:.07em;text-transform:uppercase;border:1px solid currentColor;border-radius:6px;padding:4px 9px;white-space:nowrap;color:var(--fg2)}
+.tag b{font-weight:500;color:var(--fg)}
+.tag.dot::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c1)}
+
+.intro{display:grid;grid-template-columns:minmax(0,820px)}
+.intro .tile{display:grid;gap:18px;justify-items:start}
+.intro .tile .lede{max-width:46ch;color:var(--fg)}
+.intro.right{justify-content:end}
+
+.sq{position:relative;white-space:nowrap;display:inline-block}
+.nw{white-space:nowrap}
+.sq svg{position:absolute;left:-2%;width:104%;bottom:-.08em;height:.2em;overflow:visible;pointer-events:none}
+.sq path{fill:none;stroke:var(--sqc,var(--c1));stroke-width:3;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.sq.go path{stroke-dasharray:1;animation:draw 1.4s .3s cubic-bezier(.65,0,.35,1) both}
+
+.nav{position:fixed;z-index:40;top:calc(env(safe-area-inset-top,0px) + 10px);left:max(10px,env(safe-area-inset-left,0px));right:max(10px,env(safe-area-inset-right,0px));display:flex;justify-content:center;pointer-events:none}
+.nav-in{pointer-events:auto;position:relative;overflow:hidden;width:100%;max-width:1220px;display:flex;align-items:center;gap:6px;background:var(--tile);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);border:1px solid var(--tile-b);border-radius:16px;padding:6px 6px 6px 12px;box-shadow:var(--shadow)}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;margin-right:auto;white-space:nowrap}
+.nav-links{display:flex;gap:2px}
+.nav-links a{font-size:13.5px;text-decoration:none;padding:7px 11px;color:var(--fg2);border-radius:10px;transition:color .25s,background-color .25s}
+.nav-links a:hover{color:var(--fg)}
+.nav-links a.on{color:var(--fg);background:color-mix(in srgb,var(--fg) 9%,transparent)}
+.progress{position:absolute;left:0;bottom:0;height:2px;width:100%;background:linear-gradient(90deg,var(--c1),var(--c4),var(--c2),var(--c3));transform-origin:left;transform:scaleX(0)}
+@media (max-width:1020px){.nav-links{display:none}}
+.theme-btn{font-family:var(--mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;background:transparent;color:var(--fg2);border:1px solid var(--tile-b);border-radius:10px;padding:8px 10px;cursor:pointer;display:inline-flex;gap:6px;align-items:center;transition:color .25s}
+.theme-btn:hover{color:var(--fg)}
+
+.btn{display:inline-flex;align-items:center;gap:10px;padding:10px 15px;border:1px solid var(--fg);border-radius:12px;background:transparent;color:var(--fg);font:500 12px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background-color .3s,color .3s,border-color .3s}
+.btn i{font-style:normal;transition:transform .35s cubic-bezier(.3,.7,.2,1)}
+.btn:hover i{transform:translateX(3px)}
+.btn.dark{background:var(--fg);color:var(--bg)}
+.btn.dark:hover{background:var(--c1);border-color:var(--c1);color:#fff}
+.btn.ghost:hover{background:var(--fg);color:var(--bg)}
+.btn.small{padding:8px 11px;font-size:11px;border-radius:10px}
+
+.hero{padding-top:calc(env(safe-area-inset-top,0px) + 96px);margin-top:calc(-1 * env(safe-area-inset-top,0px))}
+.hero-meta{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;line-height:1.5}
+.hero-meta .r{text-align:right;color:var(--fg2)}
+.hero-title{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(20px,4vw,64px);align-items:end;margin-top:clamp(18px,3vw,40px)}
+.hero-title>*{min-width:0}
+.hero-left{display:grid;gap:clamp(20px,2.6vw,32px)}
+.arch-slot{min-height:clamp(260px,28vw,400px)}
+.hero-sub{display:grid;gap:20px;justify-items:start;padding-bottom:10px}
+.hero-sub .lede{color:var(--fg);max-width:44ch}
+.hero-sub .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+@media (max-width:900px){.hero-title{grid-template-columns:1fr}.arch-slot{order:-1;min-height:190px}}
+.sim-txt{display:grid;gap:8px;max-width:70ch}
+.sim-cap{color:var(--fg2);font-size:15px;line-height:1.5}
+.sim-foot{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;font-size:13px;color:var(--fg2)}
+.sim-foot span{display:inline-flex;align-items:center;gap:8px}
+.sim-foot i{display:inline-block}
+.sim-foot .dt{width:6px;height:6px;border-radius:50%;background:linear-gradient(90deg,var(--c1) 50%,var(--c2) 50%)}
+.sim-foot .ring{width:13px;height:13px;border-radius:50%;border:2px solid var(--c1);background:color-mix(in srgb,var(--c1) 15%,transparent)}
+.sim-foot .sqr{width:10px;height:10px;border-radius:2px;background:var(--fg)}
+.sim-foot .sqr.win{background:var(--c5)}
+.sim-foot .cnt{margin-left:auto;font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:.04em}
+.sim-foot .cnt b{font-weight:500;color:var(--fg)}
+@media (max-width:700px){.sim-foot .cnt{margin-left:0}}
+.sim{display:grid;gap:16px;margin-top:clamp(28px,4vw,56px)}
+.sim-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
+.stage{position:relative;overflow:hidden;height:clamp(320px,36vw,460px);border-radius:14px;background:radial-gradient(120% 100% at 50% 0%,color-mix(in srgb,var(--c1) 7%,transparent),transparent 60%)}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+
+.def{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start;max-width:900px}
+.def .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--c1) 18%,transparent);color:var(--c1)}
+.def p{color:var(--fg2)} .def b{color:var(--fg);font-weight:600}
+
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,18px)}
+@media (max-width:680px){.stats{grid-template-columns:1fr}}
+.stat{display:grid;gap:12px;align-content:start}
+.stat .big{font-family:var(--sans);font-weight:400;font-size:clamp(48px,5.2vw,78px);line-height:.9;letter-spacing:-.06em;white-space:nowrap;color:var(--sc,var(--fg))}
+.stat .big small{font-family:var(--mono);font-size:.2em;letter-spacing:.04em;margin-left:8px;color:var(--fg2);text-transform:uppercase}
+.stat p{font-size:14.5px;line-height:1.45;color:var(--fg2);max-width:32ch}
+.stat .bar{height:3px;border-radius:2px;background:var(--sc,var(--fg3));width:42px}
+.c1{--sc:var(--c1)} .c2{--sc:var(--c2)} .c3{--sc:var(--c3)} .c4{--sc:var(--c4)} .c5{--sc:var(--c5)}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.6vw,18px)}
+.grid2>*{min-width:0}
+@media (max-width:900px){.grid2{grid-template-columns:1fr}}
+.card{display:grid;gap:16px;align-content:start}
+.card .top{display:grid;gap:10px}
+.cap{font-size:14px;line-height:1.5;color:var(--fg2);max-width:80ch}
+.abs-label{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--fg2)}
+.abstract{font-family:var(--serif);font-size:clamp(18px,1.4vw,20px);line-height:1.45;max-width:68ch;color:var(--fg)}
+
+.race-flow{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:18px;align-items:stretch}
+@media (max-width:820px){.race-flow{grid-template-columns:1fr}}
+.race-stage{position:relative;height:clamp(260px,26vw,340px);border-radius:14px;overflow:hidden;background:radial-gradient(90% 90% at 70% 50%,color-mix(in srgb,var(--c1) 8%,transparent),transparent 70%)}
+.race-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.race-nums{display:grid;gap:10px;align-content:center}
+.race-nums div{border-radius:14px;padding:12px 14px;display:grid;gap:2px;background:color-mix(in srgb,var(--fg) 5%,transparent)}
+.race-nums b{font-family:var(--sans);font-weight:400;font-size:clamp(26px,2.6vw,34px);letter-spacing:-.04em;line-height:1}
+.race-nums span{font-size:12.5px;color:var(--fg2)}
+@media (max-width:820px){.race-nums{grid-template-columns:1fr 1fr}}
+
+.cg-row .chips{display:inline-flex;gap:6px;margin-left:4px}
+.cg-row .chip{font-family:var(--mono);font-size:10.5px;border-radius:99px;padding:1px 7px;white-space:nowrap}
+.cg-row .chip.g{color:var(--c1);background:color-mix(in srgb,var(--c1) 14%,transparent)}
+.cg-row .chip.o{color:var(--c4);background:color-mix(in srgb,var(--c4) 14%,transparent)}
+@media (max-width:620px){.cg-row .tr{flex-wrap:wrap}}
+@media (max-width:520px){.read{grid-template-columns:1fr}.read .tag{justify-self:start}}
+.chart{position:relative;min-width:0}
+.chart svg{display:block;overflow:visible}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--fg2)}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend b{width:10px;height:10px;border-radius:3px;display:inline-block}
+.note{font-size:13px;color:var(--fg3);line-height:1.5}
+svg text{font-family:var(--sans);fill:var(--fg)}
+.tick{font-family:var(--mono);font-size:10.5px;fill:var(--fg3)}
+.gridl{stroke:var(--fg3);stroke-opacity:.3;stroke-width:1;stroke-dasharray:2 4}
+.tip{position:absolute;left:0;top:0;pointer-events:none;width:210px;background:var(--tile);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--tile-b);box-shadow:var(--shadow);color:var(--fg);border-radius:14px;padding:12px 14px;display:grid;gap:8px;opacity:0;transform:translate3d(var(--tx,0),var(--ty,0),0) scale(.96);transition:opacity .25s ease,transform .35s cubic-bezier(.2,.8,.2,1)}
+.tip.on{opacity:1;transform:translate3d(var(--tx,0),var(--ty,0),0) scale(1)}
+.tip .m{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--fg2)}
+.tip .pc{font-family:var(--sans);font-size:30px;line-height:1;letter-spacing:-.04em;color:var(--c1)}
+.tip .pc small{font-size:12px;letter-spacing:0;color:var(--fg2);margin-left:6px}
+.tip .bar2{display:flex;height:8px;border-radius:4px;overflow:hidden;background:color-mix(in srgb,var(--c3) 45%,transparent)}
+.tip .bar2 i{display:block;background:var(--c1);transition:width .35s cubic-bezier(.2,.8,.2,1)}
+.tip .vals{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--fg2)}
+
+.db{display:grid;gap:22px}
+.db-row{display:grid;grid-template-columns:60px 1fr;align-items:center;gap:12px}
+.db-row>span{font-family:var(--mono);font-size:11.5px;color:var(--fg2);text-transform:uppercase}
+.db-track{position:relative;height:30px;border-radius:99px;background:color-mix(in srgb,var(--fg) 5%,transparent)}
+.db-seg{position:absolute;top:13px;height:4px;border-radius:2px;background:linear-gradient(90deg,var(--c3),var(--c1))}
+.db-dot{position:absolute;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%}
+.db-dot em{position:absolute;top:-21px;left:50%;transform:translateX(-50%);font-style:normal;font-family:var(--mono);font-size:11px;white-space:nowrap}
+.db-dot.ls{background:var(--c1);box-shadow:0 0 0 4px color-mix(in srgb,var(--c1) 25%,transparent)} .db-dot.ls em{color:var(--c1)}
+.db-dot.no{background:var(--c3)} .db-dot.no em{top:auto;bottom:-21px;color:var(--c3)}
+
+.yb{display:grid;grid-template-columns:repeat(8,1fr);gap:clamp(4px,1vw,12px);align-items:end;height:240px}
+.yb>div{display:grid;grid-template-rows:auto 1fr auto auto;height:100%;gap:6px;text-align:center;min-width:0}
+.yb .v{font-family:var(--mono);font-size:11.5px;color:var(--fg2)}
+.yb .bar{align-self:end;background:linear-gradient(180deg,var(--c1),color-mix(in srgb,var(--c1) 35%,transparent));border-radius:8px 8px 3px 3px;transform-origin:bottom}
+.yb .y{font-family:var(--mono);font-size:11px;color:var(--fg3)}
+.yb .r{justify-self:center;font-family:var(--mono);font-size:10.5px;color:#06140d;background:var(--c5);border-radius:99px;padding:2px 7px}
+@media (max-width:520px){.yb .r{font-size:9px;padding:1px 3px}.yb .v{font-size:9.5px}}
+
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.steps>div{border-radius:14px;padding:12px 14px;display:grid;gap:4px;background:color-mix(in srgb,var(--sc,var(--fg)) 9%,transparent)}
+.steps b{font-family:var(--sans);font-weight:400;font-size:clamp(30px,3.4vw,46px);line-height:1;letter-spacing:-.05em;color:var(--sc,var(--fg))}
+.steps span{font-size:13px;color:var(--fg2);line-height:1.35}
+.steps i{display:none}
+@media (max-width:700px){.steps{grid-template-columns:1fr 1fr}}
+
+.cg{display:grid;gap:9px}
+.cg-row{display:grid;grid-template-columns:minmax(0,230px) 1fr;gap:14px;align-items:center}
+.cg-row .nm{font-size:14px;text-align:right;line-height:1.2}
+.cg-row .tr{display:flex;align-items:center;gap:10px;min-width:0}
+.cg-row .bar{height:16px;border-radius:5px;transform-origin:left;flex:none}
+.cg-row .val{font-family:var(--mono);font-size:11px;color:var(--fg2);white-space:nowrap}
+.cg-row.hot .bar{background:linear-gradient(90deg,color-mix(in srgb,var(--c2) 40%,transparent),var(--c2))} .cg-row.cold .bar{background:linear-gradient(90deg,color-mix(in srgb,var(--c5) 40%,transparent),var(--c5))}
+.cg-sep{height:10px}
+@media (max-width:620px){.cg-row{grid-template-columns:1fr;gap:4px}.cg-row .nm{text-align:left}}
+
+.quiz{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.6vw,18px);align-items:stretch}
+.quiz>*{min-width:0}
+@media (max-width:860px){.quiz{grid-template-columns:1fr}}
+.guess,.answer{display:grid;gap:14px;align-content:start}
+.guess label{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.guess output,.answer .big{font-family:var(--sans);font-weight:300;font-size:clamp(68px,8.6vw,128px);line-height:.85;letter-spacing:-.06em}
+.answer .big{color:var(--c2)}
+.guess output small,.answer .big small{font-family:var(--mono);font-size:.13em!important;letter-spacing:.06em!important;margin-left:10px;color:var(--fg2)!important;text-transform:uppercase}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--c1),var(--c4),var(--c2))}
+input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--c1),var(--c4),var(--c2))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-8px;border-radius:50%;background:var(--fg);border:3px solid var(--bg);box-shadow:0 2px 10px rgba(0,0,0,.4);transition:transform .2s}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--fg);border:3px solid var(--bg)}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.2)}
+.scale{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10.5px;color:var(--fg3);text-transform:uppercase}
+.hundred{display:grid;grid-template-columns:repeat(20,1fr);gap:5px;max-width:460px}
+.hundred i{aspect-ratio:1;border-radius:50%;background:var(--dot);display:block}
+.hundred i.g{background:transparent;box-shadow:inset 0 0 0 1.5px var(--fg)}
+.hundred i.a{background:var(--c2)}
+.hundred i.a.part{background:linear-gradient(90deg,var(--c2) 70%,var(--dot) 70%)}
+.locked{display:grid;place-items:center;text-align:center;height:100%;min-height:220px;border:1px dashed var(--fg3);border-radius:16px;padding:20px;color:var(--fg2);font-family:var(--serif);font-size:21px}
+
+.people{display:grid;grid-template-columns:minmax(0,420px) 1fr;gap:clamp(18px,3vw,48px);align-items:center}
+@media (max-width:820px){.people{grid-template-columns:1fr}}
+.pl{display:grid;gap:10px}
+.pl div{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--fg) 4%,transparent)}
+.pl b{font-family:var(--sans);font-weight:400;font-size:clamp(40px,4.6vw,60px);line-height:.9;letter-spacing:-.05em;min-width:1.5em}
+.pl span{font-size:15px;line-height:1.35;color:var(--fg2)}
+
+.race{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(12px,1.6vw,18px)}
+@media (max-width:900px){.race{grid-template-columns:1fr}}
+.ctrl{display:grid;gap:8px}
+.ctrl label{font-size:14.5px;display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.ctrl label output{font-family:var(--mono);font-size:15px;color:var(--c1)}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mini>div{border-radius:14px;padding:12px 14px;display:grid;gap:4px;background:color-mix(in srgb,var(--fg) 5%,transparent)}
+.mini b{font-family:var(--sans);font-weight:400;font-size:clamp(26px,2.8vw,38px);letter-spacing:-.04em;line-height:1}
+.mini span{font-size:12.5px;line-height:1.3;color:var(--fg2)}
+#oG{color:var(--c5)}
+@media (max-width:520px){.mini{grid-template-columns:1fr}}
+.pot{display:grid;gap:12px}
+.pot-row{display:grid;gap:5px}
+.pot-row div{font-size:13.5px;display:flex;justify-content:space-between;gap:10px;color:var(--fg2)}
+.pot-row b{font-family:var(--mono);font-weight:500;color:var(--fg)}
+.pot-track{height:12px;border-radius:6px;background:var(--dot);overflow:hidden}
+.pot-fill{height:100%;border-radius:6px;transition:width .7s cubic-bezier(.22,.8,.2,1)}
+.verdict{font-family:var(--serif);font-size:clamp(21px,2vw,27px);line-height:1.2}
+.race-legend{display:flex;gap:14px;flex-wrap:wrap;font-family:var(--mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--fg2)}
+.race-legend span{display:inline-flex;gap:6px;align-items:center}
+.race-legend b{width:14px;height:3px;border-radius:2px;display:inline-block}
+
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.6vw,18px)}
+@media (max-width:900px){.cards3{grid-template-columns:1fr}}
+.take{display:grid;gap:12px;align-content:start}
+.take .ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--sc) 18%,transparent);color:var(--sc)}
+.take .ic svg *{stroke:currentColor}
+.take p{color:var(--fg2)}
+.limits{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 28px;margin:0;padding:0;list-style:none;counter-reset:lim}
+.limits li{display:grid;grid-template-columns:30px 1fr;gap:8px;font-size:15px;color:var(--fg2);counter-increment:lim}
+.limits li::before{content:counter(lim);font-family:var(--mono);font-size:11px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--fg3);color:var(--fg2)}
+@media (max-width:760px){.limits{grid-template-columns:1fr}}
+
+.finale{display:grid;gap:clamp(22px,3vw,36px);justify-items:start}
+.finale h2{font-size:clamp(40px,6.6vw,100px);line-height:.96;letter-spacing:-.05em;max-width:15ch}
+.finale .lede{max-width:46ch}
+.finale-space{height:clamp(120px,18vw,240px)}
+
+.docs{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.6vw,18px)}
+@media (max-width:820px){.docs{grid-template-columns:1fr}}
+.doc{display:grid;grid-template-columns:118px 1fr;gap:clamp(16px,2.4vw,28px);align-items:center}
+.doc>*{min-width:0}
+.doc .thumb{aspect-ratio:1/1.414;border-radius:8px;padding:12px 11px;display:grid;align-content:start;gap:6px;background:var(--bg2);border:1px solid var(--tile-b);box-shadow:0 14px 30px -14px rgba(0,0,0,.6);max-width:100%;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.doc:hover .thumb{transform:translateY(-6px) rotate(-2deg)}
+.doc .thumb i{display:block;height:3px;border-radius:2px;background:var(--fg3);opacity:.5}
+.doc .thumb i.t{height:6px;opacity:1;width:78%;background:var(--fg)}
+.doc .thumb i.s{width:58%}
+.doc .thumb i.f{height:28px;border-radius:4px;opacity:1;background:linear-gradient(135deg,var(--sc),color-mix(in srgb,var(--sc) 20%,transparent));margin-top:3px}
+.doc .body{display:grid;gap:10px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:6px;background:color-mix(in srgb,var(--fg) 7%,transparent);color:var(--fg2)}
+.doc .small{color:var(--fg2)}
+@media (max-width:460px){.doc{grid-template-columns:1fr}.doc .thumb{width:100px}}
+
+footer .wrap{display:grid;gap:14px;padding-block:20px 60px;font-size:13px;color:var(--fg2)}
+footer p{max-width:110ch}
+footer b{color:var(--fg);font-weight:600}
+
+.drift{animation:drift 26s ease-in-out infinite alternate}
+.drift.b{animation-duration:34s;animation-direction:alternate-reverse}
+@keyframes drift{from{transform:translate3d(-14px,6px,0)}to{transform:translate3d(14px,-6px,0)}}
+.spin{animation:spin 120s linear infinite}
+.spin.r{animation-direction:reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.dashmove{animation:dashmove 40s linear infinite}
+@keyframes dashmove{to{stroke-dashoffset:-400}}
+.pulse{animation:pulse 3.2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.3}}
+.breathe{animation:breathe 7s ease-in-out infinite alternate}
+@keyframes breathe{from{translate:-3px 1px}to{translate:3px -1px}}
+
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes growx{from{transform:scaleX(0)}}
+@keyframes growy{from{transform:scaleY(0)}}
+@keyframes pop{from{transform:scale(0);opacity:0}}
+@keyframes lit{from{fill:var(--dot)}}
+@keyframes rise{from{translate:0 26px;opacity:0}}
+.go .a-grow-x{transform-box:fill-box;transform-origin:left center;animation:growx 1.6s cubic-bezier(.22,.8,.2,1) both;animation-delay:var(--d,0s)}
+.go .a-grow-y{animation:growy 1.2s cubic-bezier(.22,.8,.2,1) both;animation-delay:var(--d,0s)}
+.go .a-pop{transform-box:fill-box;transform-origin:center;animation:pop .7s cubic-bezier(.22,1.2,.36,1) both;animation-delay:var(--d,0s)}
+.go.a-rise{animation:rise 1s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0s)}
+.go .a-lit{animation:lit .8s ease both;animation-delay:var(--d,0s)}
+.go .a-draw{stroke-dasharray:1;animation:draw 1.8s cubic-bezier(.65,0,.35,1) both;animation-delay:var(--d,0s)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+:root{--ar:var(--c1);--br:var(--c5);--m1:var(--c2);--m2:var(--c3);--m3:var(--c4)}
+.nav .back{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:var(--fg2);padding:6px 10px 6px 0;margin-right:4px;border-right:1px solid var(--tile-b);white-space:nowrap}
+.nav .back:hover{color:var(--fg)} .nav-links a{white-space:nowrap}
+@media (max-width:1180px){.nav-links{display:none}}
+@media (max-width:560px){.nav .brand>span{display:none}}
+.hero h1{font-size:clamp(40px,6vw,92px);max-width:15ch}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--fg2);display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:6px}
+.kicker b{color:var(--fg);font-weight:500}
+.kicker>*+*::before{content:"·";margin-right:14px;color:var(--fg3)}
+
+.seg{display:inline-flex;gap:4px;padding:4px;border-radius:12px;background:color-mix(in srgb,var(--fg) 6%,transparent);flex-wrap:wrap}
+.seg button{font:inherit;font-family:var(--mono);font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;border:0;border-radius:9px;padding:7px 11px;background:transparent;color:var(--fg2);cursor:pointer;transition:background .25s,color .25s}
+.seg button:hover{color:var(--fg)}
+.nav .seg.cur{flex-wrap:nowrap;padding:3px;gap:2px;border-radius:12px;flex:none}.nav .seg.cur button{padding:6px 8px;font-size:11px;border-radius:9px}
+@media (max-width:560px){.nav .back{display:none}.nav .seg.cur button{padding:6px 6px}}
+.seg button.on{background:var(--tile);color:var(--fg);box-shadow:0 4px 14px -8px rgba(0,0,0,.5)}
+.seg button i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--sc,var(--fg3));margin-right:7px;vertical-align:0}
+
+.plata{display:grid;grid-template-columns:minmax(220px,.8fr) 2fr;gap:22px;align-items:start;margin-top:6px}
+@media (max-width:900px){.plata{grid-template-columns:1fr}}
+.plata-kpi .kv{display:flex;align-items:baseline;gap:10px;font-size:clamp(26px,2.6vw,34px);letter-spacing:-.02em;line-height:1.1}
+.plata-kpi .kv small{font-size:12px;color:var(--fg3);font-family:var(--mono);letter-spacing:.04em}
+.plata-kpi p{font-size:14px;color:var(--fg2);margin:10px 0 0;line-height:1.5}
+.plata-kpi .lbl{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--fg3);margin-bottom:6px}
+.vchips{display:grid;gap:6px}
+.vchip{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:12px;transition:background .3s}
+.vchip span{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11.5px;letter-spacing:.05em;text-transform:uppercase}
+.vchip span b{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none}
+.vchip small{color:var(--fg2);text-transform:none;letter-spacing:0;font-family:var(--sans);font-size:12.5px;margin-left:2px}
+.vchip em{font-style:normal;font-family:var(--mono);font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
+.vchip.pobre{background:color-mix(in srgb,var(--c4) 22%,transparent)} .vchip.pobre em{color:var(--c4)}
+.vchip.ok{background:color-mix(in srgb,var(--c5) 16%,transparent)} .vchip.ok em{color:var(--c5)}
+mark.hl{background:color-mix(in srgb,var(--c2) 40%,transparent);color:var(--fg);padding:.02em .3em;border-radius:6px}
+.mult.one{grid-template-columns:1fr;gap:10px}
+.tr-g{margin-bottom:16px}
+.tr-g h4{margin:0 0 6px;font-family:var(--sans);font-weight:550;font-size:15px}
+.tr-r{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:10px;align-items:center;font-size:12.5px;color:var(--fg2);margin:5px 0}
+.tr-b{display:flex;align-items:center;gap:8px;min-width:0}
+.tr-b i{display:block;height:16px;border-radius:6px;flex:none}
+.tr-b em{font-style:normal;font-family:var(--mono);font-size:12px;color:var(--fg)}
+.tr-g p{font-size:13px;color:var(--fg);margin:8px 0 0;line-height:1.45}
+.parade-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.parade{position:relative;height:clamp(260px,30vw,380px);margin-top:8px}
+.parade canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.parade-foot{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:13px;color:var(--fg2);align-items:center}
+.parade-foot b{font-family:var(--sans);font-weight:500;color:var(--fg)}
+
+.who-wrap{display:grid;gap:clamp(12px,1.6vw,18px)}
+.who{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:center}
+@media (max-width:700px){.who{grid-template-columns:1fr}}
+.who svg{width:100%;max-width:260px;height:auto;display:block;margin:0 auto}
+.who-ctl{display:grid;gap:14px;max-width:640px}
+.who-ctl .seg,.card .seg{justify-self:start}
+.who .inc{font-family:var(--sans);font-size:clamp(34px,3.6vw,50px);letter-spacing:-.05em;line-height:1}
+.who .inc small{font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--fg2);margin-left:6px}
+.who label{font-size:13px;color:var(--fg2)}
+.rules3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,18px)}
+@media (max-width:1000px){.rules3{grid-template-columns:1fr}}
+.rule{display:grid;gap:12px;align-content:start;border-top:3px solid var(--sc)}
+.rule h3{display:flex;align-items:center;gap:10px}
+.rule h3 .n{font-family:var(--mono);font-size:11px;color:var(--sc);letter-spacing:.06em}
+.rule .scene-r{height:clamp(170px,15vw,210px);border-radius:14px;background:color-mix(in srgb,var(--sc) 7%,transparent);overflow:hidden}
+.rule .scene-r svg{width:100%;height:100%;display:block}
+.rule p{font-size:14.5px;color:var(--fg2);line-height:1.5}
+.rule .q{font-size:15px;color:var(--fg);font-weight:500}
+.verdict2{display:flex;align-items:center;justify-content:space-between;gap:10px;font-family:var(--mono);font-size:12px;letter-spacing:.04em;text-transform:uppercase;padding:9px 12px;border-radius:10px;transition:background .35s,color .35s}
+.verdict2.pobre{background:color-mix(in srgb,var(--c4) 24%,transparent);color:var(--fg)}
+.verdict2.pobre b{color:var(--c4)}
+.verdict2.ok{background:color-mix(in srgb,var(--c5) 18%,transparent);color:var(--fg)}
+.verdict2.ok b{color:var(--c5)}
+.verdict2 b{font-weight:500}
+
+.tbl-wrap{overflow-x:auto}
+table.tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:15px;min-width:560px}
+.tbl th{font-family:var(--mono);font-weight:400;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--fg2);text-align:right;padding:8px 12px}
+.tbl th:first-child,.tbl td:first-child{text-align:left}
+.tbl thead tr:first-child th{color:var(--fg);font-size:11.5px}
+.tbl td{padding:11px 12px;text-align:right;font-variant-numeric:tabular-nums;border-top:1px solid var(--tile-b)}
+.tbl td:first-child{font-family:var(--mono);font-size:13px;color:var(--fg2)}
+.tbl td.hi{font-weight:600}
+.tbl .grp{border-left:1px solid var(--tile-b)}
+.tbl .dotar,.tbl .dotbr{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+.tbl .dotar{background:var(--ar)} .tbl .dotbr{background:var(--br)}
+.tbl tr.sel td{background:color-mix(in srgb,var(--fg) 6%,transparent)}
+.mult{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media (max-width:900px){.mult{grid-template-columns:1fr}}
+.mult h4{margin:0 0 4px;font-family:var(--sans);font-weight:550;font-size:15px}
+.mult .sub{font-size:12.5px;color:var(--fg3);margin-bottom:6px}
+.why3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,18px)}
+@media (max-width:900px){.why3{grid-template-columns:1fr}}
+.stats.vs .big{font-size:clamp(30px,3.1vw,48px);display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.stats.vs .big small{margin:0}
+.srcs{display:grid;gap:8px;margin:0;padding:0;list-style:none;font-size:14px;color:var(--fg2)}
+.srcs li b{color:var(--fg);font-weight:550}
+
+</style>
+<style>
+
+:root{--glass-a:rgba(255,255,255,.085);--glass-b:rgba(255,255,255,.02);--tint:rgba(10,10,14,.34);--rim-hi:rgba(255,255,255,.42);--rim-lo:rgba(255,255,255,.05);
+  --spec:rgba(255,255,255,.30);--sheen:rgba(255,255,255,.10);--gblur:30px;--gsat:1.9;--wall:#08080a;--blob-o:.34;--lens:rgba(255,255,255,.13)}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){--glass-a:rgba(255,255,255,.55);--glass-b:rgba(255,255,255,.22);--rim-hi:rgba(255,255,255,.95);--rim-lo:rgba(20,20,40,.06);--spec:rgba(255,255,255,.9);--sheen:rgba(255,255,255,.45);--wall:#eceef3;--blob-o:.55;--lens:rgba(255,255,255,.7);--tint:rgba(255,255,255,.3)}}
+:root[data-theme="light"]{--glass-a:rgba(255,255,255,.55);--glass-b:rgba(255,255,255,.22);--rim-hi:rgba(255,255,255,.95);--rim-lo:rgba(20,20,40,.06);--spec:rgba(255,255,255,.9);--sheen:rgba(255,255,255,.45);--wall:#eceef3;--blob-o:.55;--lens:rgba(255,255,255,.7);--tint:rgba(255,255,255,.3)}
+body{background:var(--wall)}
+.wallpaper{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:var(--wall);transition:background-color .5s}
+.wallpaper i{position:absolute;border-radius:50%;filter:blur(90px);opacity:var(--blob-o);will-change:transform;animation:blob var(--t,40s) ease-in-out infinite alternate}
+.wallpaper i:nth-child(1){width:62vmax;height:52vmax;left:-14vmax;top:-18vmax;background:var(--c1);--t:46s}
+.wallpaper i:nth-child(2){width:54vmax;height:54vmax;right:-18vmax;top:8vh;background:var(--c5);--t:52s;animation-delay:-12s}
+.wallpaper i:nth-child(3){width:40vmax;height:36vmax;left:24vw;bottom:-16vmax;background:var(--c4);--t:44s;animation-delay:-20s;opacity:calc(var(--blob-o) * .75)}
+.wallpaper i:nth-child(4){width:34vmax;height:30vmax;left:-8vmax;bottom:6vh;background:var(--c2);--t:58s;animation-delay:-6s;opacity:calc(var(--blob-o) * .6)}
+.wallpaper i:nth-child(5){width:46vmax;height:40vmax;right:6vw;top:-10vmax;background:radial-gradient(closest-side,rgba(255,255,255,.9),transparent);--t:36s;opacity:calc(var(--blob-o) * .5)}
+@keyframes blob{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(6vw,4vh,0) scale(1.08)}100%{transform:translate3d(-4vw,8vh,0) scale(.94)}}
+.is-scrolling .wallpaper i{animation-play-state:paused}
+@media (prefers-reduced-motion: reduce){.wallpaper i{animation:none}}
+
+.tile,.nav-in,.seg,.btn:not(.dark),.theme-btn,.verdict2,.tag{
+  background:linear-gradient(155deg,var(--glass-a),var(--glass-b)),var(--tint);
+  -webkit-backdrop-filter:blur(var(--gblur)) saturate(var(--gsat)) brightness(1.04);backdrop-filter:blur(var(--gblur)) saturate(var(--gsat)) brightness(1.04);
+  border:1px solid transparent;
+  box-shadow:inset 0 1px 0 var(--spec),inset 0 -1px 0 rgba(255,255,255,.05),0 28px 70px -32px rgba(0,0,0,.6),0 2px 8px -4px rgba(0,0,0,.25)}
+.tile,.nav-in,.seg,.btn:not(.dark),.theme-btn,.verdict2{position:relative;isolation:isolate}
+.tile::before,.nav-in::before,.seg::before,.btn:not(.dark)::before,.theme-btn::before,.verdict2::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;z-index:2;
+  background:linear-gradient(150deg,var(--rim-hi),var(--rim-lo) 30%,transparent 50%,var(--rim-lo) 72%,var(--rim-hi));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.tile::after,.nav-in::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;opacity:0;transition:opacity .5s;
+  background:radial-gradient(520px circle at var(--mx,50%) var(--my,0%),var(--sheen),transparent 45%)}
+.tile.lit::after,.nav-in.lit::after{opacity:1}
+.tile{--gblur:34px}
+.nav-in{--gblur:26px;border-radius:20px;--tint:color-mix(in srgb,var(--wall) 55%,transparent)}
+.btn,.theme-btn{border-radius:14px}
+.btn.small,.theme-btn{border-radius:12px}
+.btn:not(.dark){color:var(--fg)}
+.btn.dark{box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 14px 30px -14px rgba(0,0,0,.6);border-color:transparent}
+.btn:not(.dark):hover{background:linear-gradient(155deg,color-mix(in srgb,var(--glass-a) 100%,rgba(255,255,255,.08)),var(--glass-a))}
+.rule{border-top:0}
+.rule .scene-r{background:color-mix(in srgb,var(--sc) 9%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.rule::after{opacity:1;background:radial-gradient(420px circle at var(--mx,50%) var(--my,-20%),color-mix(in srgb,var(--sc) 22%,transparent),transparent 55%)}
+.tag{border-color:transparent}
+.kpis div,.mult>div{background:transparent}
+
+.seg{padding:5px;border-radius:16px;gap:2px}
+.seg button{position:relative;z-index:1;background:transparent!important;box-shadow:none!important;border-radius:11px}
+.seg .lens{position:absolute;left:0;top:5px;height:calc(100% - 10px);border-radius:11px;z-index:0;pointer-events:none;
+  background:linear-gradient(160deg,var(--lens),color-mix(in srgb,var(--lens) 35%,transparent));
+  box-shadow:inset 0 1px 0 var(--spec),inset 0 -1px 0 rgba(255,255,255,.08),0 8px 22px -10px rgba(0,0,0,.55);
+  -webkit-backdrop-filter:blur(6px) saturate(2);backdrop-filter:blur(6px) saturate(2);
+  transition:transform .55s cubic-bezier(.3,1.35,.45,1),width .55s cubic-bezier(.3,1.35,.45,1),scale .3s cubic-bezier(.3,1.6,.5,1)}
+.seg.held .lens{scale:1.14 1.22;transition-duration:.12s,.12s,.3s}
+.seg .lens::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;
+  background:linear-gradient(150deg,var(--rim-hi),transparent 45%,var(--rim-hi));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+
+input[type=range]{height:30px}
+input[type=range]::-webkit-slider-thumb{width:30px!important;height:22px!important;border-radius:12px!important;background:linear-gradient(160deg,rgba(255,255,255,.95),rgba(255,255,255,.55))!important;box-shadow:inset 0 1px 0 #fff,0 6px 16px -6px rgba(0,0,0,.6)!important;border:0!important}
+input[type=range]::-moz-range-thumb{width:30px;height:22px;border-radius:12px;background:linear-gradient(160deg,rgba(255,255,255,.95),rgba(255,255,255,.55));box-shadow:inset 0 1px 0 #fff,0 6px 16px -6px rgba(0,0,0,.6);border:0}
+</style>
+
+<script>
+(() => { let l; try { l = localStorage.getItem('lsp-lang'); } catch (e) { }
+  if (l !== 'es' && l !== 'en') { const n = (navigator.languages && navigator.languages[0]) || navigator.language || ''; l = /^es\b/i.test(n) ? 'es' : 'en'; }
+  document.documentElement.dataset.lang = l; document.documentElement.lang = l; })();
+</script>
+
+</head>
+<body>
+<nav class="nav" aria-label="Prometeo">
+  <div class="nav-in">
+    <a class="back" href="../" title="Prometeo">←&nbsp;Prometeo</a>
+    <a class="brand" href="#inicio">
+      <svg width="24" height="16" viewBox="0 0 24 16" aria-hidden="true"><path d="M2 15 A10 10 0 0 1 22 15" fill="none" stroke="var(--c2)" stroke-width="5"/><path d="M2 15 A10 10 0 0 1 22 15" fill="none" stroke="currentColor" stroke-width="2.6"/></svg>
+      <span>PRO-002</span>
+    </a>
+    <div class="nav-links" data-l="es"><a href="#reglas">Qué es ser pobre</a><a href="#resultados">Resultados</a><a href="#diferencias">Por qué difieren</a><a href="#metodo">Método</a></div>
+    <div class="nav-links" data-l="en"><a href="#reglas">What being poor means</a><a href="#resultados">Results</a><a href="#diferencias">Why they differ</a><a href="#metodo">Method</a></div>
+    <div class="seg cur" id="curSeg" role="group" aria-label="Moneda / Currency">
+      <button type="button" data-k="USD" class="on">US$</button><button type="button" data-k="ARS">ARS</button><button type="button" data-k="BRL">R$</button>
+    </div>
+    <button class="theme-btn" id="langBtn" type="button" aria-label="Idioma / Language"><span aria-hidden="true">⇄</span><span id="langLbl">EN</span></button>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Tema / Theme"><span aria-hidden="true">◐</span><span id="themeLbl">Claro</span></button>
+    <div class="progress" aria-hidden="true"></div>
+  </div>
+</nav>
+
+<main>
+<section class="scene hero" id="inicio">
+  <div class="bg-art" data-art="hero" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="hero-title">
+      <div class="hero-left">
+        <div class="kicker"><b>PRO-002</b><span data-l="es">Pobreza · Argentina y Brasil · 2017–2025</span><span data-l="en">Poverty · Argentina and Brazil · 2017–2025</span></div>
+        <h1 data-l="es">Argentina, Brasil y la <span class="sq" style="--sqc:var(--c2)">pobreza</span></h1>
+        <h1 data-l="en">Argentina, Brazil and <span class="sq" style="--sqc:var(--c2)">poverty</span></h1>
+        <div class="hero-sub">
+          <p class="lede" data-l="es">En este artículo comparamos a los dos principales países de la región a partir de la forma en que cada uno mide la pobreza. Argentina calcula el costo de una canasta de bienes y servicios, Brasil utiliza una línea internacional expresada en dólares y Europa, que tomamos como tercera referencia, mira la distancia de cada persona respecto del ingreso típico de su país. Si medimos a Argentina y a Brasil con las tres reglas, sobre las mismas encuestas que usan sus institutos de estadística, podemos distinguir cuánto de la diferencia entre sus cifras se debe a la regla y cuánto a la situación de cada país.</p>
+          <p class="lede" data-l="en">In this article we compare the two main countries of the region through the way each of them measures poverty. Argentina prices a basket of goods and services, Brazil uses an international line expressed in dollars and Europe, which we take as a third reference, looks at how far each person falls from the typical income of their country. If we measure Argentina and Brazil with all three rules, on the same surveys their statistics offices use, we can tell how much of the gap between their figures comes from the rule and how much from each country's situation.</p>
+          <div class="row"><a class="btn dark" href="#reglas"><span data-l="es">Empezar</span><span data-l="en">Start</span> <i aria-hidden="true">→</i></a><span class="tag">Src · EPH · PNAD Contínua</span></div>
+        </div>
+      </div>
+      <div class="arch-slot" aria-hidden="true"></div>
+    </div>
+    <div class="tile sim">
+      <div class="parade-head">
+        <div class="sim-txt">
+          <h3 data-l="es">La población ordenada por ingreso, 2025</h3>
+          <h3 data-l="en">The population sorted by income, 2025</h3>
+        </div>
+        <div class="seg" id="heroSeg" role="tablist">
+          <button type="button" data-m="indec" style="--sc:var(--m1)"><i></i>INDEC</button>
+          <button type="button" data-m="ibge" style="--sc:var(--m2)"><i></i>IBGE</button>
+          <button type="button" data-m="eu" style="--sc:var(--m3)"><i></i><span data-l="es">Europa</span><span data-l="en">Europe</span></button>
+        </div>
+      </div>
+      <div class="parade"><canvas id="paradeCv" aria-label="Distribución del ingreso por persona en Argentina y Brasil, 2025 / Income distribution per person in Argentina and Brazil, 2025"></canvas></div>
+      <div class="parade-foot" id="paradeFoot"></div>
+    </div>
+  </div>
+</section>
+
+<section class="scene" id="reglas">
+  <div class="bg-art" data-art="ridges" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="intro"><div class="tile float play a-rise" data-f="1">
+      <span class="tag"><b>01</b> <span data-l="es">Las tres reglas</span><span data-l="en">The three rules</span></span>
+      <h2 data-l="es">¿Qué se considera <span class="sq">pobre</span> según cada estándar?</h2>
+      <h2 data-l="en">What counts as <span class="sq">poor</span> under each standard?</h2>
+      <p class="lede" data-l="es">Sigamos a <b class="whoNm">Juan</b>, que tiene 35 años y vive solo, y veamos cómo lo clasifica cada estándar de medición según cuánto gana.</p>
+      <p class="lede" data-l="en">Let's follow <b class="whoNm">Juan</b>, who is 35 and lives alone, and see how each measurement standard classifies him depending on how much he earns.</p>
+    </div></div>
+    <div class="who-wrap">
+      <div class="tile who play a-rise">
+        <svg id="whoFig" viewBox="0 0 240 230" aria-hidden="true"></svg>
+        <div class="who-ctl">
+          <div class="seg" id="whoSeg">
+            <button type="button" data-c="AR" class="on" style="--sc:var(--ar)"><i></i>Argentina</button>
+            <button type="button" data-c="BR" style="--sc:var(--br)"><i></i><span data-l="es">Brasil</span><span data-l="en">Brazil</span></button>
+          </div>
+          <div>
+            <div class="inc" id="whoInc">—</div>
+            <label for="whoRange"><span data-l="es">Mové la barra para cambiar su ingreso por mes, ya descontados los impuestos. Debajo ves qué dice cada regla.</span><span data-l="en">Move the bar to change his monthly income, after taxes. Below you see what each rule says.</span></label>
+          </div>
+          <input type="range" id="whoRange" min="0" max="1000" step="1" value="350" aria-label="Ingreso / Income">
+          <div class="vchips" id="whoLegend" aria-live="polite"></div>
+          <p class="note" data-l="es">Cada raya punteada de la billetera es la línea de una regla. Si el ingreso no llega a la raya, esa regla lo considera pobre. Al cambiar de país el ingreso no cambia, solo se mueven las líneas.</p>
+          <p class="note" data-l="en">Each dotted mark on the wallet is one rule's line. If income does not reach the mark, that rule counts him as poor. When you switch country the income stays the same and only the lines move.</p>
+        </div>
+      </div>
+      <div class="rules3">
+        <div class="tile rule float play a-rise c2" data-f="1.4" style="--sc:var(--m1)">
+          <h3><span class="n">INDEC</span><span data-l="es">El costo de una canasta</span><span data-l="en">The cost of a basket</span></h3>
+          <div class="scene-r" id="scIndec"></div>
+          <p data-l="es">El INDEC calcula cuánto cuestan los alimentos que necesita una persona para estar bien alimentada y le suma la ropa, el transporte, la salud y la educación. Si el ingreso del hogar no alcanza para pagar esa canasta, sus integrantes se consideran pobres. Como las necesidades cambian con la edad y el sexo, la canasta se ajusta a cada integrante, y su precio se actualiza con la inflación.</p>
+          <p data-l="en">INDEC prices the food a person needs to be well fed and adds clothing, transport, health and education. If household income does not cover that basket, its members count as poor. Since needs change with age and sex, the basket is adjusted to each member, and its price is updated with inflation.</p>
+          <div class="verdict2" id="vIndec"></div>
+        </div>
+        <div class="tile rule float play a-rise c3" data-f="1.8" style="--sc:var(--m2);--d:.12s">
+          <h3><span class="n">IBGE</span><span data-l="es">Una línea de US$ 8,30 por día</span><span data-l="en">A line of US$ 8.30 a day</span></h3>
+          <div class="scene-r" id="scIbge"></div>
+          <p data-l="es">Brasil no tiene una canasta oficial, por lo que IBGE adopta la línea que el Banco Mundial fija para los países de ingreso medio alto, US$ 8,30 por persona y por día, medidos en dólares de igual poder de compra. Al ser la misma cifra para todos los países, la línea no depende de lo que se consume en cada lugar.</p>
+          <p data-l="en">Brazil has no official basket, so IBGE adopts the line the World Bank sets for upper-middle-income countries, US$ 8.30 per person per day, measured in dollars of equal purchasing power. Since the figure is the same for every country, the line does not depend on what is consumed in each place.</p>
+          <div class="verdict2" id="vIbge"></div>
+        </div>
+        <div class="tile rule float play a-rise c4" data-f="2.2" style="--sc:var(--m3);--d:.24s">
+          <h3><span class="n" data-l="es">EUROPA</span><span class="n" data-l="en">EUROPE</span><span data-l="es">La distancia respecto del resto</span><span data-l="en">The distance from everyone else</span></h3>
+          <div class="scene-r" id="scEu"></div>
+          <p data-l="es">Eurostat ordena a toda la población según su ingreso y toma como referencia a la persona que queda en el medio, la mediana. Quien gana menos del 60% de ese ingreso se considera en riesgo de pobreza. Lo que se mide es cuán lejos queda cada persona del resto, de modo que la línea sube o baja junto con el ingreso del país.</p>
+          <p data-l="en">Eurostat sorts the whole population by income and takes as reference the person in the middle, the median. Whoever earns less than 60% of that income counts as at risk of poverty. What it measures is how far each person falls from the rest, so the line rises or falls with the country's income.</p>
+          <div class="verdict2" id="vEu"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="scene" id="resultados">
+  <div class="bg-art" data-art="graph" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="intro right"><div class="tile float play a-rise" data-f="1">
+      <span class="tag"><b>02</b> <span data-l="es">Resultados</span><span data-l="en">Results</span></span>
+      <h2 data-l="es">Pobreza en Argentina y Brasil con cada <span class="sq" style="--sqc:var(--c5)">regla</span></h2>
+      <h2 data-l="en">Poverty in Argentina and Brazil under each <span class="sq" style="--sqc:var(--c5)">rule</span></h2>
+      <p class="lede" data-l="es">Cuando medimos a los dos países con la misma regla, la pobreza en Brasil resulta mayor que en la Argentina urbana en casi todos los años. Lo que sí cambia mucho es el nivel, porque según la regla con la que la midamos, la pobreza de Brasil en 2025 va de <mark class="hl"><b data-v="br_ibge"></b> a <b data-v="br_indec"></b></mark>, es decir, casi se duplica.</p>
+      <p class="lede" data-l="en">When we measure both countries with the same rule, poverty in Brazil turns out higher than in urban Argentina in almost every year. What does change a lot is the level, because depending on the rule we use, Brazil's poverty in 2025 goes from <mark class="hl"><b data-v="br_ibge"></b> to <b data-v="br_indec"></b></mark>, that is, it almost doubles.</p>
+    </div></div>
+    <div class="stats vs">
+      <div class="tile stat float play a-rise c2" data-f="1.4"><div class="bar"></div><div class="big"><span data-v="ar_indec" style="color:var(--ar)"></span><small>vs</small><span data-v="br_indec" style="color:var(--br)"></span></div><p data-l="es">de pobreza en 2025 con la canasta del INDEC, Argentina urbana contra Brasil.</p><p data-l="en">poverty in 2025 with INDEC's basket, urban Argentina against Brazil.</p></div>
+      <div class="tile stat float play a-rise c3" data-f="1.9" style="--d:.15s"><div class="bar"></div><div class="big"><span data-v="ar_ibge" style="color:var(--ar)"></span><small>vs</small><span data-v="br_ibge" style="color:var(--br)"></span></div><p data-l="es">con la línea de US$ 8,30 por día que usa IBGE.</p><p data-l="en">with the US$ 8.30 a day line used by IBGE.</p></div>
+      <div class="tile stat float play a-rise c4" data-f="2.4" style="--d:.3s"><div class="bar"></div><div class="big"><span data-v="ar_eu" style="color:var(--ar)"></span><small>vs</small><span data-v="br_eu" style="color:var(--br)"></span></div><p data-l="es">en riesgo de pobreza con la regla europea, el 60% del ingreso mediano de cada país.</p><p data-l="en">at risk of poverty with the European rule, 60% of each country's median income.</p></div>
+    </div>
+    <div class="tile card play float a-rise" data-f="0.8">
+      <div class="top">
+        <h3 data-l="es">Líneas de pobreza y personas pobres, 2025</h3>
+        <h3 data-l="en">Poverty lines and poor people, 2025</h3>
+        <p class="cap" data-l="es">Si en vez de mirar porcentajes lo pasamos a montos aproximados, vemos cuánto dinero por mes marca cada línea y cuántos millones de personas quedan por debajo en cada país.</p>
+        <p class="cap" data-l="en">If instead of percentages we look at approximate amounts, we can see how much money a month each line sets and how many millions of people fall below it in each country.</p>
+      </div>
+      <div class="plata">
+        <div class="plata-kpi" id="plataKpi"></div>
+        <div class="chart" id="chPlata"></div>
+      </div>
+      <p class="note" data-l="es">Argentina urbana tiene unos <span data-pop="AR"></span> millones de habitantes y Brasil, <span data-pop="BR"></span> millones. Montos a precios de octubre de 2026, convertidos con el dólar oficial de noviembre.</p>
+      <p class="note" data-l="en">Urban Argentina has about <span data-pop="AR"></span> million inhabitants and Brazil, <span data-pop="BR"></span> million. Amounts at October 2026 prices, converted with the November official dollar.</p>
+    </div>
+    <div class="tile card play float a-rise" data-f="0.7">
+      <div class="top">
+        <h3 data-l="es">Tasa de pobreza por año y regla</h3>
+        <h3 data-l="en">Poverty rate by year and rule</h3>
+        <p class="cap" data-l="es">Si recorremos los años, con un par de columnas para cada regla, vemos que Brasil queda por encima en casi todos los casos. La cifra en negrita marca el país con más pobreza, y como la EPH solo cubre las ciudades argentinas, también podemos comparar contra el Brasil urbano.</p>
+        <p class="cap" data-l="en">If we go through the years, with a pair of columns for each rule, we see Brazil above in almost every case. The bold figure marks the country with more poverty, and since the EPH only covers Argentine cities, we can also compare against urban Brazil.</p>
+        <div class="seg" id="tblSeg">
+          <button type="button" data-p="Brasil total" class="on"><span data-l="es">Brasil total</span><span data-l="en">All of Brazil</span></button>
+          <button type="button" data-p="Brasil urbano"><span data-l="es">Brasil urbano</span><span data-l="en">Urban Brazil</span></button>
+        </div>
+      </div>
+      <div class="tbl-wrap"><table class="tbl" id="tbl"></table></div>
+      <p class="note" data-l="es">Para Argentina usamos la EPH de los 31 aglomerados urbanos, promediando los dos semestres, y para Brasil la PNAD Contínua anual (1ª visita, 5ª en 2020 y 2021). En el Brasil urbano la regla europea mantiene el umbral nacional.</p>
+      <p class="note" data-l="en">For Argentina we use the EPH for its 31 urban areas, averaging the two semesters, and for Brazil the annual PNAD Contínua (1st visit, 5th in 2020 and 2021). For urban Brazil the European rule keeps the national threshold.</p>
+    </div>
+    <div class="tile card play float a-rise" data-f="1.1">
+      <div class="top">
+        <h3 data-l="es">Evolución 2017–2025</h3>
+        <h3 data-l="en">Evolution 2017–2025</h3>
+        <p class="cap" data-l="es">Si seguimos las tres reglas en el tiempo, con Argentina en azul y Brasil en verde, vemos que las dos de línea fija acompañan la crisis argentina de 2024 y la recuperación de 2025. La europea, en cambio, casi no se mueve, porque cuando cae el ingreso de toda la población también cae la mediana, y con ella la línea.</p>
+        <p class="cap" data-l="en">If we follow the three rules over time, with Argentina in blue and Brazil in green, we see that the two fixed-line rules track the Argentine crisis of 2024 and the recovery of 2025. The European one barely moves, because when everyone's income falls the median falls too, and the line with it.</p>
+        <div class="legend"><span><b style="background:var(--ar)"></b><span data-l="es">Argentina urbana</span><span data-l="en">Urban Argentina</span></span><span><b style="background:var(--br)"></b><span data-l="es">Brasil</span><span data-l="en">Brazil</span></span></div>
+      </div>
+      <div class="mult" id="mult"></div>
+    </div>
+  </div>
+</section>
+
+<section class="scene" id="diferencias">
+  <div class="bg-art" data-art="traj" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="intro"><div class="tile float play a-rise" data-f="1">
+      <span class="tag"><b>03</b> <span data-l="es">Por qué difieren</span><span data-l="en">Why they differ</span></span>
+      <h2 data-l="es">Por qué difieren las <span class="sq" style="--sqc:var(--c3)">reglas</span></h2>
+      <h2 data-l="en">Why the <span class="sq" style="--sqc:var(--c3)">rules</span> differ</h2>
+      <p class="lede" data-l="es">Las dos primeras reglas evalúan si el ingreso alcanza para vivir y se diferencian, sobre todo, en cuánto consideran necesario. Como la canasta del INDEC es bastante más cara que los US$ 8,30 diarios, arroja cifras más altas en los dos países. La regla europea, en cambio, mide la distancia de cada persona respecto del resto, y por eso refleja más la desigualdad que los ciclos de crisis.</p>
+      <p class="lede" data-l="en">The first two rules assess whether income is enough to live on and differ mainly in how much they consider necessary. Since INDEC's basket is considerably more expensive than US$ 8.30 a day, it yields higher figures in both countries. The European rule, instead, measures each person's distance from the rest, so it reflects inequality more than crisis cycles.</p>
+    </div></div>
+    <div class="why3">
+      <div class="tile card play float a-rise" data-f="1.2">
+        <div class="top">
+          <h3 data-l="es">Líneas de pobreza por mes, 2025</h3><h3 data-l="en">Monthly poverty lines, 2025</h3>
+          <p class="cap" data-l="es">Si comparamos las líneas para una persona adulta que vive sola, vemos que en los dos países la canasta del INDEC y la regla europea quedan bastante por encima de la línea de IBGE. Cuanto más alta es la línea, más personas quedan por debajo.</p>
+          <p class="cap" data-l="en">If we compare the lines for an adult who lives alone, we see that in both countries INDEC's basket and the European rule sit well above IBGE's line. The higher the line, the more people fall below it.</p>
+        </div>
+        <div class="chart" id="chLines"></div>
+        <p class="note" data-l="es">La canasta y la regla europea se calculan por adulto, y la línea de IBGE, por persona. Montos a precios de octubre de 2026.</p>
+        <p class="note" data-l="en">The basket and the European rule are computed per adult, and IBGE's line per person. Amounts at October 2026 prices.</p>
+      </div>
+      <div class="tile card play float a-rise" data-f="1.6" style="--d:.12s">
+        <div class="top">
+          <h3 data-l="es">Regla europea con la línea de 2019</h3><h3 data-l="en">European rule with the 2019 line</h3>
+          <p class="cap" data-l="es">Si en lugar de recalcular la línea europea cada año la dejamos fija en su valor de 2019, ajustada solo por inflación, la crisis argentina de 2024 vuelve a aparecer. Eurostat también publica esta variante.</p>
+          <p class="cap" data-l="en">If instead of recomputing the European line every year we keep it at its 2019 value, adjusted only for inflation, the 2024 Argentine crisis shows up again. Eurostat also publishes this variant.</p>
+          <div class="legend"><span><b style="background:var(--fg2);height:3px"></b><span data-l="es">Línea de cada año</span><span data-l="en">Each year's line</span></span><span><b style="background:repeating-linear-gradient(90deg,var(--fg2) 0 2px,transparent 2px 5px);height:3px"></b><span data-l="es">Línea fija de 2019</span><span data-l="en">Fixed 2019 line</span></span></div>
+        </div>
+        <div class="mult one" id="chAnchor"></div>
+      </div>
+      <div class="tile card play float a-rise" data-f="2" style="--d:.24s">
+        <div class="top">
+          <h3 data-l="es">Pobreza con y sin jubilaciones y planes sociales</h3><h3 data-l="en">Poverty with and without pensions and social benefits</h3>
+          <p class="cap" data-l="es">Si quitamos del ingreso de los hogares las jubilaciones y los planes sociales, podemos ver cuánta pobreza evita cada uno. Las cifras son de 2025 con la regla europea.</p>
+          <p class="cap" data-l="en">If we take pensions and social benefits out of household income, we can see how much poverty each of them prevents. Figures for 2025 under the European rule.</p>
+        </div>
+        <div class="chart" id="chTransf"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="scene" id="metodo">
+  <div class="bg-art" data-art="orbits" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="intro right"><div class="tile float play a-rise" data-f="1">
+      <span class="tag"><b>04</b> <span data-l="es">Método</span><span data-l="en">Method</span></span>
+      <h2 data-l="es">Réplica y <span class="sq" style="--sqc:var(--c5)">método</span></h2>
+      <h2 data-l="en">Replication and <span class="sq" style="--sqc:var(--c5)">method</span></h2>
+      <p class="lede" data-l="es">Antes de aplicar una regla distinta, verificamos que cada procesamiento reprodujera la cifra oficial. Con la EPH reproducimos la pobreza del INDEC de los últimos veinte semestres con un error promedio de <b data-v="val_err"></b> puntos, y con la PNAD Contínua, las tasas de IBGE y su línea relativa. Solo después aplicamos a cada país la regla del otro y la europea.</p>
+      <p class="lede" data-l="en">Before applying a different rule, we checked that each processing step reproduced the official figure. With the EPH we reproduce INDEC's poverty for the last twenty semesters with an average error of <b data-v="val_err"></b> points, and with the PNAD Contínua, IBGE's rates and its relative line. Only then did we apply to each country the other's rule and the European one.</p>
+    </div></div>
+    <div class="grid2">
+      <div class="tile card play float a-rise" data-f="0.9">
+        <div class="top">
+          <h3 data-l="es">Réplica de la pobreza del INDEC</h3><h3 data-l="en">Replication of INDEC's poverty</h3>
+          <p class="cap" data-l="es">Si comparamos nuestra réplica, la línea, con la cifra oficial de cada semestre, los puntos, vemos que caen casi siempre uno sobre otro, lo que indica que el procesamiento coincide con el del INDEC.</p>
+          <p class="cap" data-l="en">If we compare our replication, the line, with the official figure for each semester, the dots, we see they almost always fall on top of each other, which means the processing matches INDEC's.</p>
+          <div class="legend"><span><b style="background:var(--fg);border-radius:50%"></b><span data-l="es">Oficial</span><span data-l="en">Official</span></span><span><b style="background:var(--m1)"></b><span data-l="es">Réplica</span><span data-l="en">Replication</span></span></div>
+        </div>
+        <div class="chart" id="chVal"></div>
+      </div>
+      <div class="tile card play float a-rise" data-f="1.3" style="--d:.12s">
+        <div class="top"><h3 data-l="es">Metodología y límites</h3><h3 data-l="en">Methodology and limits</h3></div>
+        <ul class="limits" style="grid-template-columns:1fr" data-l="es">
+          <li>De dónde sale cada método. Para cada regla seguimos la metodología que publica la institución que la usa, sin agregar criterios propios. La canasta y la forma de aplicarla salen de la Metodología n.º 22 del INDEC, la línea de US$ 8,30 y su conversión a moneda local, de la Síntesis de Indicadores Sociales de IBGE y de las paridades del Banco Mundial, y la regla europea, de la metodología del EU-SILC de Eurostat. Antes de cruzar las reglas comprobamos que reprodujéramos las cifras oficiales del INDEC y de IBGE.</li>
+          <li>Lo que tuvimos que adaptar. Para medir a Brasil con la canasta del INDEC tomamos la del Gran Buenos Aires de 2021, la pasamos a reales con las paridades de poder de compra del Banco Mundial (la de alimentos para la parte alimentaria y la de consumo para el resto) y la actualizamos con la inflación brasileña. Para medir a la Argentina con la línea de IBGE convertimos los US$ 8,30 diarios a pesos con la paridad de 2021 y el IPC del INDEC. En la regla europea usamos el ingreso disponible del hogar dividido por la escala de la OCDE modificada, y como la encuesta brasileña registra el sueldo bruto, le descontamos los aportes y el impuesto a la renta.</li>
+          <li>Los montos de la página. Los ingresos y las líneas de 2025 se llevan a precios de octubre de 2026 con el IPC del INDEC y el IPCA, el último mes publicado. Para pasar de una moneda a otra usamos el promedio de noviembre de 2026 del dólar oficial del BCRA (<span data-fx="ars"></span> pesos) y del PTAX del Banco Central do Brasil (<span data-fx="brl"></span> reales). Las tasas de pobreza no cambian con la moneda.</li>
+          <li>Los límites. La EPH solo cubre las ciudades argentinas, mientras que la PNAD cubre todo Brasil, y por eso mostramos también el Brasil urbano. Las dos encuestas preguntan por el ingreso de un mes, cuando Eurostat usa el del año anterior, y ninguna permite armar la parte de privaciones materiales del indicador europeo. Por eso las cifras europeas de este estudio son una aproximación y no las que publicaría Eurostat.</li>
+        </ul>
+        <ul class="limits" style="grid-template-columns:1fr" data-l="en">
+          <li>Where each method comes from. For each rule we followed the methodology published by the institution that uses it, without adding criteria of our own. The basket and how to apply it come from INDEC's Methodology no. 22, the US$ 8.30 line and its conversion to local currency from IBGE's Synthesis of Social Indicators and World Bank parities, and the European rule from Eurostat's EU-SILC methodology. Before crossing the rules we checked that we reproduced INDEC's and IBGE's official figures.</li>
+          <li>What we had to adapt. To measure Brazil with INDEC's basket we took the 2021 Greater Buenos Aires basket, converted it to reais with World Bank purchasing power parities (the food one for the food part and the consumption one for the rest) and updated it with Brazilian inflation. To measure Argentina with IBGE's line we converted the US$ 8.30 a day to pesos with the 2021 parity and INDEC's CPI. For the European rule we used household disposable income divided by the modified OECD scale, and since the Brazilian survey records gross wages, we deducted social security contributions and income tax.</li>
+          <li>Amounts on this page. 2025 incomes and lines are brought to October 2026 prices with INDEC's CPI and the IPCA, the latest month published. To go from one currency to another we use the November 2026 average of the BCRA official dollar (<span data-fx="ars"></span> pesos) and the Banco Central do Brasil PTAX (<span data-fx="brl"></span> reais). Poverty rates do not change with the currency.</li>
+          <li>Limits. The EPH only covers Argentine cities, while the PNAD covers all of Brazil, which is why we also show urban Brazil. Both surveys ask about one month of income, whereas Eurostat uses the previous year's, and neither allows building the material deprivation part of the European indicator. The European figures in this study are therefore an approximation, not the ones Eurostat would publish.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="tile card play float a-rise" data-f="1.1">
+      <div class="top"><h3 data-l="es">Fuentes</h3><h3 data-l="en">Sources</h3></div>
+      <ul class="srcs" data-l="es">
+        <li><b>INDEC.</b> Encuesta Permanente de Hogares 2016–2026, canastas regionales y Metodología n.º 22.</li>
+        <li><b>IBGE.</b> PNAD Contínua anual 2017–2025, deflactores y Síntesis de Indicadores Sociales 2026.</li>
+        <li><b>Eurostat.</b> EU-SILC methodology, monetary poverty, y guía de variables DocSILC065.</li>
+        <li><b>Banco Mundial.</b> Paridades de poder de compra 2021 (ICP) y líneas de pobreza internacionales.</li>
+        <li><b>BCRA y Banco Central do Brasil.</b> Tipo de cambio oficial y PTAX, noviembre de 2026.</li>
+      </ul>
+      <ul class="srcs" data-l="en">
+        <li><b>INDEC.</b> Permanent Household Survey 2016–2026, regional baskets and Methodology no. 22.</li>
+        <li><b>IBGE.</b> Annual PNAD Contínua 2017–2025, deflators and Synthesis of Social Indicators 2026.</li>
+        <li><b>Eurostat.</b> EU-SILC methodology, monetary poverty, and variable guide DocSILC065.</li>
+        <li><b>World Bank.</b> 2021 purchasing power parities (ICP) and international poverty lines.</li>
+        <li><b>BCRA and Banco Central do Brasil.</b> Official exchange rate and PTAX, November 2026.</li>
+      </ul>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn dark" href="datos_pobreza_ar_br.csv" download><span data-l="es">Descargar la tabla · CSV</span><span data-l="en">Download the table · CSV</span> <i aria-hidden="true">↓</i></a>
+        <a class="btn" href="../#investigaciones"><span data-l="es">Volver a Prometeo</span><span data-l="en">Back to Prometeo</span> <i aria-hidden="true">←</i></a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="mono" style="font-size:11px;letter-spacing:.06em;text-transform:uppercase"><span data-l="es">Prometeo · PRO-002 · Tobías Andrés Casco · 2026</span><span data-l="en">Prometeo · PRO-002 · Tobías Andrés Casco · 2026</span></p>
+  </div>
+</footer>
+
+<script>
+const DATA = {"persona": {"AR": {"indec": 372379, "ibge": 198353, "eu": 411211}, "BR": {"indec": 1513, "ibge": 775, "eu": 1244}}, "anio": 2025, "serie": [{"anio": 2017, "pob": "Argentina urbana", "indec": 27.1, "ibge": 14.0, "eu": 22.5, "ancla": 17.3, "umbral_eu": 19.5, "gini": 38.9}, {"anio": 2017, "pob": "Brasil total", "indec": 54.9, "ibge": 36.6, "eu": 27.7, "ancla": 29.0, "umbral_eu": 10.9, "gini": 50.2}, {"anio": 2017, "pob": "Brasil urbano", "indec": 51.0, "ibge": 32.5, "eu": 23.7, "ancla": 24.9, "umbral_eu": 10.9, "gini": 49.4}, {"anio": 2017, "pob": "Brasil urbano (umbral urbano)", "indec": 51.0, "ibge": 32.5, "eu": 26.3, "ancla": 27.5, "umbral_eu": 11.8, "gini": 49.4}, {"anio": 2018, "pob": "Argentina urbana", "indec": 29.6, "ibge": 15.3, "eu": 23.5, "ancla": 19.4, "umbral_eu": 19.0, "gini": 39.6}, {"anio": 2018, "pob": "Brasil total", "indec": 53.7, "ibge": 35.5, "eu": 27.8, "ancla": 28.4, "umbral_eu": 11.1, "gini": 51.0}, {"anio": 2018, "pob": "Brasil urbano", "indec": 49.7, "ibge": 31.2, "eu": 23.6, "ancla": 24.2, "umbral_eu": 11.1, "gini": 50.1}, {"anio": 2018, "pob": "Brasil urbano (umbral urbano)", "indec": 49.7, "ibge": 31.2, "eu": 26.2, "ancla": 26.8, "umbral_eu": 12.0, "gini": 50.1}, {"anio": 2019, "pob": "Argentina urbana", "indec": 35.5, "ibge": 19.1, "eu": 24.1, "ancla": 24.1, "umbral_eu": 16.9, "gini": 40.7}, {"anio": 2019, "pob": "Brasil total", "indec": 52.7, "ibge": 34.5, "eu": 28.0, "ancla": 28.0, "umbral_eu": 11.3, "gini": 50.9}, {"anio": 2019, "pob": "Brasil urbano", "indec": 48.6, "ibge": 30.2, "eu": 23.9, "ancla": 23.9, "umbral_eu": 11.3, "gini": 50.0}, {"anio": 2019, "pob": "Brasil urbano (umbral urbano)", "indec": 48.6, "ibge": 30.2, "eu": 26.4, "ancla": 26.4, "umbral_eu": 12.2, "gini": 50.0}, {"anio": 2020, "pob": "Argentina urbana", "indec": 41.5, "ibge": 23.2, "eu": 24.0, "ancla": 29.2, "umbral_eu": 15.2, "gini": 40.4}, {"anio": 2020, "pob": "Brasil total", "indec": 53.7, "ibge": 33.4, "eu": 25.5, "ancla": 25.9, "umbral_eu": 11.2, "gini": 48.7}, {"anio": 2020, "pob": "Brasil urbano", "indec": 50.0, "ibge": 29.7, "eu": 22.2, "ancla": 22.7, "umbral_eu": 11.2, "gini": 48.3}, {"anio": 2020, "pob": "Brasil urbano (umbral urbano)", "indec": 50.0, "ibge": 29.7, "eu": 24.8, "ancla": 25.3, "umbral_eu": 12.0, "gini": 48.3}, {"anio": 2021, "pob": "Argentina urbana", "indec": 39.0, "ibge": 20.3, "eu": 22.4, "ancla": 26.1, "umbral_eu": 15.6, "gini": 40.0}, {"anio": 2021, "pob": "Brasil total", "indec": 57.6, "ibge": 38.9, "eu": 27.6, "ancla": 32.3, "umbral_eu": 10.0, "gini": 50.7}, {"anio": 2021, "pob": "Brasil urbano", "indec": 54.2, "ibge": 35.2, "eu": 24.1, "ancla": 28.7, "umbral_eu": 10.0, "gini": 50.1}, {"anio": 2021, "pob": "Brasil urbano (umbral urbano)", "indec": 54.2, "ibge": 35.2, "eu": 27.3, "ancla": 31.5, "umbral_eu": 10.9, "gini": 50.1}, {"anio": 2022, "pob": "Argentina urbana", "indec": 37.9, "ibge": 19.9, "eu": 21.7, "ancla": 26.5, "umbral_eu": 15.3, "gini": 38.5}, {"anio": 2022, "pob": "Brasil total", "indec": 51.5, "ibge": 33.7, "eu": 25.7, "ancla": 24.7, "umbral_eu": 11.7, "gini": 48.5}, {"anio": 2022, "pob": "Brasil urbano", "indec": 48.1, "ibge": 30.3, "eu": 22.5, "ancla": 21.6, "umbral_eu": 11.7, "gini": 48.0}, {"anio": 2022, "pob": "Brasil urbano (umbral urbano)", "indec": 48.1, "ibge": 30.3, "eu": 24.2, "ancla": 23.9, "umbral_eu": 12.2, "gini": 48.0}, {"anio": 2023, "pob": "Argentina urbana", "indec": 40.9, "ibge": 21.4, "eu": 22.6, "ancla": 28.3, "umbral_eu": 15.0, "gini": 39.9}, {"anio": 2023, "pob": "Brasil total", "indec": 48.4, "ibge": 29.8, "eu": 25.4, "ancla": 22.6, "umbral_eu": 12.3, "gini": 48.1}, {"anio": 2023, "pob": "Brasil urbano", "indec": 45.1, "ibge": 26.6, "eu": 22.4, "ancla": 19.7, "umbral_eu": 12.3, "gini": 47.7}, {"anio": 2023, "pob": "Brasil urbano (umbral urbano)", "indec": 45.1, "ibge": 26.6, "eu": 23.9, "ancla": 22.2, "umbral_eu": 12.8, "gini": 47.7}, {"anio": 2024, "pob": "Argentina urbana", "indec": 45.5, "ibge": 24.9, "eu": 22.4, "ancla": 33.3, "umbral_eu": 13.6, "gini": 41.3}, {"anio": 2024, "pob": "Brasil total", "indec": 45.3, "ibge": 26.5, "eu": 24.1, "ancla": 19.8, "umbral_eu": 12.8, "gini": 46.9}, {"anio": 2024, "pob": "Brasil urbano", "indec": 42.1, "ibge": 23.6, "eu": 21.3, "ancla": 17.3, "umbral_eu": 12.8, "gini": 46.5}, {"anio": 2024, "pob": "Brasil urbano (umbral urbano)", "indec": 42.1, "ibge": 23.6, "eu": 23.1, "ancla": 19.5, "umbral_eu": 13.5, "gini": 46.5}, {"anio": 2025, "pob": "Argentina urbana", "indec": 29.9, "ibge": 16.3, "eu": 22.4, "ancla": 22.0, "umbral_eu": 17.2, "gini": 39.9}, {"anio": 2025, "pob": "Brasil total", "indec": 42.6, "ibge": 24.8, "eu": 23.8, "ancla": 18.6, "umbral_eu": 13.3, "gini": 47.7}, {"anio": 2025, "pob": "Brasil urbano", "indec": 39.5, "ibge": 22.1, "eu": 21.1, "ancla": 16.3, "umbral_eu": 13.3, "gini": 47.4}, {"anio": 2025, "pob": "Brasil urbano (umbral urbano)", "indec": 39.5, "ibge": 22.1, "eu": 23.1, "ancla": 18.3, "umbral_eu": 14.2, "gini": 47.4}], "eu": {"AR": {"arop_md60": 22.4, "arop_md50": 15.1, "arop_md40": 9.5, "arop_md70": 29.7, "brecha_relativa": 28.5, "arop_md60_0_17": 30.3, "arop_md60_18_64": 20.5, "arop_md60_65_mas": 14.4, "arop_antes_transf_sin_pensiones": 26.3, "arop_antes_transf_con_pensiones": 38.6, "gini": 39.9, "s80s20": 8.0}, "BR": {"arop_md60": 23.8, "arop_md50": 18.0, "arop_md40": 11.7, "arop_md70": 30.0, "brecha_relativa": 32.8, "arop_md60_0_17": 36.3, "arop_md60_18_64": 21.8, "arop_md60_65_mas": 9.3, "arop_antes_transf_sin_pensiones": 30.2, "arop_antes_transf_con_pensiones": 42.3, "gini": 47.7, "s80s20": 12.0}, "BRu": {"arop_md60": 23.1, "arop_md50": 17.4, "arop_md40": 11.1, "arop_md70": 30.9, "brecha_relativa": 31.7, "arop_md60_0_17": 35.8, "arop_md60_18_64": 20.9, "arop_md60_65_mas": 10.1, "arop_antes_transf_sin_pensiones": 28.9, "arop_antes_transf_con_pensiones": 40.5, "gini": 47.4, "s80s20": 11.7}}, "lineas": {"indec_ar": 15.6, "ibge": 8.3, "eu_ar": 17.2, "eu_br": 13.3}, "regiones_br_indec": {"Norte": 59.9, "Nordeste": 62.9, "Sudeste": 33.3, "Sul": 26.6, "Centro-Oeste": 33.4}, "validacion": [{"p": "2S2016", "of": 30.3, "rep": 30.4}, {"p": "1S2017", "of": 28.6, "rep": 28.5}, {"p": "2S2017", "of": 25.7, "rep": 25.6}, {"p": "1S2018", "of": 27.3, "rep": 27.3}, {"p": "2S2018", "of": 32.0, "rep": 31.8}, {"p": "1S2019", "of": 35.4, "rep": 35.3}, {"p": "2S2019", "of": 35.5, "rep": 35.7}, {"p": "1S2020", "of": 40.9, "rep": 40.8}, {"p": "2S2020", "of": 42.0, "rep": 42.1}, {"p": "1S2021", "of": 40.6, "rep": 40.5}, {"p": "2S2021", "of": 37.3, "rep": 37.3}, {"p": "1S2022", "of": 36.5, "rep": 36.3}, {"p": "2S2022", "of": 39.2, "rep": 39.4}, {"p": "1S2023", "of": 40.1, "rep": 40.0}, {"p": "2S2023", "of": 41.7, "rep": 41.9}, {"p": "1S2024", "of": 52.9, "rep": 52.9}, {"p": "2S2024", "of": 38.1, "rep": 38.1}, {"p": "1S2025", "of": 31.6, "rep": 31.6}, {"p": "2S2025", "of": 28.2, "rep": 28.4}, {"p": "1S2026", "of": 32.3, "rep": 32.2}], "val_error_medio": 0.11, "val_error_max": 0.4, "desfile": {"AR": [1.43, 3.05, 3.81, 4.37, 4.75, 5.18, 5.59, 5.89, 6.21, 6.59, 6.85, 7.16, 7.46, 7.73, 7.96, 8.18, 8.53, 8.73, 9.03, 9.28, 9.52, 9.79, 10.11, 10.36, 10.66, 10.97, 11.33, 11.52, 11.75, 12.06, 12.27, 12.62, 12.89, 13.07, 13.42, 13.7, 13.91, 14.2, 14.42, 14.69, 15.06, 15.23, 15.44, 15.77, 16.14, 16.33, 16.72, 17.13, 17.33, 17.77, 18.27, 18.55, 18.93, 19.17, 19.61, 19.99, 20.39, 20.73, 21.21, 21.52, 22.02, 22.43, 22.9, 23.31, 23.79, 24.35, 24.74, 25.45, 25.82, 26.51, 27.19, 27.83, 28.55, 29.06, 30.12, 30.66, 31.6, 32.62, 33.62, 34.43, 35.55, 36.7, 37.65, 38.73, 40.35, 41.74, 43.03, 45.23, 47.08, 49.27, 51.64, 54.87, 57.97, 61.17, 65.25, 72.1, 80.93, 92.75, 117.62], "BR": [0.0, 1.83, 2.27, 2.73, 3.2, 3.48, 3.9, 4.15, 4.48, 4.84, 5.16, 5.39, 5.52, 5.77, 6.09, 6.38, 6.56, 6.81, 7.12, 7.45, 7.7, 7.97, 8.09, 8.17, 8.31, 8.59, 8.87, 9.16, 9.48, 9.73, 10.02, 10.35, 10.67, 10.77, 10.92, 11.11, 11.45, 11.8, 12.12, 12.4, 12.73, 13.06, 13.36, 13.65, 14.0, 14.35, 14.74, 15.15, 15.52, 15.99, 16.11, 16.18, 16.26, 16.34, 16.49, 16.64, 17.03, 17.46, 17.83, 18.25, 18.68, 19.1, 19.53, 20.03, 20.52, 21.23, 21.48, 21.9, 22.47, 23.17, 23.89, 24.44, 25.05, 25.83, 26.67, 27.26, 28.17, 29.2, 30.23, 31.75, 32.28, 33.05, 34.71, 35.91, 37.61, 39.69, 41.89, 43.62, 46.48, 49.46, 53.07, 55.13, 60.5, 65.93, 74.09, 83.8, 97.3, 119.78, 163.58]}, "desfile_local": {"AR": [34280.02, 72780.79, 90975.99, 104470.76, 113598.97, 123727.35, 133692.08, 140786.73, 148346.2, 157376.13, 163756.78, 170992.17, 178312.94, 184713.76, 190139.82, 195396.11, 203968.17, 208550.94, 215790.36, 221656.52, 227439.97, 233888.9, 241674.14, 247532.42, 254732.77, 262214.94, 270812.16, 275202.37, 280764.92, 288153.47, 293330.56, 301664.18, 308102.56, 312350.98, 320622.7, 327513.56, 332484.78, 339372.2, 344514.2, 350956.15, 359940.21, 363903.96, 369102.59, 376816.08, 385650.23, 390287.0, 399459.11, 409305.58, 414178.26, 424554.62, 436684.75, 443313.03, 452496.27, 458032.43, 468526.35, 477623.95, 487268.54, 495389.69, 506759.29, 514200.3, 526250.03, 535995.4, 547368.85, 557066.35, 568599.94, 581848.36, 591343.93, 608174.49, 617040.36, 633449.11, 649691.39, 664969.55, 682175.96, 694450.05, 719880.42, 732655.11, 755266.24, 779629.67, 803504.88, 822720.48, 849683.32, 877083.38, 899850.53, 925560.54, 964304.45, 997454.33, 1028400.6, 1080794.76, 1125069.74, 1177557.95, 1234080.72, 1311210.77, 1385353.23, 1461805.63, 1559259.34, 1722975.22, 1933953.11, 2216565.17, 2810886.3], "BR": [0.0, 170.92, 212.25, 254.51, 298.73, 324.87, 363.69, 387.32, 418.12, 451.55, 481.44, 502.73, 514.91, 538.88, 568.95, 595.43, 612.54, 636.11, 665.03, 695.21, 718.61, 744.22, 755.14, 762.78, 775.43, 801.79, 827.94, 854.93, 884.98, 907.85, 935.05, 966.1, 996.41, 1005.79, 1019.52, 1036.67, 1069.1, 1101.82, 1131.16, 1157.81, 1188.16, 1218.74, 1247.02, 1274.34, 1307.12, 1339.12, 1375.92, 1414.02, 1448.36, 1492.37, 1504.12, 1510.27, 1518.21, 1525.14, 1538.92, 1553.11, 1589.83, 1629.48, 1664.18, 1703.92, 1743.78, 1783.38, 1823.42, 1869.45, 1915.6, 1981.93, 2005.49, 2044.44, 2098.03, 2162.61, 2230.42, 2281.31, 2338.47, 2411.12, 2489.99, 2545.08, 2629.73, 2725.54, 2821.64, 2964.21, 3013.62, 3084.8, 3240.39, 3352.31, 3510.88, 3705.27, 3910.71, 4072.13, 4338.82, 4617.43, 4954.0, 5146.32, 5647.49, 6154.48, 6916.5, 7823.11, 9082.66, 11181.86, 15270.53], "poblacion": {"AR": 29933844, "BR": 212624285}}, "moneda": {"ar_ipc": 1.42602, "br_ipc": 1.05558, "ipc_mes": "2026-10", "cambio_mes": "2026-11", "ars_usd": 1567.18, "brl_usd": 5.6645}};
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const NS = 'http://www.w3.org/2000/svg';
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+function S(tag, attrs, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) { const v = attrs[k]; if (typeof v === 'string' && v.includes('var(') && k !== 'style') e.style.setProperty(k, v); else e.setAttribute(k, v); }
+  if (parent) parent.appendChild(e); return e;
+}
+const CSS = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const debounce = (f, ms = 160) => { let t; return () => { clearTimeout(t); t = setTimeout(f, ms); }; };
+const seeded = s => () => (s = (s * 16807) % 2147483647) / 2147483647;
+const PAL = () => [CSS('--c1'), CSS('--c2'), CSS('--c3'), CSS('--c4'), CSS('--c5')];
+const LG = () => (document.documentElement.dataset.lang === 'en' ? 'en' : 'es');
+const STR = { es: { light: 'Claro', dark: 'Oscuro', other: 'EN', title: 'Argentina, Brasil y la pobreza · Prometeo', ar: 'Argentina urbana', br: 'Brasil', poor: 'pobres', pobre: 'Pobre', nopobre: 'No pobre', line: 'línea', median: 'mediana', you: 'Juan', youBR: 'João', basket: 'canasta', month: '/mes', year: 'Año', gap: 'de diferencia', indec: 'Canasta INDEC', ibge: 'IBGE US$ 8,30', eu: 'Europa 60%', normal: 'Normal', frozen: 'Línea 2019', sin2: 'Sin planes ni jubilaciones', sin1: 'Sin planes', con: 'Con todo', person: 'por persona', adult: 'por adulto' },
+              en: { light: 'Light', dark: 'Dark', other: 'ES', title: 'Argentina, Brazil and poverty · Prometeo', ar: 'Urban Argentina', br: 'Brazil', poor: 'poor', pobre: 'Poor', nopobre: 'Not poor', line: 'line', median: 'median', you: 'Juan', youBR: 'João', basket: 'basket', month: '/month', year: 'Year', gap: 'apart', indec: 'INDEC basket', ibge: 'IBGE US$ 8.30', eu: 'Europe 60%', normal: 'Normal', frozen: '2019 line', sin2: 'No benefits or pensions', sin1: 'No benefits', con: 'Actual', person: 'per person', adult: 'per adult' } };
+const T = k => STR[LG()][k];
+const nf = (x, d = 1) => x == null ? '—' : x.toLocaleString(LG() === 'es' ? 'es-AR' : 'en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+const pc = x => nf(x) + '%';
+const MCOL = { indec: () => CSS('--m1'), ibge: () => CSS('--m2'), eu: () => CSS('--m3') };
+
+const Y = DATA.anio;
+const row = (a, pob) => DATA.serie.find(r => r.anio === a && r.pob === pob);
+const AR25 = row(Y, 'Argentina urbana'), BR25 = row(Y, 'Brasil total');
+const NUM = { ar_indec: pc(AR25.indec), br_indec: pc(BR25.indec), ar_ibge: pc(AR25.ibge), br_ibge: pc(BR25.ibge), ar_eu: pc(AR25.eu), br_eu: pc(BR25.eu),
+              val_err: () => nf(DATA.val_error_medio, 2) };
+
+const FX = DATA.moneda, CURP = { USD: 'US$ ', ARS: '$ ', BRL: 'R$ ' };
+let CUR = 'USD';
+try { const s = localStorage.getItem('pro2-cur'); if (CURP[s]) CUR = s; } catch (e) { }
+const toCur = (v, pais) => { const usd = v * (pais === 'AR' ? FX.ar_ipc / FX.ars_usd : FX.br_ipc / FX.brl_usd); return CUR === 'USD' ? usd : usd * (CUR === 'ARS' ? FX.ars_usd : FX.brl_usd); };
+const fmtCur = x => CURP[CUR] + Math.round(x).toLocaleString(LG() === 'es' ? 'es-AR' : 'en-US');
+const cash = (v, pais) => fmtCur(toCur(v, pais));
+function fillNums() {
+  const fresh = { ar_indec: pc(AR25.indec), br_indec: pc(BR25.indec), ar_ibge: pc(AR25.ibge), br_ibge: pc(BR25.ibge), ar_eu: pc(AR25.eu), br_eu: pc(BR25.eu), val_err: nf(DATA.val_error_medio, 2) };
+  $$('[data-v]').forEach(e => { e.textContent = fresh[e.dataset.v] ?? '—'; });
+  $$('[data-fx]').forEach(e => { e.textContent = e.dataset.fx === 'ars' ? nf(FX.ars_usd, 0) : nf(FX.brl_usd, 2); });
+}
+
+function play(el) { if (RM) return; el.classList.add('go'); setTimeout(() => el.classList.remove('go'), 5600); }
+const io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { io.unobserve(e.target); play(e.target); } }, { threshold: 0 });
+$$('.sq').forEach(s => { const svg = S('svg', { viewBox: '0 0 100 10', preserveAspectRatio: 'none', 'aria-hidden': 'true' }, s); S('path', { d: 'M1 6 C 25 3.5, 55 8.5, 99 4.5', pathLength: 1 }, svg); });
+(() => { let t; addEventListener('scroll', () => { document.documentElement.classList.add('is-scrolling'); clearTimeout(t); t = setTimeout(() => document.documentElement.classList.remove('is-scrolling'), 180); }, { passive: true }); })();
+
+(() => {
+  if (RM) return;
+  const els = $$('.float'), st = new Map(), vis = new Set();
+  els.forEach(e => st.set(e, { y: 0, v: 0, f: +(e.dataset.f || 1) }));
+  const ob = new IntersectionObserver(es => es.forEach(x => x.isIntersecting ? vis.add(x.target) : vis.delete(x.target)), { rootMargin: '120px' });
+  els.forEach(e => ob.observe(e));
+  let lastY = scrollY, vel = 0, lastT = 0, raf = 0;
+  const loop = now => {
+    raf = 0; const dt = lastT ? Math.min(.05, (now - lastT) / 1000) : .016; lastT = now;
+    const y = scrollY, inst = (y - lastY) / dt; lastY = y;
+    vel += (inst - vel) * Math.min(1, dt * 2.6);
+    const eff = Math.sign(vel) * Math.max(0, Math.abs(vel) - 700);
+    let busy = Math.abs(vel) > 5;
+    for (const e of vis) {
+      const s = st.get(e), target = Math.max(-14, Math.min(14, -eff * .0065 * s.f));
+      s.v += (target - s.y) * 18 * dt; s.v *= Math.pow(.01, dt); s.y += s.v * dt;
+      if (Math.abs(s.y) < .05 && Math.abs(s.v) < .05 && target === 0) { if (s.on) { s.y = 0; s.v = 0; s.on = false; e.style.transform = ''; e.style.willChange = ''; } continue; }
+      busy = true; if (!s.on) { s.on = true; e.style.willChange = 'transform'; }
+      e.style.transform = `translate3d(0,${s.y.toFixed(2)}px,0)`;
+    }
+    if (busy) raf = requestAnimationFrame(loop); else lastT = 0;
+  };
+  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(loop); }, { passive: true });
+})();
+
+function orbitsBase(svg, list) { list.forEach(([cx, cy, R], i) => { S('circle', { cx, cy, r: R, fill: 'none', stroke: 'var(--fg3)', 'stroke-dasharray': '4 8', 'stroke-width': 1, opacity: .6, class: 'dashmove' }, svg).style.animationDuration = (50 + i * 25) + 's'; }); }
+function pixels(svg, x, y, n) {
+  const r = seeded(Math.round(x + y) + 1), P = PAL();
+  for (let i = 0; i < n; i++) { const s = 9 + r() * 7; S('rect', { x: x + (r() - .3) * 70, y: y + (r() - .3) * 50, width: s, height: s, fill: P[Math.floor(r() * 5)], opacity: .9, class: 'pulse' }, svg).style.animationDelay = (r() * 3).toFixed(2) + 's'; }
+}
+function spinGroup(svg, cx, cy, dur, rev) { const g = S('g', { class: 'spin' + (rev ? ' r' : '') }, svg); g.style.transformOrigin = `${cx}px ${cy}px`; g.style.transformBox = 'view-box'; g.style.animationDuration = dur + 's'; return g; }
+function travellers(svg, cx, cy, R) {
+  const g = spinGroup(svg, cx, cy, 120, true);
+  for (let i = 0; i < 7; i++) { const a = Math.PI * 1.12 + i * .05, x = cx + Math.cos(a) * R, y = cy + Math.sin(a) * R; i % 2 ? S('rect', { x: x - 5, y: y - 5, width: 10, height: 10, fill: i < 3 ? 'var(--c1)' : 'var(--fg)' }, g) : S('circle', { cx: x, cy: y, r: 5, fill: 'none', stroke: 'var(--fg)', 'stroke-width': 1.5 }, g); }
+}
+function arch(svg, cx, by, R, labels) {
+  const r = R * .62;
+  const d = `M${cx - R},${by} A${R},${R} 0 0 1 ${cx + R},${by} L${cx + r},${by} C${cx + r * .7},${by - r * .55} ${cx + r * .3},${by - r * .62} ${cx},${by - r * .6} C${cx - r * .3},${by - r * .62} ${cx - r * .7},${by - r * .55} ${cx - r},${by} Z`;
+  const layer = S('svg', { viewBox: svg.getAttribute('viewBox'), preserveAspectRatio: 'none', class: 'arch-layer' });
+  svg.parentNode.insertBefore(layer, svg);
+  const id = 'bl' + Math.random().toString(36).slice(2, 6);
+  const f = S('filter', { id, x: '-20%', y: '-20%', width: '140%', height: '140%' }, S('defs', {}, layer)); S('feGaussianBlur', { stdDeviation: Math.max(4, R * .025) }, f);
+  const g = S('g', { class: 'drift' }, layer);
+  [['--c3', 1.045, -10, .95], ['--c2', 1.022, -4, 1], ['--c4', 1, 6, .85], ['--c1', .995, 8, .95]].forEach(([c, sc, dy, o], i) => {
+    const p = S('path', { d, fill: `var(${c})`, opacity: o, filter: `url(#${id})`, transform: `translate(${cx * (1 - sc)},${by * (1 - sc) + dy}) scale(${sc})`, class: 'breathe' }, g);
+    p.style.animationDelay = (-i * 1.7) + 's';
+  });
+  S('path', { d, fill: 'var(--fg)' }, g);
+  (labels || []).forEach((t, i) => { if (t) S('text', { x: cx - r * .66, y: by - r * .36 + i * 17, class: 'mono-art' }, svg).textContent = t.toUpperCase(); });
+}
+const ART = {
+  hero(svg, W, H, el) {
+    const slot = el.parentElement.querySelector('.arch-slot'), base = el.getBoundingClientRect();
+    const s = slot ? slot.getBoundingClientRect() : { left: W * .55, top: 160, width: W * .4, height: 320 };
+    const cx = s.left - base.left + s.width / 2, by = s.top - base.top + s.height - 6;
+    const R = Math.max(70, Math.min(s.width / 2 - 20, s.height - 24, 300));
+    orbitsBase(svg, [[W * .12, H * 1.02, W * .55], [W * .92, H * .98, W * .5], [W * .5, H * 1.5, W * .85]]);
+    arch(svg, cx, by, R, []);
+    pixels(svg, cx - R - 26, by - R * 1.02, 8);
+    travellers(svg, W * .98, H * 1.02, W * .5);
+  },
+  arch2(svg, W, H) {
+    const R = Math.min(W * .22, 260);
+    orbitsBase(svg, [[W * .2, H * 1.2, W * .5], [W * .95, H * .2, W * .35]]);
+    arch(svg, W * .72, R + 60, R, []);
+    pixels(svg, W * .4, 60, 6);
+  },
+  pixels(svg, W, H) { pixels(svg, W * .84, H * .16, 9); pixels(svg, W * .06, H * .82, 6); orbitsBase(svg, [[W * .92, H * 1.1, W * .48], [W * .05, -H * .2, W * .4]]); },
+  ridges(svg, W, H) {
+    const r = seeded(3), n = 16, P = PAL();
+    for (let i = 0; i < n; i++) {
+      const y0 = H * .2 + i * (H * .72 / n); let d = '';
+      const hi = i % 5 === 2;
+      for (let x = -40; x <= W + 40; x += 16) { const t = x / W; const bump = Math.exp(-Math.pow((t - (.62 + .15 * Math.sin(i))) * 5, 2)) * (30 + r() * 40) + Math.sin(t * 9 + i) * 5; d += (d ? 'L' : 'M') + x + ',' + (y0 - bump).toFixed(1); }
+      S('path', { d, fill: 'none', stroke: hi ? P[i % 5] : 'var(--fg3)', 'stroke-width': hi ? 1.8 : 1, opacity: hi ? .75 : .35, class: 'drift' + (i % 2 ? ' b' : '') }, svg);
+    }
+  },
+  graph(svg, W, H) {
+    const r = seeded(21), P = PAL(), N = Math.max(10, Math.round(W / 70)), nodes = [];
+    for (let i = 0; i < N; i++) nodes.push([W * (.02 + r() * .96), H * (.06 + r() * .88), 4 + r() * 7]);
+    const g = S('g', { class: 'drift' }, svg);
+    nodes.forEach((a, i) => { nodes.map((b, j) => [j, Math.hypot(a[0] - b[0], a[1] - b[1])]).filter(([j]) => j > i).sort((p, q) => p[1] - q[1]).slice(0, 2).forEach(([j]) => { const b = nodes[j]; S('path', { d: `M${a[0]},${a[1]} Q${(a[0] + b[0]) / 2 + (r() - .5) * 30},${(a[1] + b[1]) / 2 + (r() - .5) * 30} ${b[0]},${b[1]}`, fill: 'none', stroke: 'var(--fg3)', 'stroke-width': 2.4, opacity: .5, 'stroke-linecap': 'round' }, g); }); });
+    nodes.forEach((n, i) => { const big = i % 6 === 3; const c = S('circle', { cx: n[0], cy: n[1], r: big ? 16 + r() * 10 : n[2], fill: big ? P[[0, 1, 2][i % 3]] : 'var(--fg3)', opacity: big ? .8 : .6, class: big ? 'pulse' : '' }, g); c.style.animationDelay = (i * .4) + 's'; });
+  },
+  traj(svg, W, H) {
+    const r = seeded(9), P = PAL(), y0 = H * .94;
+    for (let i = 0; i < 70; i++) {
+      const hi = i % 23 === 5, peak = H * (hi ? .5 + r() * .15 : .1 + r() * .5), start = W * r() * .7, tau = hi ? 1e9 : 40 + r() * 160, pl = hi ? .6 : 0;
+      let d = '';
+      for (let x = start; x <= W + 20; x += 10) { const t = x - start, rise = 1 - Math.exp(-t / 22), dec = pl + (1 - pl) * Math.exp(-t / tau); d += (d ? 'L' : 'M') + x.toFixed(0) + ',' + (y0 - peak * rise * dec).toFixed(1); }
+      S('path', { d, fill: 'none', stroke: hi ? P[[4, 0, 1][i % 3]] : 'var(--fg3)', 'stroke-width': hi ? 2.4 : 1, opacity: hi ? .85 : .3, class: 'drift' + (i % 2 ? ' b' : '') }, svg);
+    }
+  },
+  flows(svg, W, H) {
+    const P = PAL(), tx = W * .86, ty = H * .6;
+    [[W * .03, H * .18, 26, P[0]], [-W * .02, H * .55, 42, P[2]], [W * .05, H * .92, 22, P[4]], [W * .3, -H * .02, 10, P[3]]].forEach(([x, y, w, c], i) => {
+      const d = `M${x},${y} C${W * .45},${y} ${W * .55},${ty + (i - 1.5) * 18} ${tx},${ty + (i - 1.5) * 18}`;
+      S('path', { d, fill: 'none', stroke: c, 'stroke-width': w, opacity: .2, 'stroke-linecap': 'round' }, svg);
+      S('path', { d, fill: 'none', stroke: c, 'stroke-width': 2, opacity: .85, 'stroke-dasharray': '2 14', class: 'dashmove' }, svg);
+    });
+    S('circle', { cx: tx, cy: ty, r: 40, fill: 'var(--fg)', opacity: .9 }, svg);
+    S('circle', { cx: tx, cy: ty, r: 66, fill: 'none', stroke: 'var(--fg3)', 'stroke-dasharray': '3 6', class: 'dashmove' }, svg);
+  },
+  orbits(svg, W, H) {
+    const P = PAL(), cx = W * .8, cy = H * .32;
+    [80, 140, 210, 290, 380].forEach((R, i) => {
+      S('ellipse', { cx, cy, rx: R * 1.35, ry: R * .55, fill: 'none', stroke: 'var(--fg3)', 'stroke-dasharray': '3 7', opacity: .55 }, svg);
+      const g = spinGroup(svg, cx, cy, 60 + i * 30, i % 2), n = 2 + i;
+      for (let j = 0; j < n; j++) { const a = j / n * 6.283 + i; S('circle', { cx: cx + Math.cos(a) * R * 1.35, cy: cy + Math.sin(a) * R * .55, r: i === 0 ? 6 : 3.5, fill: P[(i + j) % 5] }, g); }
+    });
+    S('circle', { cx, cy, r: 22, fill: 'var(--fg)' }, svg);
+  },
+  scatter(svg, W, H) {
+    const r = seeded(4), P = PAL();
+    for (let i = 0; i < 150; i++) { const x = W * r(), y = H * (.06 + .88 * Math.pow(r(), 1.3)), hot = r() < .25; S('circle', { cx: x, cy: y, r: 1.5 + r() * 5, fill: hot ? P[1] : (r() < .3 ? P[4] : 'var(--fg3)'), opacity: hot ? .6 : .4, class: 'drift' + (i % 2 ? ' b' : '') }, svg); }
+  },
+};
+function drawArt() {
+  $$('[data-art]').forEach(el => {
+    el.innerHTML = '';
+    const W = el.clientWidth, Hh = el.clientHeight; if (!W || !Hh) return;
+    const svg = S('svg', { viewBox: `0 0 ${W} ${Hh}`, preserveAspectRatio: 'none' }, el);
+    try { ART[el.dataset.art](svg, W, Hh, el); } catch (e) { console.error(el.dataset.art, e); }
+  });
+}
+const artIO = new IntersectionObserver(es => es.forEach(x => x.target.classList.toggle('paused', !x.isIntersecting)));
+$$('.bg-art').forEach(a => { a.classList.add('paused'); artIO.observe(a); });
+
+const parade = (() => {
+  const cv = $('#paradeCv'), ctx = cv.getContext('2d'), seg = $('#heroSeg'), foot = $('#paradeFoot');
+  const M = ['indec', 'ibge', 'eu'];
+  let W = 0, Hh = 0, m = 0, cut = { AR: 0, BR: 0 }, raf = 0, last = 0;
+  const rate = (k, mm) => (k === 'AR' ? AR25 : BR25)[M[mm]];
+  function place() {
+    const r = cv.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
+    W = Math.round(r.width); Hh = Math.round(r.height); if (!W || !Hh) return;
+    cv.width = W * dpr; cv.height = Hh * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  function draw() {
+    if (!W) return;
+    const Q = { AR: DATA.desfile_local.AR.map(v => toCur(v, 'AR')), BR: DATA.desfile_local.BR.map(v => toCur(v, 'BR')) };
+    const top = Math.max(...Q.AR, ...Q.BR) * 1.04, hi = Math.log(top), lo = Math.log(top / 100);
+    ctx.clearRect(0, 0, W, Hh);
+    const padL = 116, padR = 10, gap = 26, bandH = (Hh - gap - 22) / 2;
+    const col = MCOL[M[m]](), fg3 = CSS('--fg3'), fg = CSS('--fg'), fg2 = CSS('--fg2');
+    [['AR', CSS('--ar'), T('ar')], ['BR', CSS('--br'), T('br')]].forEach(([k, cc], j) => {
+      const y0 = j * (bandH + gap), base = y0 + bandH, q = Q[k], n = q.length, bw = (W - padL - padR) / n;
+      ctx.fillStyle = cc; ctx.font = `500 13px ${CSS('--sans')}`; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+      ctx.fillText(k === 'AR' ? T('ar') : T('br'), 0, y0 + 16);
+      ctx.fillStyle = col; ctx.font = `400 30px ${CSS('--sans')}`;
+      ctx.fillText(pc(cut[k]), 0, y0 + 52);
+      ctx.fillStyle = fg2; ctx.font = `400 11px ${CSS('--mono')}`; ctx.fillText(T('poor').toUpperCase(), 0, y0 + 68);
+      for (let i = 0; i < n; i++) {
+        const h = Math.max(2, (Math.log(Math.max(top / 100, q[i])) - lo) / (hi - lo) * (bandH - 6));
+        const poor = (i + .5) < cut[k];
+        ctx.fillStyle = poor ? col : fg3; ctx.globalAlpha = poor ? .95 : .35;
+        ctx.fillRect(padL + i * bw + .6, base - h, Math.max(1, bw - 1.2), h);
+      }
+      ctx.globalAlpha = 1;
+      const hm = Math.max(2, (Math.log(Math.max(top / 100, q[49])) - lo) / (hi - lo) * (bandH - 6)), xm = padL + 49.5 * bw;
+      ctx.fillStyle = fg; ctx.beginPath(); ctx.arc(xm, base - hm - 6, 2.6, 0, 7); ctx.fill();
+      ctx.font = `400 10.5px ${CSS('--mono')}`; ctx.textAlign = 'center';
+      ctx.fillText(`${T('median').toUpperCase()} ${fmtCur(q[49])}${T('month').toUpperCase()}`, xm, base - hm - 14);
+      ctx.textAlign = 'left';
+      const x = padL + cut[k] * bw; ctx.strokeStyle = fg; ctx.setLineDash([3, 4]); ctx.beginPath(); ctx.moveTo(x, y0 + 4); ctx.lineTo(x, base); ctx.stroke(); ctx.setLineDash([]);
+    });
+    ctx.fillStyle = fg3; ctx.font = `400 10.5px ${CSS('--mono')}`; ctx.textAlign = 'left';
+    ctx.fillText(LG() === 'es' ? '← MÁS POBRES' : '← POOREST', padL, Hh - 4); ctx.textAlign = 'right';
+    ctx.fillText(LG() === 'es' ? 'MÁS RICOS →' : 'RICHEST →', W - padR, Hh - 4);
+  }
+  function legend() {
+    foot.innerHTML = `<span><b>${[T('indec'), T('ibge'), T('eu')][m]}</b></span>`;
+    $$('button', seg).forEach((b, i) => b.classList.toggle('on', i === m));
+  }
+  function frame(ts) {
+    raf = 0; const dt = Math.min(.05, last ? (ts - last) / 1000 : 0); last = ts;
+    let moving = false;
+    for (const k of ['AR', 'BR']) { const t = rate(k, m), d = t - cut[k]; if (Math.abs(d) > .05) { cut[k] += d * Math.min(1, dt * 4); moving = true; } else cut[k] = t; }
+    draw(); if (moving && !RM) raf = requestAnimationFrame(frame); else last = 0;
+  }
+  const go = () => { if (RM) { cut.AR = rate('AR', m); cut.BR = rate('BR', m); draw(); } else if (!raf) raf = requestAnimationFrame(frame); };
+  function set(i) { m = i; legend(); go(); }
+  $$('button', seg).forEach((b, i) => b.addEventListener('click', () => set(i)));
+  place(); legend(); cut.AR = rate('AR', m); cut.BR = rate('BR', m); draw();
+  new ResizeObserver(debounce(() => { place(); draw(); }, 120)).observe(cv);
+  return { redraw() { legend(); draw(); } };
+})();
+
+const who = (() => {
+  const rng = $('#whoRange'), inc = $('#whoInc'), fig = $('#whoFig');
+  let c = 'AR';
+  const toUSD = (k, pais = c) => DATA.persona[pais][k] * (pais === 'AR' ? FX.ar_ipc / FX.ars_usd : FX.br_ipc / FX.brl_usd);
+  const L = () => ({ indec: toUSD('indec'), ibge: toUSD('ibge'), eu: toUSD('eu') });
+  const RULES = ['indec', 'ibge', 'eu'];
+  const TOPL = Math.max(...['AR', 'BR'].flatMap(p => RULES.map(k => toUSD(k, p))));
+  const MAXU = Math.ceil(TOPL * 1.6 / 50) * 50;
+  const usdTo = x => CUR === 'USD' ? x : x * (CUR === 'ARS' ? FX.ars_usd : FX.brl_usd);
+  const money = x => fmtCur(usdTo(x));
+  const short = x => { const v = usdTo(x), p = CURP[CUR].trim(); return v >= 1e6 ? `${p}${nf(v / 1e6, 1)}M` : v >= 1e4 ? `${p}${nf(v / 1e3, 0)}k` : `${p}${nf(v, 0)}`; };
+  const val = () => +rng.value / 1000 * MAXU;
+  const nameOf = () => c === 'AR' ? T('you') : T('youBR');
+
+  function person(svg, x, y, s, color, opts = {}) {
+    const g = S('g', { transform: `translate(${x},${y}) scale(${s})` }, svg);
+    S('circle', { cx: 0, cy: -58, r: 11, fill: color }, g);
+    S('path', { d: 'M-15 -40 Q0 -46 15 -40 L18 -6 L-18 -6 Z', fill: color }, g);
+    S('rect', { x: -12, y: -7, width: 9, height: 26, rx: 4, fill: color }, g);
+    S('rect', { x: 3, y: -7, width: 9, height: 26, rx: 4, fill: color }, g);
+    if (opts.face) { S('circle', { cx: -4, cy: -60, r: 1.4, fill: 'var(--bg)' }, g); S('circle', { cx: 4, cy: -60, r: 1.4, fill: 'var(--bg)' }, g); S('path', { d: 'M-4 -54 Q0 -51 4 -54', fill: 'none', stroke: 'var(--bg)', 'stroke-width': 1.4, 'stroke-linecap': 'round' }, g); }
+    return g;
+  }
+  function drawFig() {
+    fig.innerHTML = '';
+    const col = c === 'AR' ? CSS('--ar') : CSS('--br');
+    S('ellipse', { cx: 120, cy: 212, rx: 70, ry: 8, fill: 'var(--fg3)', opacity: .18 }, fig);
+    person(fig, 88, 196, 2.3, col, { face: true });
+    const top = TOPL * 1.25, f = Math.min(1, val() / top);
+    S('rect', { x: 150, y: 70, width: 56, height: 132, rx: 12, fill: 'none', stroke: 'var(--fg3)', 'stroke-width': 2 }, fig);
+    S('rect', { x: 154, y: 74 + 124 * (1 - f), width: 48, height: 124 * f, rx: 9, fill: col, opacity: .85 }, fig);
+    RULES.forEach(k => {
+      const yy = 74 + 124 * (1 - Math.min(1, L()[k] / top));
+      S('line', { x1: 146, x2: 212, y1: yy, y2: yy, stroke: MCOL[k](), 'stroke-width': 2.4, 'stroke-dasharray': '4 3' }, fig);
+    });
+    const t = S('text', { x: 178, y: 62, 'text-anchor': 'middle', class: 'tick' }, fig); t.textContent = T('month').replace('/', '').toUpperCase();
+  }
+  function chips() {
+    const v = val(), es = LG() === 'es';
+    $('#whoLegend').innerHTML = [['indec', 'INDEC'], ['ibge', 'IBGE'], ['eu', es ? 'Europa' : 'Europe']].map(([k, n]) => {
+      const poor = v < L()[k];
+      return `<div class="vchip ${poor ? 'pobre' : 'ok'}"><span><b style="background:${MCOL[k]()}"></b>${n}<small>${es ? 'línea' : 'line'} ${money(L()[k])}</small></span><em>${poor ? '✕ ' + T('pobre') : '✓ ' + T('nopobre')}</em></div>`;
+    }).join('');
+  }
+  function scene(id, kind) {
+    const el = $(id); el.innerHTML = '';
+    const w = 300, h = 150, svg = S('svg', { viewBox: `0 0 ${w} ${h}`, preserveAspectRatio: 'xMidYMid meet' }, el);
+    const col = c === 'AR' ? CSS('--ar') : CSS('--br'), mc = MCOL[kind](), v = val();
+    if (kind === 'indec') {
+      const line = L().indec, scale = 110 / (TOPL * 1.25), hb = Math.min(118, line * scale), hm = Math.min(118, v * scale);
+      S('path', { d: 'M178 40 L262 40 L252 92 L188 92 Z', fill: 'none', stroke: mc, 'stroke-width': 3, 'stroke-linejoin': 'round' }, svg);
+      S('path', { d: 'M190 40 Q220 8 250 40', fill: 'none', stroke: mc, 'stroke-width': 3 }, svg);
+      [[196, 36, 9, 'var(--c5)'], [214, 32, 10, 'var(--c3)'], [234, 35, 9, 'var(--c2)'], [205, 27, 7, 'var(--c4)']].forEach(([x, y, r, f]) => S('circle', { cx: x, cy: y, r, fill: f }, svg));
+      ['🍞', '🚌', '💊'].forEach((e, i) => { const t = S('text', { x: 198 + i * 22, y: 78, 'font-size': 16, 'text-anchor': 'middle' }, svg); t.textContent = e; });
+      const tl = S('text', { x: 220, y: 116, 'text-anchor': 'middle', class: 'tick' }, svg); tl.textContent = money(line);
+      const tl2 = S('text', { x: 220, y: 132, 'text-anchor': 'middle', class: 'tick' }, svg); tl2.textContent = T('basket').toUpperCase();
+      const n = Math.round(hm / 8);
+      for (let i = 0; i < n; i++) S('ellipse', { cx: 92, cy: 132 - i * 8, rx: 26, ry: 6, fill: col, stroke: 'var(--bg)', 'stroke-width': 1.2, opacity: .9 }, svg);
+      S('line', { x1: 56, x2: 128, y1: 132 - hb + 4, y2: 132 - hb + 4, stroke: mc, 'stroke-width': 2, 'stroke-dasharray': '4 3' }, svg);
+      person(svg, 30, 132, .95, col);
+    } else if (kind === 'ibge') {
+      const x0 = 30, wd = 240, X = x => x0 + Math.min(1, x / MAXU) * wd, line = L().ibge;
+      S('line', { x1: x0, x2: x0 + wd, y1: 100, y2: 100, stroke: 'var(--fg3)', 'stroke-width': 2 }, svg);
+      [0, .5, 1].forEach((q, i) => { const t = S('text', { x: x0 + q * wd, y: 118, 'text-anchor': ['start', 'middle', 'end'][i], class: 'tick' }, svg); t.textContent = short(q * MAXU); });
+      S('rect', { x: x0, y: 84, width: Math.max(2, X(v) - x0), height: 12, rx: 6, fill: col }, svg);
+      const lx = X(line);
+      S('line', { x1: lx, x2: lx, y1: 30, y2: 104, stroke: mc, 'stroke-width': 3 }, svg);
+      S('rect', { x: lx - 44, y: 12, width: 88, height: 22, rx: 8, fill: mc }, svg);
+      const tg = S('text', { x: lx, y: 27, 'text-anchor': 'middle', 'font-size': 11.5, 'font-weight': 600, fill: '#111' }, svg); tg.textContent = LG() === 'es' ? 'US$ 8,30/DÍA' : 'US$ 8.30/DAY';
+      person(svg, X(v), 82, .62, col);
+      const t = S('text', { x: x0 + wd, y: 140, 'text-anchor': 'end', class: 'tick' }, svg); t.textContent = (LG() === 'es' ? 'EQUIVALE A ' : 'EQUALS ') + money(line) + T('month');
+    } else {
+      const ppl = [.25, .4, .52, .66, .8, 1, 1.25, 1.55, 2.1], x0 = 22, dx = 30, med = L().eu / .6, base = 132, hmax = 108;
+      const medTop = Math.max(toUSD('eu', 'AR'), toUSD('eu', 'BR')) / .6 * 2.2;
+      const hOf = x => Math.min(hmax, 10 + x / medTop * 98);
+      const all = [...ppl.map(r => ({ x: r * med, med: r === 1 })), { x: v, me: true }].sort((a, b) => a.x - b.x);
+      all.forEach((p, i) => {
+        const hh = hOf(p.x), x = x0 + i * dx, f = p.me ? col : (p.med ? 'var(--fg)' : 'var(--fg3)'), o = p.me ? 1 : (p.med ? .9 : .45);
+        S('rect', { x: x - 8, y: base - hh, width: 16, height: hh, rx: 7, fill: f, opacity: o }, svg);
+        S('circle', { cx: x, cy: base - hh - 8, r: 6, fill: f, opacity: o }, svg);
+        if (p.med) { const t = S('text', { x, y: base + 14, 'text-anchor': 'middle', class: 'tick' }, svg); t.textContent = T('median').toUpperCase(); }
+        if (p.me) { const t = S('text', { x, y: base + 14, 'text-anchor': 'middle', class: 'tick', style: `fill:${col}` }, svg); t.textContent = nameOf().toUpperCase(); }
+      });
+      const ly = base - hOf(L().eu);
+      S('line', { x1: 8, x2: 292, y1: ly, y2: ly, stroke: mc, 'stroke-width': 2.4, 'stroke-dasharray': '5 4' }, svg);
+      const t = S('text', { x: 8, y: 12, 'text-anchor': 'start', class: 'tick', style: `fill:${mc}` }, svg); t.textContent = (LG() === 'es' ? '60% DE LA MEDIANA · ' : '60% OF THE MEDIAN · ') + money(L().eu);
+    }
+  }
+  function verdict(id, line) {
+    const poor = val() < line, el = $(id);
+    el.className = 'verdict2 ' + (poor ? 'pobre' : 'ok');
+    el.innerHTML = `<b>${poor ? '✕ ' + T('pobre') : '✓ ' + T('nopobre')}</b><span>${LG() === 'es' ? 'línea' : 'line'} ${money(line)}</span>`;
+  }
+  function render() {
+    inc.innerHTML = money(val()) + `<small>${T('month')}</small>`;
+    $$('.whoNm').forEach(e => { e.textContent = nameOf(); });
+    drawFig(); chips(); scene('#scIndec', 'indec'); scene('#scIbge', 'ibge'); scene('#scEu', 'eu');
+    verdict('#vIndec', L().indec); verdict('#vIbge', L().ibge); verdict('#vEu', L().eu);
+  }
+  rng.addEventListener('input', render);
+  $$('#whoSeg button').forEach(b => b.addEventListener('click', () => { c = b.dataset.c; $$('#whoSeg button').forEach(x => x.classList.toggle('on', x === b)); render(); }));
+  render();
+  return { render };
+})();
+
+let tblPop = 'Brasil total';
+function table() {
+  const t = $('#tbl'), yrs = [...new Set(DATA.serie.map(r => r.anio))].sort();
+  const es = LG() === 'es';
+  let h = `<thead><tr><th></th><th colspan="2" class="grp" style="text-align:center">INDEC</th><th colspan="2" class="grp" style="text-align:center">IBGE</th><th colspan="2" class="grp" style="text-align:center">${es ? 'Europa' : 'Europe'}</th></tr>`;
+  h += `<tr><th>${T('year')}</th>` + ['', '', ''].map(() => `<th class="grp"><span class="dotar"></span>AR</th><th><span class="dotbr"></span>BR</th>`).join('') + '</tr></thead><tbody>';
+  for (const a of yrs) {
+    const ar = row(a, 'Argentina urbana'), br = row(a, tblPop);
+    h += `<tr class="${a === Y ? 'sel' : ''}"><td>${a}</td>`;
+    for (const k of ['indec', 'ibge', 'eu']) {
+      const x = ar[k], y = br[k], hiA = x != null && y != null && x > y, hiB = x != null && y != null && y > x;
+      h += `<td class="grp ${hiA ? 'hi' : ''}" style="${hiA ? 'color:var(--ar)' : ''}">${nf(x)}</td><td class="${hiB ? 'hi' : ''}" style="${hiB ? 'color:var(--br)' : ''}">${nf(y)}</td>`;
+    }
+    h += '</tr>';
+  }
+  t.innerHTML = h + '</tbody>';
+}
+$$('#tblSeg button').forEach(b => b.addEventListener('click', () => { tblPop = b.dataset.p; $$('#tblSeg button').forEach(x => x.classList.toggle('on', x === b)); table(); }));
+
+function plata() {
+  const es = LG() === 'es', P = DATA.persona, POP = DATA.desfile_local.poblacion;
+  const medA = toCur(DATA.desfile_local.AR[49], 'AR'), medB = toCur(DATA.desfile_local.BR[49], 'BR'), r = (medA / medB - 1) * 100;
+  const mill = x => nf(x / 1e6, 1);
+  $$('[data-pop]').forEach(e => { e.textContent = nf(POP[e.dataset.pop] / 1e6, 1); });
+  $('#plataKpi').innerHTML = `<div class="lbl">${es ? 'Ingreso del medio, por persona y por mes' : 'Middle income, per person per month'}</div>
+    <div class="kv"><span style="color:var(--ar)">${fmtCur(medA)}</span><small>vs</small><span style="color:var(--br)">${fmtCur(medB)}</span></div>
+    <p>${es ? `En Argentina urbana, la persona del medio gana un ${nf(Math.abs(r), 0)}% ${r >= 0 ? 'más' : 'menos'} que en Brasil. Pero Brasil tiene unas ${nf(POP.BR / POP.AR, 0)} veces más habitantes, así que con tasas parecidas tiene muchas más personas pobres.`
+      : `In urban Argentina, the person in the middle earns ${nf(Math.abs(r), 0)}% ${r >= 0 ? 'more' : 'less'} than in Brazil. But Brazil has about ${nf(POP.BR / POP.AR, 0)} times as many inhabitants, so with similar rates it has many more poor people.`}</p>`;
+  const box = $('#chPlata'); box.innerHTML = '';
+  const rules = [['indec', 'INDEC', '--m1'], ['ibge', 'IBGE', '--m2'], ['eu', es ? 'Europa' : 'Europe', '--m3']];
+  const rows = rules.map(([k, n, c]) => ({ k, n, c, A: AR25[k] / 100 * POP.AR, B: BR25[k] / 100 * POP.BR, la: toCur(P.AR[k], 'AR'), lb: toCur(P.BR[k], 'BR') }));
+  const W = Math.max(260, box.clientWidth || 320), l = 92, rh = 74, H = rows.length * rh, mx = Math.max(...rows.map(x => Math.max(x.A, x.B))) * 1.05;
+  const svg = S('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}` }, box);
+  rows.forEach((x, i) => {
+    const y = i * rh + 6;
+    const t = S('text', { x: 0, y: y + 24, class: 'tick', style: `fill:${CSS(x.c)};font-weight:600` }, svg); t.textContent = x.n.toUpperCase();
+    [['AR', x.A, x.la, '--ar', 0], ['BR', x.B, x.lb, '--br', 1]].forEach(([k, v, lin, col, j]) => {
+      const yy = y + j * 28, w = Math.max(3, v / mx * (W - l - 8));
+      S('rect', { x: l, y: yy + 4, width: w, height: 20, rx: 7, fill: CSS(col), opacity: .9, class: 'a-grow-x', style: `--d:${(i * 2 + j) * .06}s;transform-origin:${l}px 0` }, svg);
+      const txt = `${k} · ${mill(v)} M · ${es ? 'línea' : 'line'} ${fmtCur(lin)}${T('month')}`, inside = l + w + 6 + txt.length * 6.6 > W;
+      const tt = S('text', { x: inside ? l + w - 8 : l + w + 6, y: yy + 18, 'text-anchor': inside ? 'end' : 'start', class: 'tick', style: inside ? 'fill:#111;font-weight:600' : 'fill:var(--fg)' }, svg); tt.textContent = txt;
+    });
+  });
+}
+
+function lineChart(box, series, o = {}) {
+  box.innerHTML = '';
+  const W = Math.max(240, box.clientWidth || 300), H = o.h || 200, m = { l: 30, r: 34, t: 12, b: 24 };
+  const xs = series[0].pts.map(p => p[0]), x0 = Math.min(...xs), x1 = Math.max(...xs);
+  const ymax = o.ymax || Math.ceil(Math.max(...series.flatMap(s => s.pts.map(p => p[1] ?? 0))) / 10) * 10;
+  const X = x => m.l + (x - x0) / (x1 - x0) * (W - m.l - m.r), Yp = y => m.t + (1 - y / ymax) * (H - m.t - m.b);
+  const svg = S('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}` }, box);
+  for (let y = 0; y <= ymax; y += o.step || 10) { S('line', { x1: m.l, x2: W - m.r, y1: Yp(y), y2: Yp(y), class: 'gridl' }, svg); const t = S('text', { x: m.l - 6, y: Yp(y) + 3.5, 'text-anchor': 'end', class: 'tick' }, svg); t.textContent = y; }
+  xs.forEach((x, i) => { if (o.ticks ? o.ticks.includes(x) : (i % 2 === 0 || x === x1)) { const t = S('text', { x: X(x), y: H - 6, 'text-anchor': 'middle', class: 'tick' }, svg); t.textContent = o.fmtx ? o.fmtx(x) : ("'" + String(x).slice(2)); } });
+  series.forEach((s, j) => {
+    const pts = s.pts.filter(p => p[1] != null);
+    if (s.dots) { pts.forEach(p => S('circle', { cx: X(p[0]), cy: Yp(p[1]), r: 3.2, fill: s.color, class: 'a-pop' }, svg)); return; }
+    const d = pts.map((p, i) => (i ? 'L' : 'M') + X(p[0]).toFixed(1) + ',' + Yp(p[1]).toFixed(1)).join('');
+    S('path', s.dash ? { d, fill: 'none', stroke: s.color, 'stroke-width': s.w || 2.6, 'stroke-dasharray': s.dash, 'stroke-linejoin': 'round', 'stroke-linecap': 'round', opacity: s.op || 1 }
+      : { d, fill: 'none', stroke: s.color, 'stroke-width': s.w || 2.6, 'stroke-linejoin': 'round', 'stroke-linecap': 'round', class: 'a-draw', pathLength: 1, style: `--d:${j * .15}s` }, svg);
+    const lp = pts[pts.length - 1];
+    if (s.end !== false) { S('circle', { cx: X(lp[0]), cy: Yp(lp[1]), r: 3.4, fill: s.color }, svg); const t = S('text', { x: X(lp[0]) + 6, y: Yp(lp[1]) + 4 + (s.dy || 0), class: 'tick', style: `fill:${s.color}` }, svg); t.textContent = nf(lp[1], 0); }
+  });
+  return svg;
+}
+function mult() {
+  const box = $('#mult'); box.innerHTML = '';
+  const yrs = [...new Set(DATA.serie.map(r => r.anio))].sort(), es = LG() === 'es';
+  const spec = [['indec', es ? 'Canasta del INDEC' : "INDEC's basket", es ? 'compra una canasta básica' : 'buys a basic basket'],
+                ['ibge', es ? 'Línea de IBGE' : "IBGE's line", es ? 'US$ 8,30 por persona y día' : 'US$ 8.30 per person a day'],
+                ['eu', es ? 'Regla europea' : 'European rule', es ? '60% del ingreso mediano' : '60% of median income']];
+  for (const [k, ti, su] of spec) {
+    const d = document.createElement('div'); d.innerHTML = `<h4 style="color:${MCOL[k]()}">${ti}</h4><div class="sub">${su}</div><div class="chart"></div>`; box.appendChild(d);
+    const ar = yrs.map(a => [a, row(a, 'Argentina urbana')[k]]), br = yrs.map(a => [a, row(a, 'Brasil total')[k]]);
+    const dy = ar[ar.length - 1][1] > br[br.length - 1][1] ? [-4, 8] : [8, -4];
+    lineChart($('.chart', d), [{ pts: ar, color: CSS('--ar'), dy: dy[0] }, { pts: br, color: CSS('--br'), dy: dy[1] }], { ymax: 60, step: 20, h: 190 });
+  }
+}
+
+function barsH(box, items, unit) {
+  box.innerHTML = '';
+  const W = Math.max(240, box.clientWidth || 300), rh = 34, H = items.length * rh + 6, l = 112, mx = Math.max(...items.map(i => i.v)) * 1.18;
+  const svg = S('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}` }, box);
+  items.forEach((it, i) => {
+    const y = i * rh + 4, w = it.v / mx * (W - l - 8);
+    const t = S('text', { x: 0, y: y + 17, class: 'tick', style: 'fill:var(--fg2)' }, svg); t.textContent = it.lbl;
+    S('rect', { x: l, y: y + 4, width: Math.max(2, w), height: 18, rx: 6, fill: it.c, class: 'a-grow-x', style: `--d:${i * .08}s;transform-origin:${l}px 0` }, svg);
+    const txt = unit(it.v), inside = l + w + 6 + txt.length * 6.8 > W;
+    const v = S('text', { x: inside ? l + w - 8 : l + w + 6, y: y + 17, 'text-anchor': inside ? 'end' : 'start', class: 'tick', style: inside ? 'fill:#111;font-weight:600' : 'fill:var(--fg)' }, svg); v.textContent = txt;
+  });
+}
+function why() {
+  const es = LG() === 'es', P = DATA.persona;
+  barsH($('#chLines'), ['AR', 'BR'].flatMap(k => [['indec', 'INDEC', '--m1'], ['eu', es ? 'Europa' : 'Europe', '--m3'], ['ibge', 'IBGE', '--m2']]
+    .map(([r, n, c]) => ({ lbl: `${k} · ${n}`, v: toCur(P[k][r], k), c: CSS(c) }))), v => fmtCur(v) + T('month'));
+  const yrs = [...new Set(DATA.serie.map(r => r.anio))].sort();
+  const g = p => yrs.map(a => [a, row(a, p).eu]), ga = p => yrs.map(a => [a, row(a, p).ancla]);
+  const ab = $('#chAnchor'); ab.innerHTML = '';
+  [['Argentina urbana', CSS('--ar'), es ? 'Argentina urbana' : 'Urban Argentina'], ['Brasil total', CSS('--br'), es ? 'Brasil' : 'Brazil']].forEach(([pop, col, ti]) => {
+    const d = document.createElement('div'); d.innerHTML = `<h4 style="color:${col}">${ti}</h4><div class="chart"></div>`; ab.appendChild(d);
+    const n = g(pop), a = ga(pop), up = a[a.length - 1][1] >= n[n.length - 1][1];
+    lineChart($('.chart', d), [{ pts: n, color: col, dy: up ? 9 : -6 }, { pts: a, color: col, dash: '1 5', w: 2.6, op: .85, dy: up ? -6 : 9 }], { ymax: 40, step: 10, h: 170 });
+  });
+  const E = DATA.eu, box = $('#chTransf');
+  const lbl = es ? ['Sin jubilaciones ni planes', 'Sin planes sociales', 'Con todo (pobreza real)'] : ['No pensions or benefits', 'No social benefits', 'With everything (actual)'];
+  const mxT = Math.max(...['AR', 'BR'].map(k => E[k].arop_antes_transf_con_pensiones)) * 1.08;
+  box.innerHTML = [['AR', es ? 'Argentina urbana' : 'Urban Argentina', '--ar'], ['BR', es ? 'Brasil' : 'Brazil', '--br']].map(([k, ti, col]) => {
+    const v = [E[k].arop_antes_transf_con_pensiones, E[k].arop_antes_transf_sin_pensiones, E[k].arop_md60];
+    const jub = v[0] - v[1], pl = v[1] - v[2];
+    const rows = v.map((x, i) => `<div class="tr-r"><span>${lbl[i]}</span><div class="tr-b"><i style="width:${(x / mxT * 100).toFixed(1)}%;max-width:calc(100% - 52px);background:var(${col});opacity:${[.32, .6, 1][i]}"></i><em>${nf(x)}%</em></div></div>`).join('');
+    const txt = es ? `Las jubilaciones bajan la pobreza ${nf(jub)} puntos y los planes sociales, ${nf(pl)} puntos más.` : `Pensions lower poverty by ${nf(jub)} points and social benefits by ${nf(pl)} more.`;
+    return `<div class="tr-g"><h4 style="color:var(${col})">${ti}</h4>${rows}<p>${txt}</p></div>`;
+  }).join('');
+}
+
+function valChart() {
+  const v = DATA.validacion, xs = v.map((_, i) => i);
+  lineChart($('#chVal'), [
+    { pts: v.map((r, i) => [i, r.rep]), color: CSS('--m1'), end: false },
+    { pts: v.map((r, i) => [i, r.of]), color: CSS('--fg'), dots: true }],
+    { ymax: 60, step: 20, h: 230, ticks: xs.filter(i => i % 4 === 0), fmtx: i => v[i].p.replace('S', 'S·') });
+}
+
+function nav() {
+  const bar = $('.progress'), links = $$('.nav-links a'), secs = links.map(a => $(a.getAttribute('href')));
+  const on = () => {
+    const h = document.documentElement; bar.style.transform = `scaleX(${h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)})`;
+    let cur = null; secs.forEach(s => { if (s && s.getBoundingClientRect().top < innerHeight * .4) cur = s; });
+    links.forEach((a, i) => a.classList.toggle('on', secs[i] === cur));
+  };
+  addEventListener('scroll', on, { passive: true }); on();
+}
+
+const renderAll = () => { drawArt(); fillNums(); parade.redraw(); who.render(); plata(); table(); mult(); why(); valChart(); };
+
+let syncTheme = () => {};
+function theme() {
+  const root = document.documentElement, btn = $('#themeBtn'), lbl = $('#themeLbl'), mq = matchMedia('(prefers-color-scheme: light)');
+  const cur = () => root.dataset.theme || (mq.matches ? 'light' : 'dark');
+  try { const s = localStorage.getItem('lsp-theme'); if (s === 'light' || s === 'dark') root.dataset.theme = s; } catch (e) { }
+  const sync = () => { lbl.textContent = cur() === 'dark' ? T('light') : T('dark'); };
+  syncTheme = sync;
+  btn.addEventListener('click', () => { root.dataset.theme = cur() === 'dark' ? 'light' : 'dark'; try { localStorage.setItem('lsp-theme', root.dataset.theme); } catch (e) { } });
+  const refresh = () => { sync(); renderAll(); };
+  mq.addEventListener('change', refresh);
+  new MutationObserver(refresh).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+  sync();
+}
+function language() {
+  const root = document.documentElement, btn = $('#langBtn'), lbl = $('#langLbl');
+  const apply = l => { root.dataset.lang = l; root.lang = l; document.title = T('title'); lbl.textContent = T('other'); syncTheme(); renderAll(); };
+  btn.addEventListener('click', () => { const l = LG() === 'en' ? 'es' : 'en'; try { localStorage.setItem('lsp-lang', l); } catch (e) { } apply(l); });
+  lbl.textContent = T('other'); document.title = T('title');
+}
+
+function currency() {
+  const seg = $('#curSeg'), bs = $$('button', seg);
+  const sync = () => bs.forEach(b => b.classList.toggle('on', b.dataset.k === CUR));
+  bs.forEach(b => b.addEventListener('click', () => { if (CUR === b.dataset.k) return; CUR = b.dataset.k; try { localStorage.setItem('pro2-cur', CUR); } catch (e) { } sync(); renderAll(); }));
+  sync();
+}
+theme(); language(); currency(); nav(); renderAll();
+$$('.play, .sq').forEach(el => io.observe(el));
+if (document.fonts) document.fonts.ready.then(() => { drawArt(); parade.redraw(); });
+const artSize = new WeakMap(), artRedraw = debounce(() => { drawArt(); plata(); mult(); why(); valChart(); }, 250);
+new ResizeObserver(es => { let ch = false; for (const e of es) { const w = Math.round(e.contentRect.width), h = Math.round(e.contentRect.height / 40), p = artSize.get(e.target); if (!p || p[0] !== w || p[1] !== h) { artSize.set(e.target, [w, h]); ch = true; } } if (ch) artRedraw(); }).observe(document.body);
+</script>
+
+<script>
+
+(() => {
+  const RMg = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const all = (s, r = document) => [...r.querySelectorAll(s)];
+  const wait = (f, ms) => { let t; return () => { clearTimeout(t); t = setTimeout(f, ms); }; };
+  const SVGNS = 'http://www.w3.org/2000/svg';
+  const mk = (tag, attrs, parent) => { const e = document.createElementNS(SVGNS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; };
+
+  if (!document.querySelector('.wallpaper')) {
+    const w = document.createElement('div'); w.className = 'wallpaper'; w.setAttribute('aria-hidden', 'true');
+    w.innerHTML = '<i></i><i></i><i></i><i></i><i></i>'; document.body.prepend(w);
+  }
+  let defs = document.getElementById('lgDefs');
+  if (!defs) {
+    defs = document.createElementNS(SVGNS, 'svg'); defs.id = 'lgDefs';
+    for (const [k, v] of Object.entries({ width: 0, height: 0, style: 'position:absolute', 'aria-hidden': 'true' })) defs.setAttribute(k, v);
+    document.body.prepend(defs);
+  }
+
+  let st; addEventListener('scroll', () => { document.documentElement.classList.add('is-scrolling'); clearTimeout(st); st = setTimeout(() => document.documentElement.classList.remove('is-scrolling'), 180); }, { passive: true });
+
+  let cur = null;
+  addEventListener('pointermove', e => {
+    const t = e.target.closest && e.target.closest('.tile, .nav-in');
+    if (t !== cur) { if (cur) cur.classList.remove('lit'); cur = t; if (cur) cur.classList.add('lit'); }
+    if (!cur) return;
+    const r = cur.getBoundingClientRect();
+    cur.style.setProperty('--mx', (e.clientX - r.left) + 'px'); cur.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  }, { passive: true });
+
+  function glassSeg(seg) {
+    const lens = document.createElement('span'); lens.className = 'lens'; seg.prepend(lens);
+    const btns = () => all('button', seg);
+    const place = (b, x) => {
+      const r = seg.getBoundingClientRect(), br = b.getBoundingClientRect();
+      const left = x == null ? br.left - r.left : Math.max(5, Math.min(r.width - br.width - 5, x - r.left - br.width / 2));
+      lens.style.width = br.width + 'px'; lens.style.transform = `translateX(${left}px)`;
+    };
+    const sync = () => { const b = btns().find(x => x.classList.contains('on')) || btns()[0]; if (b) place(b); };
+    new MutationObserver(sync).observe(seg, { subtree: true, attributes: true, attributeFilter: ['class'] });
+    new ResizeObserver(sync).observe(seg);
+    let down = false;
+    seg.addEventListener('pointerdown', e => { down = true; seg.classList.add('held'); const b = e.target.closest('button'); if (b) place(b, e.clientX); });
+    seg.addEventListener('pointermove', e => { if (!down) return; const b = e.target.closest('button'); if (b) place(b, e.clientX); });
+    const up = e => {
+      if (!down) return; down = false; seg.classList.remove('held');
+      const b = document.elementFromPoint(e.clientX, e.clientY)?.closest('button');
+      if (b && seg.contains(b) && !b.classList.contains('on')) b.click(); else sync();
+    };
+    addEventListener('pointerup', up); addEventListener('pointercancel', () => { down = false; seg.classList.remove('held'); sync(); });
+    sync();
+  }
+  all('.seg').forEach(glassSeg);
+
+  if (!window.chrome || RMg) return;
+  const sel = '.nav-in, .seg, .seg .lens, .btn:not(.dark), .theme-btn, .verdict2, .stats .tile';
+  const cache = new Map(); let n = 0;
+  function map(w, h, rad, bez) {
+    const k = .5, W = Math.max(2, Math.round(w * k)), H = Math.max(2, Math.round(h * k)), R = rad * k, B = Math.max(2, bez * k);
+    const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    const ctx = cv.getContext('2d'), img = ctx.createImageData(W, H), d = img.data;
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      const qx = Math.abs(x + .5 - W / 2) - (W / 2 - R), qy = Math.abs(y + .5 - H / 2) - (H / 2 - R);
+      const ox = Math.max(qx, 0), oy = Math.max(qy, 0), len = Math.hypot(ox, oy);
+      const dist = R - (len + Math.min(Math.max(qx, qy), 0));
+      let nx = 0, ny = 0;
+      if (len > 0) { nx = ox / len; ny = oy / len; } else if (qx > qy) nx = 1; else ny = 1;
+      nx *= Math.sign(x + .5 - W / 2) || 1; ny *= Math.sign(y + .5 - H / 2) || 1;
+      const t = Math.max(0, 1 - dist / B), m = t * t * (3 - 2 * t);
+      const i = (y * W + x) * 4;
+      d[i] = 128 - nx * m * 127; d[i + 1] = 128 - ny * m * 127; d[i + 2] = 128; d[i + 3] = 255;
+    }
+    ctx.putImageData(img, 0, 0); return cv.toDataURL();
+  }
+  function apply(el) {
+    const r = el.getBoundingClientRect(); if (r.width < 8 || r.height < 8) return;
+    const rad = Math.min(parseFloat(getComputedStyle(el).borderTopLeftRadius) || 12, r.height / 2, r.width / 2);
+    const key = `${Math.round(r.width)}x${Math.round(r.height)}x${Math.round(rad)}`;
+    if (el.dataset.lg === key) return;
+    let id = cache.get(key);
+    if (!id) {
+      id = 'lg' + (n++);
+      const bez = Math.min(22, r.height * .45, r.width * .3), scale = Math.min(40, bez * 1.6);
+      const f = mk('filter', { id, x: 0, y: 0, width: r.width, height: r.height, filterUnits: 'userSpaceOnUse', primitiveUnits: 'userSpaceOnUse', 'color-interpolation-filters': 'sRGB' }, defs);
+      mk('feImage', { href: map(r.width, r.height, rad, bez), x: 0, y: 0, width: r.width, height: r.height, preserveAspectRatio: 'none', result: 'm' }, f);
+      mk('feDisplacementMap', { in: 'SourceGraphic', in2: 'm', scale, xChannelSelector: 'R', yChannelSelector: 'G' }, f);
+      cache.set(key, id);
+    }
+    el.dataset.lg = key;
+    const base = el.classList.contains('lens') ? 'blur(3px) saturate(2)' : `blur(${el.matches('.stats .tile') ? 26 : 16}px) saturate(1.9) brightness(1.04)`;
+    el.style.backdropFilter = `url(#${id}) ${base}`;
+  }
+  const update = () => all(sel).forEach(apply);
+  const ro = new ResizeObserver(wait(update, 120)); all(sel).forEach(el => ro.observe(el));
+  update();
+})();
+</script>
+
+</body>
+</html>
